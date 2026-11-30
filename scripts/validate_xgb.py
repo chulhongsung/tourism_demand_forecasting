@@ -35,8 +35,10 @@ def design(frame: pd.DataFrame) -> pd.DataFrame:
     return x
 
 
-def fit(panel: pd.DataFrame, origin: pd.Timestamp) -> xgb.XGBRegressor:
+def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None) -> xgb.XGBRegressor:
     train = panel[(panel["target_date"] <= origin) & panel["y"].notna()]
+    if train_start is not None:  # drop early history (e.g. the 2023 post-reopening recovery)
+        train = train[train["origin"] >= pd.Timestamp(train_start)]
     # A zero on a series that normally has traffic is a closure (typhoon etc.): not learnable
     # from the calendar, so keep it out of training. It stays in the evaluation.
     closure = (train["y"] == 0) & (np.expm1(train["level"]) > 20)
@@ -58,7 +60,10 @@ def main():
     ap.add_argument("--folds", type=int, default=52)
     ap.add_argument("--step", type=int, default=7, help="days between origins")
     ap.add_argument("--retrain-every", type=int, default=4, help="refit the model every N folds")
+    ap.add_argument("--train-start", default=None, help="ignore training rows with an origin before this date")
+    ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
+    suffix = f"_{args.tag}" if args.tag else ""
 
     wide = load_wide()
     panel = build_panel(wide)
@@ -69,7 +74,7 @@ def main():
     rows, model, t0 = [], None, time.time()
     for i, origin in enumerate(origins):
         if model is None or i % args.retrain_every == 0:
-            model = fit(panel, origin)
+            model = fit(panel, origin, args.train_start)
         test = panel[panel["origin"] == origin].copy()
         test["xgb"] = np.clip(np.expm1(test["base"] + model.predict(design(test))), 0, None)
         test["median4"] = np.expm1(test["base"])  # median of the last 4 same weekdays
@@ -83,12 +88,11 @@ def main():
 
     pred = pd.concat(rows, ignore_index=True)
     Path("reports").mkdir(exist_ok=True)
-    pred.to_csv("reports/validation_predictions.csv", index=False)
-    model.get_booster().save_model("reports/xgb_last_fold.json")
-    report(pred)
+    pred.to_csv(f"reports/validation_predictions{suffix}.csv", index=False)
+    report(pred, suffix)
 
 
-def report(pred: pd.DataFrame):
+def report(pred: pd.DataFrame, suffix: str = ""):
     models = ["xgb", "median4", "snaive"]
     scored = pred[pred["h"].isin(SCORED) & pred["y"].notna()].copy()
     for m in models:
@@ -125,9 +129,9 @@ def report(pred: pd.DataFrame):
     by_origin.columns = models
     print("\n=== MASE (naive-7 scale) by origin ===")
     print(by_origin.round(3).to_string())
-    by_series.round(4).to_csv("reports/validation_by_series.csv")
-    by_origin.round(4).to_csv("reports/validation_by_origin.csv")
-    overall.round(4).to_csv("reports/validation_overall.csv")
+    by_series.round(4).to_csv(f"reports/validation_by_series{suffix}.csv")
+    by_origin.round(4).to_csv(f"reports/validation_by_origin{suffix}.csv")
+    overall.round(4).to_csv(f"reports/validation_overall{suffix}.csv")
 
 
 if __name__ == "__main__":
