@@ -1,0 +1,45 @@
+1429 days, 2023-01-01 to 2026-11-29, 20 series
+                                            first_obs  mean_2026  share_2026_%  growth_26_vs_25_%  cv_2026  zero_days  naive1_mae  naive7_mae  cn_long_holiday  hk_holiday_only
+Airport | Mainland                         2023-01-01    12286.0          8.49               11.2     0.39          0      1152.0      2290.0             1.52             0.73
+Airport | Other                            2023-01-01    19362.0         13.38               -1.6     0.20          0      1793.0      2165.0             0.86             1.05
+Express Rail Link West Kowloon | Mainland  2023-01-15    24283.0         16.78               10.0     0.38          2      4871.0      5389.0             1.65             0.71
+Express Rail Link West Kowloon | Other     2023-01-15     2433.0          1.68               28.4     0.33          2       183.0       292.0             0.84             1.06
+Lo Wu | Mainland                           2023-02-06    16223.0         11.21                7.2     0.33          0      2715.0      3334.0             1.64             0.83
+Lo Wu | Other                              2023-02-06      967.0          0.67                7.7     0.19          0        74.0       102.0             0.97             1.07
+Lok Ma Chau Spur Line | Mainland           2023-01-08    22474.0         15.53               21.1     0.39          0      4710.0      4412.0             1.69             0.83
+Lok Ma Chau Spur Line | Other              2023-01-08      574.0          0.40               14.9     0.20          0        63.0        70.0             1.07             1.05
+Heung Yuen Wai | Mainland                  2023-02-06     9293.0          6.42                3.4     0.32          3      1671.0      2021.0             1.20             0.81
+Heung Yuen Wai | Other                     2023-02-06      294.0          0.20               18.2     0.33          4        54.0        62.0             0.79             1.05
+Hong Kong-Zhuhai-Macao Bridge | Mainland   2023-01-01     6927.0          4.79                8.2     0.40          1       901.0      1630.0             1.76             0.88
+Hong Kong-Zhuhai-Macao Bridge | Other      2023-01-01     4834.0          3.34               -1.7     0.25          1       889.0       712.0             1.17             1.20
+Shenzhen Bay | Mainland                    2023-01-01    18122.0         12.52               19.8     0.34          0      2946.0      3210.0             1.51             0.76
+Shenzhen Bay | Other                       2023-01-01     1731.0          1.20               25.2     0.28          0       172.0       237.0             0.84             1.05
+China Ferry Terminal | Mainland            2023-01-08      460.0          0.32              -15.1     0.63         12       155.0       262.0             2.40             0.75
+China Ferry Terminal | Other               2023-01-08       49.0          0.03              -11.3     0.47         13        22.0        26.0             1.10             0.76
+Macao Ferry Terminal | Mainland            2023-01-08     1310.0          0.91               13.3     0.52          1       186.0       386.0             2.19             0.78
+Macao Ferry Terminal | Other               2023-01-08     2214.0          1.53              -13.7     0.29          1       355.0       402.0             1.10             1.06
+Man Kam To | Mainland                      2023-01-08      851.0          0.59               28.4     0.29         66       120.0       145.0             1.37             0.89
+Man Kam To | Other                         2023-01-08       16.0          0.01              -13.3     0.55         68         7.0         8.0             1.02             0.96
+
+Weekday profile 2026 (ratio to series mean):
+                                            Mon   Tue   Wed   Thu   Fri   Sat   Sun
+Airport | Mainland                         1.00  1.00  1.01  1.01  1.03  1.01  0.94
+Airport | Other                            0.95  0.90  0.96  1.04  1.17  1.05  0.94
+Express Rail Link West Kowloon | Mainland  0.86  0.82  0.85  0.91  1.06  1.43  1.07
+Express Rail Link West Kowloon | Other     0.99  0.95  0.95  0.96  1.06  1.07  1.02
+Lo Wu | Mainland                           0.93  0.83  0.86  0.92  1.02  1.33  1.10
+Lo Wu | Other                              1.00  0.93  0.93  0.96  1.02  1.09  1.06
+Lok Ma Chau Spur Line | Mainland           0.86  0.80  0.83  0.89  1.00  1.48  1.14
+Lok Ma Chau Spur Line | Other              0.96  0.88  0.90  0.93  1.03  1.20  1.10
+Heung Yuen Wai | Mainland                  0.94  0.86  0.92  0.91  0.93  1.25  1.17
+Heung Yuen Wai | Other                     0.92  0.95  0.98  0.98  1.08  1.04  1.05
+Hong Kong-Zhuhai-Macao Bridge | Mainland   0.94  0.87  0.90  0.92  0.99  1.19  1.18
+Hong Kong-Zhuhai-Macao Bridge | Other      0.92  0.79  0.82  0.86  0.99  1.36  1.24
+Shenzhen Bay | Mainland                    0.87  0.83  0.85  0.90  1.03  1.40  1.11
+Shenzhen Bay | Other                       0.93  0.91  0.94  0.99  1.14  1.09  1.00
+China Ferry Terminal | Mainland            0.95  0.85  0.89  0.92  1.05  1.26  1.07
+China Ferry Terminal | Other               0.98  0.92  0.90  1.07  1.15  1.08  0.90
+Macao Ferry Terminal | Mainland            0.94  0.87  0.91  0.92  1.06  1.20  1.09
+Macao Ferry Terminal | Other               0.92  0.85  0.84  0.95  1.15  1.24  1.04
+Man Kam To | Mainland                      0.92  0.93  0.98  0.93  0.97  1.20  1.07
+Man Kam To | Other                         0.93  0.97  1.11  1.00  1.10  0.92  0.97
