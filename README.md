@@ -21,6 +21,8 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | `tfc/features.py` | (시계열, 예측 시점, 예측일차) 단위의 학습 패널. 시차 피처와 예측 대상일의 달력 피처 |
 | `scripts/eda.py` | 탐색 그림과 요약표 → `reports/figures/`, `reports/eda_*` |
 | `scripts/validate_xgb.py` | XGBoost 롤링 검증 → `reports/validation_*` |
+| `scripts/validate_hypertree.py` | Hyper-Tree-AR 롤링 검증 → `reports/validation_predictions_hypertree.csv` |
+| `scripts/compare_hypertree.py` | XGBoost와 Hyper-Tree-AR 비교 → `reports/compare_hypertree_*` |
 | `reports/research_summary.md` | 이전 대회·문헌 조사 요약과 모델링 우선순위 |
 
 ## 실행
@@ -46,6 +48,16 @@ python -m scripts.validate_xgb
 - `--tag`: 출력 파일 이름 뒤에 붙일 접미사
 
 4코어 CPU 기준 약 6분이 걸립니다.
+
+Hyper-Tree-AR 비교는 `validate_xgb`를 먼저 실행한 뒤 아래 순서로 실행합니다. `validate_hypertree`는 약 7분이 걸립니다.
+
+```bash
+python -m scripts.validate_hypertree
+```
+
+```bash
+python -m scripts.compare_hypertree
+```
 
 ## 모델
 
@@ -84,3 +96,29 @@ python -m scripts.validate_xgb
 - **학습 시작 시점**: 학습 시작을 2023-05나 2024-01로 늦춰도 결과는 거의 같습니다(0.693, 0.693).
 
 시계열별·시점별·예측일차별 상세 결과는 `reports/validation_output.txt`에 있습니다.
+
+## 비교: Hyper-Tree-AR
+
+[Hyper-Trees](https://github.com/StatMixedML/Hyper-Trees)(`hypertrees-forecasting` 0.2.0)는 LightGBM이 AR 모형의 계수를 피처의 함수로 학습하고, 그 AR 모형이 재귀적으로 예측값을 만드는 방식입니다.
+
+**설정**
+- 모형: `log1p(y)`에 AR(56)
+- 계수를 정하는 피처: 시계열 ID와 예측 대상일의 달력(본토 연휴, 홍콩 공휴일, 요일 등). 20개 시계열을 하나의 모델로 학습합니다.
+- 중심화: 각 시계열을 학습 직전 56일의 평균 log 수준으로 중심화했고, `linear_tree`는 껐습니다.
+  - 저장소 기본 설정(`linear_tree` 켬, log 수준 그대로)으로는 15일 재귀 예측에서 계수 오차가 쌓여 예측이 발산했습니다.
+- 폐쇄일: 입력 이력에서는 1주 전 값으로 바꿨습니다. 평가에는 그대로 포함됩니다.
+- 검증: XGBoost와 같습니다(52개 시점, 4주마다 재학습, 2~15일차 채점).
+
+| 모델 | MASE (7일 naive) | MASE (1일 naive) | WAPE | 평상일 | 연휴·공휴일 | XGBoost보다 나은 시점 |
+|---|---|---|---|---|---|---|
+| **XGBoost** | **0.697** | **0.902** | **11.3%** | **0.647** | **1.094** | – |
+| 평균: XGBoost + Hyper-Tree | 0.746 | 0.965 | 12.3% | 0.681 | 1.250 | 16/52 |
+| Hyper-Tree-AR(56) | 0.893 | 1.157 | 15.3% | 0.801 | 1.616 | 5/52 |
+
+- **결론**: XGBoost가 더 좋습니다. Hyper-Tree-AR은 20개 시계열 모두에서 XGBoost보다 나쁘고, 둘을 평균해도 XGBoost 단독보다 나빠집니다.
+- **평상일과 연휴**: Hyper-Tree는 평상일에 24%, 연휴·공휴일에 48% 나쁩니다. 채점 대상일의 89%가 평상일이라 전체 격차의 대부분은 평상일에서 나옵니다.
+- **연휴에서 격차가 더 큰 이유**: Hyper-Tree-AR은 달력으로 AR 계수만 바꿀 수 있고, 연휴 효과를 직접 더하는 항(절편)이 없기 때문으로 보입니다.
+- **AR 차수 p**: 52개 시점 중 9개로 골랐습니다. p=7은 1.32, 28은 1.02, 56은 0.87, 84는 0.86이었고, 112는 발산했습니다. 그래서 Hyper-Tree 결과는 약간 낙관적입니다.
+- **라이선스**: Apache 2.0에 Commons Clause가 붙어 있어 판매 목적으로는 쓸 수 없습니다.
+
+상세 결과는 `reports/compare_hypertree_output.txt`에 있습니다.
