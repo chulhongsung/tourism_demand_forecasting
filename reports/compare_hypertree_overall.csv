@@ -1,0 +1,6 @@
+,MASE (naive-7),MASE (naive-1),WAPE %,ordinary day,holiday day,folds beating xgb
+xgb,0.6973,0.9018,11.3223,0.647,1.0935,0
+hypertree,0.8928,1.157,15.2827,0.8009,1.6163,5
+mean_xgb_hypertree,0.7456,0.9646,12.2804,0.6815,1.2501,16
+median4,1.1449,1.5227,20.9657,1.0435,1.9438,1
+snaive,1.2629,1.6586,23.3858,1.1532,2.1271,0
