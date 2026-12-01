@@ -67,6 +67,8 @@ def main():
                     help="training weight of rows whose target day is a holiday")
     ap.add_argument("--analog", action="store_true",
                     help="add last year's uplift on the matching holiday day (tfc.features.holiday_analogs)")
+    ap.add_argument("--analog-set", default="all", choices=["all", "mean"],
+                    help="all: key flag, 1y, 2y and mean uplift; mean: key flag and mean uplift only")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
     suffix = f"_{args.tag}" if args.tag else ""
@@ -74,7 +76,8 @@ def main():
     wide = load_wide()
     panel = build_panel(wide, analog=args.analog)
     global CAT_LEVELS, FEATURE_LIST
-    FEATURE_LIST = FEATURES + (ANALOG_FEATURES if args.analog else [])
+    analog_cols = ANALOG_FEATURES if args.analog_set == "all" else ["hol_key", "hol_uplift_mean"]
+    FEATURE_LIST = FEATURES + (analog_cols if args.analog else [])
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 
