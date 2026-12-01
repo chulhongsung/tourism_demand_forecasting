@@ -8,7 +8,7 @@ learn deviations (holidays, drift) rather than levels they cannot extrapolate.
 import numpy as np
 import pandas as pd
 
-from tfc.calendar import build_calendar
+from tfc.calendar import build_calendar, holiday_keys
 
 HORIZONS = range(1, 16)
 N_LAGS = 14
@@ -28,7 +28,41 @@ def _shift(a: np.ndarray, k: int) -> np.ndarray:
     return out
 
 
-def build_panel(wide: pd.DataFrame, horizons=HORIZONS) -> pd.DataFrame:
+def holiday_analogs(wide: pd.DataFrame, n_ahead: int) -> dict:
+    """Last year's (and the year before's) holiday uplift on the matching day, per series.
+
+    The uplift of a day is log1p(y) minus the median log1p(y) of the four same weekdays before it.
+    For a day with a holiday key (see tfc.calendar.holiday_keys) the matching day is the one with
+    the same key about a year (two years) earlier. Arrays cover the observed days plus n_ahead
+    days, so a target day t+h reads the value for its own date. Matching days are always more than
+    300 days back, hence observed at any origin used here.
+    """
+    dates = pd.date_range(wide.index[0], wide.index[-1] + pd.Timedelta(days=n_ahead), freq="D")
+    logy = np.log1p(wide.reindex(dates).values.astype(float))
+    stack = np.stack([_shift(logy, 7 * i) for i in range(1, 5)])
+    with np.errstate(all="ignore"):
+        uplift = logy - np.nanmedian(stack, axis=0)
+    keys = holiday_keys(dates[0], dates[-1]).reindex(dates)
+    pos = {d: i for i, d in enumerate(dates)}
+    by_key = {}
+    for d, k in keys.dropna().items():
+        by_key.setdefault(k, []).append(d)
+    out = {}
+    for years, name in [(1, "hol_uplift_1y"), (2, "hol_uplift_2y")]:
+        arr = np.full_like(uplift, np.nan)
+        for k, days in by_key.items():
+            for d in days:
+                target = d - pd.Timedelta(days=364 * years)
+                cands = [c for c in days if abs((c - target).days) <= 40]
+                if cands:
+                    c = min(cands, key=lambda c: abs((c - target).days))
+                    arr[pos[d]] = uplift[pos[c]]
+        out[name] = arr
+    out["hol_key"] = keys.notna().values.astype(float)
+    return out
+
+
+def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False) -> pd.DataFrame:
     dates, series = wide.index, list(wide.columns)
     n_days, n_series = wide.shape
     y = wide.values.astype(float)
@@ -53,6 +87,8 @@ def build_panel(wide: pd.DataFrame, horizons=HORIZONS) -> pd.DataFrame:
             base[r] = np.nanmedian(stack, axis=0)
         ref_special[r] = np.nansum(np.stack([_shift(special[:, None], r + 7 * i) for i in range(4)]), axis=0)[:, 0]
 
+    analogs = holiday_analogs(wide, max(horizons)) if analog else None
+
     t_idx = np.repeat(np.arange(n_days), n_series)
     s_idx = np.tile(np.arange(n_series), n_days)
     flat = lambda a: a.reshape(-1)  # (days, series) -> rows ordered like t_idx / s_idx
@@ -72,6 +108,12 @@ def build_panel(wide: pd.DataFrame, horizons=HORIZONS) -> pd.DataFrame:
         }
         for k in range(N_LAGS):
             f[f"lag{k}_rel"] = flat(lags[k])
+        if analogs is not None:
+            for name in ["hol_uplift_1y", "hol_uplift_2y"]:
+                f[name] = flat(analogs[name][h: h + n_days])
+            f["hol_key"] = analogs["hol_key"][h: h + n_days][t_idx]
+            with np.errstate(all="ignore"):
+                f["hol_uplift_mean"] = np.nanmean(np.stack([f["hol_uplift_1y"], f["hol_uplift_2y"]]), axis=0)
         cal_h = cal.iloc[h: h + n_days]  # calendar of the target day for each origin
         for c in CAL_COLS:
             f[c] = cal_h[c].values[t_idx]
@@ -85,3 +127,4 @@ FEATURES = (
      "ref_special", "spec7", "spec28"]
     + [f"lag{k}_rel" for k in range(N_LAGS)] + CAL_COLS
 )
+ANALOG_FEATURES = ["hol_key", "hol_uplift_1y", "hol_uplift_2y", "hol_uplift_mean"]

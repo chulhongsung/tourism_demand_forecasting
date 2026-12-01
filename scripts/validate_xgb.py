@@ -15,7 +15,7 @@ import pandas as pd
 import xgboost as xgb
 
 from tfc.data import load_wide
-from tfc.features import FEATURES, build_panel
+from tfc.features import ANALOG_FEATURES, FEATURES, build_panel
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
@@ -25,17 +25,18 @@ PARAMS = dict(
     subsample=0.8, colsample_bytree=0.8, enable_categorical=True, n_jobs=4, random_state=0,
 )
 CATEGORICAL = ["series_id", "cn_holiday_code", "dow"]
+FEATURE_LIST = list(FEATURES)
 SCORED = range(2, 16)
 
 
 def design(frame: pd.DataFrame) -> pd.DataFrame:
-    x = frame[FEATURES].copy()
+    x = frame[FEATURE_LIST].copy()
     for c in CATEGORICAL:
         x[c] = pd.Categorical(x[c], categories=CAT_LEVELS[c])
     return x
 
 
-def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None) -> xgb.XGBRegressor:
+def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_weight=1.0) -> xgb.XGBRegressor:
     train = panel[(panel["target_date"] <= origin) & panel["y"].notna()]
     if train_start is not None:  # drop early history (e.g. the 2023 post-reopening recovery)
         train = train[train["origin"] >= pd.Timestamp(train_start)]
@@ -44,7 +45,8 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None) -> xgb.XGBR
     closure = (train["y"] == 0) & (np.expm1(train["level"]) > 20)
     train = train[~closure]
     model = xgb.XGBRegressor(**PARAMS)
-    model.fit(design(train), train["resid"])
+    weight = np.where((train["cn_long_block"] == 1) | (train["hk_holiday"] == 1), holiday_weight, 1.0)
+    model.fit(design(train), train["resid"], sample_weight=weight)
     return model
 
 
@@ -61,20 +63,25 @@ def main():
     ap.add_argument("--step", type=int, default=7, help="days between origins")
     ap.add_argument("--retrain-every", type=int, default=4, help="refit the model every N folds")
     ap.add_argument("--train-start", default=None, help="ignore training rows with an origin before this date")
+    ap.add_argument("--holiday-weight", type=float, default=1.0,
+                    help="training weight of rows whose target day is a holiday")
+    ap.add_argument("--analog", action="store_true",
+                    help="add last year's uplift on the matching holiday day (tfc.features.holiday_analogs)")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
     suffix = f"_{args.tag}" if args.tag else ""
 
     wide = load_wide()
-    panel = build_panel(wide)
-    global CAT_LEVELS
+    panel = build_panel(wide, analog=args.analog)
+    global CAT_LEVELS, FEATURE_LIST
+    FEATURE_LIST = FEATURES + (ANALOG_FEATURES if args.analog else [])
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 
     rows, model, t0 = [], None, time.time()
     for i, origin in enumerate(origins):
         if model is None or i % args.retrain_every == 0:
-            model = fit(panel, origin, args.train_start)
+            model = fit(panel, origin, args.train_start, args.holiday_weight)
         test = panel[panel["origin"] == origin].copy()
         test["xgb"] = np.clip(np.expm1(test["base"] + model.predict(design(test))), 0, None)
         test["median4"] = np.expm1(test["base"])  # median of the last 4 same weekdays

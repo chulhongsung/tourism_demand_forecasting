@@ -82,3 +82,41 @@ def build_calendar(start, end) -> pd.DataFrame:
     # A day that is "not an ordinary day": used to flag contaminated reference weeks.
     cal["special"] = ((cal["cn_long_block"] == 1) | (cal["hk_holiday"] == 1) | (cal["cn_makeup"] == 1)).astype(int)
     return cal.loc[pd.Timestamp(start):pd.Timestamp(end)]
+
+
+WINDOW = 3  # days before / after a Mainland long block that get their own key
+
+
+def holiday_keys(start, end) -> pd.Series:
+    """A key per day that is the same for 'the same day' of a holiday in different years.
+
+    Inside a Mainland long block (3+ days off): 'cn<code>_in<pos>' (code = the holiday the block
+    is for, pos = day of the block). Up to WINDOW days before / after it: 'cn<code>_pre<k>' /
+    'cn<code>_post<k>'. A Hong Kong holiday outside such a block: 'hk_<name>' (and the next day
+    'hk_<name>_post1'). Other days: None. Used to find last year's matching day.
+    """
+    cal = build_calendar(pd.Timestamp(start) - pd.Timedelta(days=WINDOW + 1),
+                         pd.Timestamp(end) + pd.Timedelta(days=WINDOW + 1))
+    keys = pd.Series([None] * len(cal), index=cal.index, dtype=object)
+    run_id = (cal["cn_off"] != cal["cn_off"].shift()).cumsum()
+    for _, block in cal[cal["cn_long_block"] == 1].groupby(run_id[cal["cn_long_block"] == 1]):
+        code = int(block["cn_holiday_code"].max())
+        if code == 0:
+            continue
+        first, last = block.index[0], block.index[-1]
+        for k in range(1, WINDOW + 1):
+            for d, key in [(first - pd.Timedelta(days=k), f"cn{code}_pre{k}"),
+                           (last + pd.Timedelta(days=k), f"cn{code}_post{k}")]:
+                if d in keys.index and keys[d] is None:
+                    keys[d] = key
+        for pos, d in enumerate(block.index, 1):
+            keys[d] = f"cn{code}_in{pos}"
+    hk = holidays.HK(years=range(cal.index[0].year, cal.index[-1].year + 1))
+    for day, name in hk.items():
+        d = pd.Timestamp(day)
+        if d in keys.index and (keys[d] is None or "_in" not in keys[d]):
+            keys[d] = f"hk_{name}"
+            nxt = d + pd.Timedelta(days=1)
+            if nxt in keys.index and keys[nxt] is None:
+                keys[nxt] = f"hk_{name}_post1"
+    return keys.loc[pd.Timestamp(start):pd.Timestamp(end)]
