@@ -1,0 +1,138 @@
+"""Rolling-origin validation of a global XGBoost model, mirroring the TFC III rounds.
+
+For each origin T (last observed day) the model is trained only on targets dated <= T, forecasts
+T+1..T+15, and is scored on T+2..T+15 (the competition drops the first day).
+
+Run from the repository root:  python -m scripts.validate_xgb
+"""
+import argparse
+import time
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+
+from tfc.data import load_wide
+from tfc.features import FEATURES, build_panel
+
+warnings.filterwarnings("ignore", category=RuntimeWarning)
+
+PARAMS = dict(
+    objective="reg:absoluteerror",  # MASE rewards the median, so train on absolute error
+    tree_method="hist", n_estimators=600, learning_rate=0.05, max_depth=6, min_child_weight=5,
+    subsample=0.8, colsample_bytree=0.8, enable_categorical=True, n_jobs=4, random_state=0,
+)
+CATEGORICAL = ["series_id", "cn_holiday_code", "dow"]
+SCORED = range(2, 16)
+
+
+def design(frame: pd.DataFrame) -> pd.DataFrame:
+    x = frame[FEATURES].copy()
+    for c in CATEGORICAL:
+        x[c] = pd.Categorical(x[c], categories=CAT_LEVELS[c])
+    return x
+
+
+def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None) -> xgb.XGBRegressor:
+    train = panel[(panel["target_date"] <= origin) & panel["y"].notna()]
+    if train_start is not None:  # drop early history (e.g. the 2023 post-reopening recovery)
+        train = train[train["origin"] >= pd.Timestamp(train_start)]
+    # A zero on a series that normally has traffic is a closure (typhoon etc.): not learnable
+    # from the calendar, so keep it out of training. It stays in the evaluation.
+    closure = (train["y"] == 0) & (np.expm1(train["level"]) > 20)
+    train = train[~closure]
+    model = xgb.XGBRegressor(**PARAMS)
+    model.fit(design(train), train["resid"])
+    return model
+
+
+def naive_scales(wide: pd.DataFrame, origin: pd.Timestamp) -> pd.DataFrame:
+    """In-sample MAE of the one-step and the weekly naive forecast, per series (MASE denominators)."""
+    hist = wide.loc[:origin]
+    return pd.DataFrame({"scale1": hist.diff(1).abs().mean(), "scale7": hist.diff(7).abs().mean()})
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--last-origin", default="2026-11-14")
+    ap.add_argument("--folds", type=int, default=52)
+    ap.add_argument("--step", type=int, default=7, help="days between origins")
+    ap.add_argument("--retrain-every", type=int, default=4, help="refit the model every N folds")
+    ap.add_argument("--train-start", default=None, help="ignore training rows with an origin before this date")
+    ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
+    args = ap.parse_args()
+    suffix = f"_{args.tag}" if args.tag else ""
+
+    wide = load_wide()
+    panel = build_panel(wide)
+    global CAT_LEVELS
+    CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
+    origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
+
+    rows, model, t0 = [], None, time.time()
+    for i, origin in enumerate(origins):
+        if model is None or i % args.retrain_every == 0:
+            model = fit(panel, origin, args.train_start)
+        test = panel[panel["origin"] == origin].copy()
+        test["xgb"] = np.clip(np.expm1(test["base"] + model.predict(design(test))), 0, None)
+        test["median4"] = np.expm1(test["base"])  # median of the last 4 same weekdays
+        last_week = wide.loc[origin - pd.Timedelta(days=6): origin]
+        test["snaive"] = [last_week.loc[origin - pd.Timedelta(days=(-h) % 7), s]
+                          for h, s in zip(test["h"], test["series"])]
+        test = test.join(naive_scales(wide, origin), on="series")
+        rows.append(test[["origin", "target_date", "series", "h", "y", "xgb", "median4", "snaive",
+                          "scale1", "scale7", "cn_long_block", "hk_holiday"]])
+        print(f"fold {i + 1:2d}/{len(origins)} origin {origin.date()}  {time.time() - t0:5.0f}s", flush=True)
+
+    pred = pd.concat(rows, ignore_index=True)
+    Path("reports").mkdir(exist_ok=True)
+    pred.to_csv(f"reports/validation_predictions{suffix}.csv", index=False)
+    report(pred, suffix)
+
+
+def report(pred: pd.DataFrame, suffix: str = ""):
+    models = ["xgb", "median4", "snaive"]
+    scored = pred[pred["h"].isin(SCORED) & pred["y"].notna()].copy()
+    for m in models:
+        scored[f"ae_{m}"] = (scored[m] - scored["y"]).abs()
+    ae = [f"ae_{m}" for m in models]
+
+    def mase(frame, scale):
+        # MASE per (origin, series) = mean abs error over the 14 scored days / in-sample naive MAE,
+        # then averaged over series and origins.
+        g = frame.groupby(["origin", "series"])
+        per = g[ae].mean().div(g[scale].first(), axis=0)
+        return per
+
+    pd.set_option("display.width", 200)
+    per1, per7 = mase(scored, "scale1"), mase(scored, "scale7")
+    overall = pd.DataFrame({"MASE (naive-1 scale)": per1.mean(), "MASE (naive-7 scale)": per7.mean(),
+                            "MAE": scored[ae].mean(),
+                            "WAPE %": scored[ae].sum() / scored["y"].sum() * 100})
+    overall.index = models
+    print("\n=== Overall, days 2-15, %d origins x 20 series ===" % scored["origin"].nunique())
+    print(overall.round(3).to_string())
+
+    by_series = per7.groupby("series").mean()
+    by_series.columns = models
+    by_series["xgb_vs_snaive_%"] = (by_series["xgb"] / by_series["snaive"] - 1) * 100
+    print("\n=== MASE (naive-7 scale) by series ===")
+    print(by_series.round(3).to_string())
+
+    by_h = scored.assign(**{m: scored[f"ae_{m}"] / scored["scale7"] for m in models}).groupby("h")[models].mean()
+    print("\n=== Scaled abs error (naive-7 scale) by horizon ===")
+    print(by_h.round(3).T.to_string())
+
+    by_origin = per7.groupby("origin").mean()
+    by_origin.columns = models
+    print("\n=== MASE (naive-7 scale) by origin ===")
+    print(by_origin.round(3).to_string())
+    by_series.round(4).to_csv(f"reports/validation_by_series{suffix}.csv")
+    by_origin.round(4).to_csv(f"reports/validation_by_origin{suffix}.csv")
+    overall.round(4).to_csv(f"reports/validation_overall{suffix}.csv")
+
+
+if __name__ == "__main__":
+    main()

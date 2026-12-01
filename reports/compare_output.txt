@@ -1,0 +1,51 @@
+=== Overall, days 2-15, 52 origins x 20 series ===
+                   MASE (naive-1)  MASE (naive-7)       MAE  WAPE %  folds beating xgb
+xgb                         0.902           0.697   818.432  11.322                  0
+nbeats                      1.370           1.056  1385.295  19.164                  0
+nhits                       1.370           1.052  1366.468  18.904                  0
+nhits_cal                   1.158           0.895  1145.623  15.849                  8
+ens_xgb_nhits_cal           0.947           0.731   888.245  12.288                 20
+ens_all4                    1.068           0.823  1032.323  14.281                  8
+median4                     1.523           1.145  1515.497  20.966                  1
+snaive                      1.659           1.263  1690.434  23.386                  0
+
+=== Scaled abs error (naive-7) on holiday vs ordinary target days ===
+                xgb  nbeats  nhits  nhits_cal  ens_xgb_nhits_cal  ens_all4  median4  snaive
+day                                                                                        
+holiday day   1.094   1.862  1.869      1.649              1.258     1.483    1.944   2.127
+ordinary day  0.647   0.954  0.948      0.799              0.665     0.739    1.043   1.153
+
+=== MASE (naive-7) by series ===
+                                             xgb  nbeats  nhits  nhits_cal  ens_xgb_nhits_cal  ens_all4  median4  snaive
+series                                                                                                                  
+Airport | Mainland                         0.833   1.091  1.109      1.010              0.866     0.917    1.460   1.491
+Airport | Other                            0.825   1.145  1.162      1.029              0.818     0.917    1.171   1.258
+China Ferry Terminal | Mainland            0.362   0.596  0.638      0.540              0.416     0.483    0.635   0.768
+China Ferry Terminal | Other               0.504   0.571  0.580      0.570              0.503     0.512    0.613   0.717
+Express Rail Link West Kowloon | Mainland  0.558   1.112  1.071      0.851              0.636     0.793    1.195   1.317
+Express Rail Link West Kowloon | Other     1.158   1.725  1.695      1.197              1.096     1.292    2.060   1.950
+Heung Yuen Wai | Mainland                  0.554   0.975  0.947      0.764              0.596     0.728    1.028   1.136
+Heung Yuen Wai | Other                     1.153   1.415  1.398      1.276              1.150     1.213    1.419   1.658
+Hong Kong-Zhuhai-Macao Bridge | Mainland   0.476   0.894  0.916      0.738              0.551     0.647    1.192   1.217
+Hong Kong-Zhuhai-Macao Bridge | Other      0.571   0.972  0.886      0.847              0.621     0.677    0.832   0.978
+Lo Wu | Mainland                           0.493   0.918  0.908      0.744              0.565     0.666    1.000   1.160
+Lo Wu | Other                              0.778   1.138  1.231      0.969              0.822     0.924    1.319   1.337
+Lok Ma Chau Spur Line | Mainland           0.583   1.058  1.039      0.863              0.642     0.761    1.059   1.300
+Lok Ma Chau Spur Line | Other              0.744   1.179  1.156      0.919              0.771     0.892    1.136   1.311
+Macao Ferry Terminal | Mainland            0.494   0.912  0.938      0.754              0.565     0.688    1.204   1.274
+Macao Ferry Terminal | Other               0.677   0.876  0.852      0.833              0.710     0.726    0.827   0.954
+Man Kam To | Mainland                      0.775   1.099  1.093      0.995              0.828     0.907    1.019   1.233
+Man Kam To | Other                         0.828   0.934  0.962      0.939              0.830     0.856    0.929   1.177
+Shenzhen Bay | Mainland                    0.690   1.136  1.119      0.975              0.749     0.840    1.249   1.417
+Shenzhen Bay | Other                       0.891   1.384  1.330      1.091              0.893     1.023    1.551   1.605
+
+=== Scaled abs error (naive-7) by horizon ===
+h                     2      3      4      5      6      7      8      9      10     11     12     13     14     15
+xgb                0.608  0.586  0.557  0.591  0.736  0.798  0.817  0.689  0.658  0.606  0.618  0.775  0.834  0.890
+nbeats             0.762  0.777  0.802  0.928  1.075  1.184  1.177  1.049  1.001  1.025  1.117  1.257  1.338  1.297
+nhits              0.758  0.780  0.794  0.912  1.089  1.184  1.167  1.047  1.001  1.020  1.125  1.253  1.320  1.271
+nhits_cal          0.730  0.731  0.725  0.828  0.948  1.047  1.004  0.912  0.838  0.814  0.845  0.967  1.068  1.076
+ens_xgb_nhits_cal  0.627  0.613  0.590  0.654  0.761  0.836  0.841  0.754  0.697  0.660  0.667  0.788  0.860  0.892
+ens_all4           0.644  0.648  0.639  0.737  0.858  0.931  0.937  0.838  0.784  0.765  0.831  0.928  0.979  1.003
+median4            1.029  1.007  1.008  1.049  1.164  1.186  1.258  1.150  1.110  1.118  1.144  1.209  1.265  1.332
+snaive             1.096  0.979  0.962  1.119  1.316  1.364  1.412  1.261  1.201  1.203  1.299  1.455  1.480  1.534
