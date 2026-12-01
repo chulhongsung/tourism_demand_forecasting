@@ -1,0 +1,18 @@
+            MASE (naive-7)  ordinary  near holiday (±3d)  holiday
+base                 0.697     0.630               0.776    1.094
+analog               0.697     0.634               0.707    1.122
+w3                   0.704     0.643               0.812    1.030
+analogmean           0.700     0.638               0.697    1.130
+analog_w3            0.706     0.642               0.733    1.122
+
+=== scaled abs error by holiday ===
+                  base  analog     w3  analogmean  analog_w3
+cn_holiday_code                                             
+Dragon Boat      0.814   0.694  0.891       0.706      0.668
+HK only          0.869   0.840  0.884       0.856      0.867
+Labour Day       1.424   1.334  1.304       1.339      1.266
+Mid-autumn       0.946   1.204  0.744       0.892      0.943
+National Day     1.128   0.967  0.923       1.012      0.977
+New Year         1.717   1.969  1.749       2.119      1.908
+Spring Festival  0.955   1.144  0.879       1.154      1.193
+Tomb-sweeping    1.280   1.312  1.367       1.389      1.531
