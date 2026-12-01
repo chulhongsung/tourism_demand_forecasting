@@ -1,0 +1,33 @@
+=== Bottom 20 series, days 2-15, 52 origins ===
+                MASE (naive-7)  MASE (naive-1)  WAPE %  ordinary day  holiday day  vs xgb %  folds beating xgb
+xgb                      0.697           0.902  11.322         0.647        1.094     0.000                  0
+xgb42_base               0.712           0.923  11.435         0.655        1.165     2.129                 18
+ols                      1.233           1.513  11.834         1.091        2.358    76.870                  0
+wls_struct               0.992           1.233  11.585         0.886        1.826    42.228                  0
+wls_var                  0.710           0.921  11.426         0.653        1.160     1.839                 19
+mint_shrink_33           0.716           0.929  11.437         0.657        1.176     2.625                 16
+mint_shrink              0.717           0.931  11.471         0.659        1.178     2.876                 14
+
+=== MASE (naive-7) by series ===
+                                             xgb  xgb42_base    ols  wls_struct  wls_var  mint_shrink_33  mint_shrink
+series                                                                                                               
+Airport | Mainland                         0.833       0.856  0.860       0.850    0.857           0.903        0.906
+Airport | Other                            0.825       0.820  0.776       0.786    0.798           0.790        0.797
+China Ferry Terminal | Mainland            0.362       0.341  0.618       0.413    0.343           0.345        0.344
+China Ferry Terminal | Other               0.504       0.508  1.974       1.050    0.508           0.510        0.512
+Express Rail Link West Kowloon | Mainland  0.558       0.576  0.585       0.581    0.579           0.569        0.573
+Express Rail Link West Kowloon | Other     1.158       1.234  1.363       1.292    1.215           1.239        1.220
+Heung Yuen Wai | Mainland                  0.554       0.534  0.524       0.526    0.532           0.526        0.518
+Heung Yuen Wai | Other                     1.153       1.184  1.755       1.472    1.184           1.209        1.210
+Hong Kong-Zhuhai-Macao Bridge | Mainland   0.476       0.503  0.513       0.506    0.498           0.501        0.503
+Hong Kong-Zhuhai-Macao Bridge | Other      0.571       0.598  0.590       0.590    0.591           0.605        0.612
+Lo Wu | Mainland                           0.493       0.504  0.519       0.513    0.504           0.504        0.509
+Lo Wu | Other                              0.778       0.824  1.302       1.082    0.825           0.823        0.829
+Lok Ma Chau Spur Line | Mainland           0.583       0.560  0.563       0.561    0.563           0.572        0.574
+Lok Ma Chau Spur Line | Other              0.744       0.753  1.632       1.255    0.753           0.761        0.760
+Macao Ferry Terminal | Mainland            0.494       0.521  0.650       0.552    0.526           0.524        0.533
+Macao Ferry Terminal | Other               0.677       0.672  0.686       0.666    0.662           0.666        0.668
+Man Kam To | Mainland                      0.775       0.790  1.611       1.264    0.787           0.800        0.808
+Man Kam To | Other                         0.828       0.833  6.320       4.139    0.832           0.836        0.840
+Shenzhen Bay | Mainland                    0.690       0.699  0.706       0.704    0.706           0.684        0.681
+Shenzhen Bay | Other                       0.891       0.933  1.118       1.034    0.939           0.942        0.948
