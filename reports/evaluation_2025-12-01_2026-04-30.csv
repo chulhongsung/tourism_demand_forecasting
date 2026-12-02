@@ -1,0 +1,19 @@
+,MASE (naive-7),MASE (naive-1),WAPE %,ordinary days,holidays,vs XGBoost %
+"Recommended: XGB+LGBM average, both routed",0.6935,0.8846,10.6197,0.6541,1.1313,-1.9224
+"XGBoost, routed",0.6939,0.8877,10.5974,0.6514,1.1555,-1.8683
+"LightGBM, routed",0.7076,0.9003,10.9633,0.67,1.1341,0.0785
+XGBoost + LightGBM average,0.709,0.907,10.6639,0.6702,1.1313,0.2768
+XGBoost,0.7071,0.9068,10.6382,0.6652,1.1555,0.0
+XGBoost + holiday analog,0.7237,0.9271,11.2604,0.6657,1.2456,2.3531
+XGBoost + holiday weight 3,0.729,0.9322,10.9146,0.694,1.1665,3.103
+XGBoost + Fourier,0.7263,0.9299,10.9594,0.6859,1.1911,2.7198
+XGBoost + Canton (all series),0.7127,0.9103,10.9905,0.668,1.1913,0.7937
+XGBoost + Canton (Other only),0.7107,0.9102,10.7503,0.6697,1.1418,0.5188
+LightGBM,0.7242,0.9243,11.0086,0.687,1.1341,2.426
+LightGBM + Fourier,0.7282,0.9323,11.0938,0.6836,1.2296,2.9887
+LightGBM + Canton (all series),0.704,0.8968,10.7442,0.6633,1.1459,-0.4314
+LightGBM + Canton (Other only),0.7076,0.9044,10.8469,0.6685,1.1565,0.0693
+Hyper-Tree-AR,0.9229,1.19,14.7619,0.8455,1.5418,30.5156
+ETSformer,1.1379,1.4784,20.4516,1.0766,1.6276,60.9277
+"Same weekday, median of 4 weeks",1.194,1.5879,20.8967,1.1267,1.734,68.8587
+Seasonal naive (7 days),1.2783,1.6628,22.8345,1.2043,1.9265,80.7889
