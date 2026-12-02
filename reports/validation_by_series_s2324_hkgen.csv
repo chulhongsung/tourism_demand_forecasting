@@ -1,0 +1,21 @@
+series,xgb,median4,snaive,xgb_vs_snaive_%
+Airport | Mainland,2.0411,2.1973,1.9027,7.2744
+Airport | Other,1.912,1.6037,1.8428,3.7532
+China Ferry Terminal | Mainland,1.6622,1.4379,1.4852,11.9112
+China Ferry Terminal | Other,2.8237,2.1472,2.0866,35.3307
+Express Rail Link West Kowloon | Mainland,1.6165,1.4231,1.4534,11.2244
+Express Rail Link West Kowloon | Other,1.6044,1.6623,1.6835,-4.7023
+Heung Yuen Wai | Mainland,1.1805,1.2751,1.5223,-22.452
+Heung Yuen Wai | Other,1.4073,1.3679,1.6131,-12.7586
+Hong Kong-Zhuhai-Macao Bridge | Mainland,1.7218,1.5754,1.7337,-0.6878
+Hong Kong-Zhuhai-Macao Bridge | Other,1.2676,0.8796,1.1663,8.6919
+Lo Wu | Mainland,1.3338,1.3757,1.5167,-12.0572
+Lo Wu | Other,1.7365,1.3718,1.5354,13.0948
+Lok Ma Chau Spur Line | Mainland,1.4494,1.236,1.4299,1.3602
+Lok Ma Chau Spur Line | Other,1.0962,1.093,1.2714,-13.7818
+Macao Ferry Terminal | Mainland,1.6483,1.466,1.5195,8.4744
+Macao Ferry Terminal | Other,1.5212,1.1144,1.3731,10.7842
+Man Kam To | Mainland,1.343,1.2195,1.2733,5.4732
+Man Kam To | Other,1.1362,1.2587,1.5167,-25.0869
+Shenzhen Bay | Mainland,1.6397,1.509,1.4917,9.9225
+Shenzhen Bay | Other,1.1619,1.4726,1.5215,-23.6343
