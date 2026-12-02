@@ -1,13 +1,25 @@
-                 runs                      subset  rows  base  variant  change %
-       base -> canton                    all days 14560 0.697    0.694    -0.449
-       base -> canton             Dec-Apr targets  6040 0.707    0.713     0.794
-       base -> canton               Canton window  2800 0.810    0.754    -6.910
-       base -> canton Canton window, Other series  1400 1.018    0.926    -9.079
-       base -> canton      Dec-Apr, Canton window   920 0.725    0.677    -6.568
-       base -> canton       outside Canton window 11760 0.680    0.691     1.592
-s2425 -> s2425_canton                    all days  6440 0.870    0.857    -1.456
-s2425 -> s2425_canton             Dec-Apr targets  6020 0.850    0.830    -2.260
-s2425 -> s2425_canton               Canton window  1220 0.978    0.966    -1.273
-s2425 -> s2425_canton Canton window, Other series   610 1.184    1.120    -5.384
-s2425 -> s2425_canton      Dec-Apr, Canton window   920 0.876    0.836    -4.533
-s2425 -> s2425_canton       outside Canton window  5220 0.827    0.816    -1.370
+                       runs                      subset  rows  base  variant  change %
+             base -> canton                    all days 14560 0.697    0.694    -0.449
+             base -> canton             Dec-Apr targets  6040 0.707    0.713     0.794
+             base -> canton               Canton window  2800 0.810    0.754    -6.910
+             base -> canton Canton window, Other series  1400 1.018    0.926    -9.079
+             base -> canton      Dec-Apr, Canton window   920 0.725    0.677    -6.568
+             base -> canton       outside Canton window 11760 0.680    0.691     1.592
+       base -> canton_other                    all days 14560 0.697    0.689    -1.200
+       base -> canton_other             Dec-Apr targets  6040 0.707    0.711     0.519
+       base -> canton_other               Canton window  2800 0.810    0.747    -7.706
+       base -> canton_other Canton window, Other series  1400 1.018    0.894   -12.230
+       base -> canton_other      Dec-Apr, Canton window   920 0.725    0.694    -4.180
+       base -> canton_other       outside Canton window 11760 0.680    0.684     0.608
+      s2425 -> s2425_canton                    all days  6440 0.870    0.857    -1.456
+      s2425 -> s2425_canton             Dec-Apr targets  6020 0.850    0.830    -2.260
+      s2425 -> s2425_canton               Canton window  1220 0.978    0.966    -1.273
+      s2425 -> s2425_canton Canton window, Other series   610 1.184    1.120    -5.384
+      s2425 -> s2425_canton      Dec-Apr, Canton window   920 0.876    0.836    -4.533
+      s2425 -> s2425_canton       outside Canton window  5220 0.827    0.816    -1.370
+s2425 -> s2425_canton_other                    all days  6440 0.870    0.851    -2.203
+s2425 -> s2425_canton_other             Dec-Apr targets  6020 0.850    0.832    -2.101
+s2425 -> s2425_canton_other               Canton window  1220 0.978    0.951    -2.749
+s2425 -> s2425_canton_other Canton window, Other series   610 1.184    1.132    -4.391
+s2425 -> s2425_canton_other      Dec-Apr, Canton window   920 0.876    0.860    -1.765
+s2425 -> s2425_canton_other       outside Canton window  5220 0.827    0.811    -1.926
