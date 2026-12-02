@@ -29,9 +29,6 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | `scripts/evaluate_period.py` | 저장된 검증 예측으로 지정 기간(예측 대상일)의 모든 모델 성능 계산 → `reports/evaluation_<시작>_<끝>*` |
 | `scripts/compare_seasons.py` | 세 시즌(2025~26, 2024~25, 2023~24)의 모델·캔톤 방식·라우팅·앙상블 비교 |
 | `scripts/compare_canton.py` | 캔톤페어 피처 유무 비교 (전체, 12~4월, 캔톤페어 기간, Other 시계열) |
-| `tfc/tft.py` | Temporal Fusion Transformer (PyTorch) 와 시드 고정 함수 `set_seed` |
-| `scripts/validate_tft.py` | TFT 롤링 검증 → `reports/validation_predictions_tft_<tag>.csv` |
-| `scripts/compare_tft.py` | TFT 실행들을 트리 모델·앙상블과 비교 → `reports/compare_tft_<out>*` |
 | `scripts/compare_holiday.py` | XGBoost 실행 결과들을 평상일·연휴 앞뒤·연휴로 나눠 비교 |
 | `reports/research_summary.md` | 이전 대회·문헌 조사 요약과 모델링 우선순위 |
 
@@ -562,35 +559,3 @@ python -m scripts.evaluate_period --start 2025-12-01 --end 2026-04-30
 
 - **효과의 상한**: 공항 시계열은 20개 중 2개(12~4월 MASE 0.83, 1.00)라, 둘 다 10% 좋아져도 전체 MASE는 약 0.9% 줄어듭니다.
 - **권장 순서**: 먼저 무료 과거본으로 "예측 대상일의 실제 편수"를 넣는 오라클 실험을 합니다. 효과가 있으면 실시간 미래 일정을 위해 OAG 견적을 받습니다.
-
-## Temporal Fusion Transformer (TFT)와 미래 변수
-
-### 구현과 설정
-
-- **모델** (`tfc/tft.py`): Lim et al.(2021)의 TFT를 PyTorch로 직접 구현했습니다. 변수 선택 네트워크, 정적 공변량 인코더, LSTM 인코더·디코더, 해석 가능한 멀티헤드 어텐션, 분위수 출력(15%·50%·85%)으로 구성됩니다. `pytorch-forecasting`은 pandas 3과 호환이 불안정해서 쓰지 않았습니다.
-- **입력** (`scripts/validate_tft.py`)
-  - 정적 변수: 시계열 ID, Mainland/Other, 인코더 구간 log 수준의 평균·표준편차
-  - 과거 변수: 최근 56일 `log1p(y)`(인코더 평균 기준), 폐쇄일 대체 표시, 결측 표시
-  - 미래 변수(인코더·디코더 모든 날): `--known basic`은 요일·월·일·연중 위치(sin/cos)만 씁니다. `--known holiday`는 여기에 본토 연휴 블록(위치·길이·남은 일수), 조정 근무일, 홍콩 공휴일, 춘절까지 남은 날짜를 더합니다. `--yearend`, `--canton`, `--hk-general`로 연말 주간, 캔톤페어, 홍콩 일반 공휴일을 추가합니다.
-- **학습**: 핀볼 손실, 중앙값을 점예측으로 씁니다. 은닉 32, 헤드 4, 드롭아웃 0.1, 배치 256, OneCycle(최대 학습률 3e-3), 8 epoch입니다. 폐쇄일은 입력에서 1주 전 값으로 바꾸고 손실에서는 뺍니다.
-- **epoch 수**: 평가 기간 전의 시점 3개(2025-06-07, 09-20, 10-25)로 4·8·12 epoch를 비교해 8로 정했습니다.
-- **검증**: XGBoost와 같은 방식(매주 예측, 4시점마다 재학습, 2~15일차 채점)으로 대회 기간에 해당하는 2025~26 시즌 23개 시점(2025-11-22 ~ 2026-04-25)을 돌렸습니다. 채점은 예측 대상일 2025-12-01 ~ 2026-04-30입니다.
-
-### 재현성
-
-- 재학습할 때마다 `tfc.tft.set_seed(seed × 1000 + 시점 번호)`로 Python·NumPy·PyTorch 난수를 고정합니다. 배치 순서도 같은 시드의 생성기에서 뽑습니다.
-- 결정적 연산(`torch.use_deterministic_algorithms(True)`)과 스레드 4개로 고정했습니다. 같은 설정으로 두 번 돌려 예측이 비트 단위까지 같은 것을 확인했습니다.
-- 실행 설정과 라이브러리 버전은 `reports/tft_config_<tag>.json`에, 전체 패키지 버전은 `requirements-lock.txt`에 있습니다. 스레드 수, 하드웨어(CPU/GPU), 라이브러리 버전이 다르면 결과가 조금 달라질 수 있습니다.
-- 실행 환경: CPU 4코어, GPU 없음. 실험 하나에 약 40분이 걸립니다.
-
-```bash
-python -m venv .venv && . .venv/bin/activate && pip install -r requirements-lock.txt
-```
-
-```bash
-python -m scripts.validate_tft --last-origin 2026-04-25 --folds 23 --known holiday --tag s2526_holiday
-```
-
-```bash
-python -m scripts.compare_tft s2526_basic s2526_holiday s2526_full --start 2025-12-01 --end 2026-04-30 --out s2526_dec_apr
-```
