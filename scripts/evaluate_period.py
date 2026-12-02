@@ -99,9 +99,9 @@ def main():
     print("\n=== MASE (naive-7) by series ===")
     print(by_series[ORDER[:1] + ["XGBoost", "LightGBM", "Hyper-Tree-AR", "ETSformer"]].round(3).to_string())
     stem = f"reports/evaluation_{start.date()}_{end.date()}"
-    overall.round(4).to_csv(f"{stem}.csv")
-    by_month.round(4).to_csv(f"{stem}_by_month.csv")
-    by_series.round(4).to_csv(f"{stem}_by_series.csv")
+    overall.round(6).to_csv(f"{stem}.csv")
+    by_month.round(6).to_csv(f"{stem}_by_month.csv")
+    by_series.round(6).to_csv(f"{stem}_by_series.csv")
 
 
 if __name__ == "__main__":
