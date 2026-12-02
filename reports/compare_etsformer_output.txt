@@ -1,0 +1,39 @@
+=== days 2-15, 52 origins x 20 series ===
+                    MASE (naive-7)  MASE (naive-1)  WAPE %  ordinary day  holiday day  folds beating xgb
+xgb                          0.697           0.902  11.322         0.647        1.094                  0
+etsformer                    1.105           1.446  21.288         0.998        1.952                  0
+mean_xgb_etsformer           0.834           1.087  14.768         0.764        1.390                  9
+median4                      1.145           1.523  20.966         1.043        1.944                  1
+snaive                       1.263           1.659  23.386         1.153        2.127                  0
+
+=== MASE (naive-7) by series ===
+                                             xgb  etsformer  mean_xgb_etsformer  median4  snaive
+series                                                                                          
+Airport | Mainland                         0.833      1.261               0.967    1.460   1.491
+Airport | Other                            0.825      1.221               0.925    1.171   1.258
+China Ferry Terminal | Mainland            0.362      0.636               0.468    0.635   0.768
+China Ferry Terminal | Other               0.504      0.558               0.514    0.613   0.717
+Express Rail Link West Kowloon | Mainland  0.558      1.220               0.803    1.195   1.317
+Express Rail Link West Kowloon | Other     1.158      1.583               1.287    2.060   1.950
+Heung Yuen Wai | Mainland                  0.554      0.994               0.717    1.028   1.136
+Heung Yuen Wai | Other                     1.153      1.294               1.180    1.419   1.658
+Hong Kong-Zhuhai-Macao Bridge | Mainland   0.476      1.081               0.715    1.192   1.217
+Hong Kong-Zhuhai-Macao Bridge | Other      0.571      1.026               0.729    0.832   0.978
+Lo Wu | Mainland                           0.493      1.051               0.694    1.000   1.160
+Lo Wu | Other                              0.778      1.234               0.922    1.319   1.337
+Lok Ma Chau Spur Line | Mainland           0.583      1.202               0.786    1.059   1.300
+Lok Ma Chau Spur Line | Other              0.744      1.139               0.862    1.136   1.311
+Macao Ferry Terminal | Mainland            0.494      1.148               0.759    1.204   1.274
+Macao Ferry Terminal | Other               0.677      0.895               0.733    0.827   0.954
+Man Kam To | Mainland                      0.775      1.050               0.834    1.019   1.233
+Man Kam To | Other                         0.828      0.916               0.858    0.929   1.177
+Shenzhen Bay | Mainland                    0.690      1.296               0.897    1.249   1.417
+Shenzhen Bay | Other                       0.891      1.304               1.040    1.551   1.605
+
+=== Scaled abs error (naive-7) by horizon ===
+h                      2      3      4      5      6      7      8      9      10     11     12     13     14     15
+xgb                 0.608  0.586  0.557  0.591  0.736  0.798  0.817  0.689  0.658  0.606  0.618  0.775  0.834  0.890
+etsformer           0.811  0.810  0.925  1.045  1.121  1.311  1.179  1.061  1.047  1.096  1.167  1.218  1.413  1.270
+mean_xgb_etsformer  0.665  0.645  0.673  0.757  0.848  0.965  0.942  0.824  0.796  0.794  0.828  0.890  1.031  1.022
+median4             1.029  1.007  1.008  1.049  1.164  1.186  1.258  1.150  1.110  1.118  1.144  1.209  1.265  1.332
+snaive              1.096  0.979  0.962  1.119  1.316  1.364  1.412  1.261  1.201  1.203  1.299  1.455  1.480  1.534

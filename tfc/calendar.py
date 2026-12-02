@@ -82,3 +82,92 @@ def build_calendar(start, end) -> pd.DataFrame:
     # A day that is "not an ordinary day": used to flag contaminated reference weeks.
     cal["special"] = ((cal["cn_long_block"] == 1) | (cal["hk_holiday"] == 1) | (cal["cn_makeup"] == 1)).astype(int)
     return cal.loc[pd.Timestamp(start):pd.Timestamp(end)]
+
+
+WINDOW = 3  # days before / after a Mainland long block that get their own key
+
+
+def holiday_keys(start, end) -> pd.Series:
+    """A key per day that is the same for 'the same day' of a holiday in different years.
+
+    Inside a Mainland long block (3+ days off): 'cn<code>_in<pos>' (code = the holiday the block
+    is for, pos = day of the block). Up to WINDOW days before / after it: 'cn<code>_pre<k>' /
+    'cn<code>_post<k>'. A Hong Kong holiday outside such a block: 'hk_<name>' (and the next day
+    'hk_<name>_post1'). Other days: None. Used to find last year's matching day.
+    """
+    cal = build_calendar(pd.Timestamp(start) - pd.Timedelta(days=WINDOW + 1),
+                         pd.Timestamp(end) + pd.Timedelta(days=WINDOW + 1))
+    keys = pd.Series([None] * len(cal), index=cal.index, dtype=object)
+    run_id = (cal["cn_off"] != cal["cn_off"].shift()).cumsum()
+    for _, block in cal[cal["cn_long_block"] == 1].groupby(run_id[cal["cn_long_block"] == 1]):
+        code = int(block["cn_holiday_code"].max())
+        if code == 0:
+            continue
+        first, last = block.index[0], block.index[-1]
+        for k in range(1, WINDOW + 1):
+            for d, key in [(first - pd.Timedelta(days=k), f"cn{code}_pre{k}"),
+                           (last + pd.Timedelta(days=k), f"cn{code}_post{k}")]:
+                if d in keys.index and keys[d] is None:
+                    keys[d] = key
+        for pos, d in enumerate(block.index, 1):
+            keys[d] = f"cn{code}_in{pos}"
+    hk = holidays.HK(years=range(cal.index[0].year, cal.index[-1].year + 1))
+    for day, name in hk.items():
+        d = pd.Timestamp(day)
+        if d in keys.index and (keys[d] is None or "_in" not in keys[d]):
+            keys[d] = f"hk_{name}"
+            nxt = d + pd.Timedelta(days=1)
+            if nxt in keys.index and keys[nxt] is None:
+                keys[nxt] = f"hk_{name}_post1"
+    return keys.loc[pd.Timestamp(start):pd.Timestamp(end)]
+
+
+# Canton Fair (China Import and Export Fair, Guangzhou): three 5-day phases per session.
+# Confirmed for the 139th (spring 2026) and 140th (autumn 2026) sessions from official notices;
+# 2023-2025 follow the same schedule (the Other arrivals via XRL / Shenzhen Bay peak at the end
+# of phases 1 and 2 on these dates every year). Spring 2027: phase 1 (Apr 15-19) is the expected
+# date in public listings, phases 2-3 assume the usual pattern; re-check once announced.
+def _canton_sessions():
+    out = []
+    for y in range(2023, 2028):
+        out.append([(f"{y}-04-15", f"{y}-04-19"), (f"{y}-04-23", f"{y}-04-27"), (f"{y}-05-01", f"{y}-05-05")])
+        out.append([(f"{y}-10-15", f"{y}-10-19"), (f"{y}-10-23", f"{y}-10-27"), (f"{y}-10-31", f"{y}-11-04")])
+    return [[(pd.Timestamp(a), pd.Timestamp(b)) for a, b in s] for s in out]
+
+
+CANTON_SESSIONS = _canton_sessions()
+CANTON_COLS = ["cf_phase", "cf_day", "cf_days_to_end", "cf_days_since_end", "cf_session_day"]
+CF_CAP = 15
+
+
+def canton_calendar(start, end) -> pd.DataFrame:
+    """Canton Fair features per day, all known in advance.
+
+    cf_phase: 1-3 on a fair day, else 0. cf_day: day within the phase (1-5). cf_days_to_end /
+    cf_days_since_end: days to the next / since the last phase end (capped at 15; the exodus of
+    overseas buyers to Hong Kong peaks around phase ends). cf_session_day: days since the session's
+    first day, from -7 to 27, else NaN.
+    """
+    idx = pd.date_range(pd.Timestamp(start), pd.Timestamp(end), freq="D")
+    cal = pd.DataFrame(index=idx)
+    cal["cf_phase"], cal["cf_day"] = 0, 0
+    cal["cf_session_day"] = np.nan
+    ends = []
+    for session in CANTON_SESSIONS:
+        first = session[0][0]
+        rel = (idx - first).days
+        near = (rel >= -7) & (rel <= 27)
+        cal.loc[near, "cf_session_day"] = rel[near]
+        for k, (a, b) in enumerate(session, 1):
+            days = (idx >= a) & (idx <= b)
+            cal.loc[days, "cf_phase"] = k
+            cal.loc[days, "cf_day"] = (idx[days] - a).days + 1
+            ends.append(b)
+    ends = pd.DatetimeIndex(sorted(ends))
+    nxt = ends.searchsorted(idx, side="left")
+    prv = ends.searchsorted(idx, side="right") - 1
+    to_end = [(ends[i] - d).days if i < len(ends) else CF_CAP for i, d in zip(nxt, idx)]
+    since = [(d - ends[i]).days if i >= 0 else CF_CAP for i, d in zip(prv, idx)]
+    cal["cf_days_to_end"] = np.minimum(to_end, CF_CAP)
+    cal["cf_days_since_end"] = np.minimum(since, CF_CAP)
+    return cal

@@ -7,3 +7,6 @@ matplotlib
 holidays
 chinesecalendar
 hypertrees-forecasting
+einops
+torch
+scipy
