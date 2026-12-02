@@ -377,6 +377,18 @@ python -m scripts.forecast
 python -m scripts.forecast --origin 2026-11-29 --data data/pre-training_data.xlsx --out reports/forecasts/my_forecast.csv
 ```
 
+**1라운드(기준일 2026-12-13) 권장 실행**: 연말 주간과 홍콩 일반 공휴일 피처를 켭니다(아래 "1라운드 대비 평가" 참고).
+
+```bash
+python -m scripts.forecast --origin 2026-12-13 --yearend --hk-general --data <새 데이터 파일>
+```
+
+- `--yearend`: 연말 주간 피처(`ye_week`, `ye_day`)를 기본 XGBoost·LightGBM에 넣습니다.
+- `--hk-general`: 홍콩 일반 공휴일 전체(성금요일 등)를 기본 XGBoost·LightGBM에 반영합니다.
+- 두 옵션은 검증한 설정대로 기본 모델 2개에만 들어갑니다. 캔톤 모델 2개는 그대로입니다(캔톤페어 기간의 두 시계열에만 쓰임).
+- 출력 파일 이름에 `_ye`, `_hkgen`이 붙습니다(예: `forecast_2026-12-13_ye_hkgen.csv`).
+- 확인: 기준일 2025-12-14로 두 옵션을 켜고 돌린 XGBoost·LightGBM 예측이 라운드 재현 검증 실행(`r1_xgb_yehk_s0`, `r1_lgbm_yehk_s0`)과 반올림 오차(0.05 이하) 안에서 같습니다.
+
 **동작**
 - 기준일까지의 데이터로 모델 4개를 학습합니다: XGBoost, LightGBM, 그리고 각각 캔톤 피처를 Other에만 넣은 버전입니다. 4코어 CPU 기준 약 1분 걸립니다.
 - XRL · Other와 Shenzhen Bay · Other의 캔톤페어 기간 날짜만 캔톤 모델의 예측으로 바꾼 뒤, XGBoost와 LightGBM을 평균합니다.

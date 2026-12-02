@@ -10,9 +10,14 @@
 
 Forecasts cover T+1 .. T+15 for all 20 series (the competition scores days 2-15).
 
+Options --yearend (year-end week features, tfc.calendar.yearend_calendar) and --hk-general (all Hong
+Kong general holidays, e.g. Good Friday, not only statutory ones) are added to the two plain models,
+as validated (README, "1라운드 대비 평가"). The Canton models stay as validated, without them; they
+are only used for the two routed series inside a Canton Fair window.
+
 Run from the repository root:
-    python -m scripts.forecast [--origin YYYY-MM-DD] [--data PATH] [--out PATH]
-Output (default reports/forecasts/forecast_<T>.csv): one row per series and day with the final
+    python -m scripts.forecast [--origin YYYY-MM-DD] [--data PATH] [--yearend] [--hk-general] [--out PATH]
+Output (default reports/forecasts/forecast_<T>[_ye][_hkgen].csv): one row per series and day with the final
 forecast and the four component forecasts.
 """
 import argparse
@@ -55,6 +60,9 @@ def main():
     ap.add_argument("--origin", default=None, help="last observed day used (default: last day in the data)")
     ap.add_argument("--data", default=str(DATA_PATH), help="Excel file in the competition layout")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--yearend", action="store_true", help="add year-end week features to the plain models")
+    ap.add_argument("--hk-general", action="store_true",
+                    help="use all HK general holidays (Good Friday etc.) in the plain models")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -67,9 +75,9 @@ def main():
         raise ValueError("missing values in the last 28 days before the origin; the baseline needs them")
 
     t0 = time.time()
-    plain = build_panel(wide)
+    plain = build_panel(wide, yearend=args.yearend, hk_general=args.hk_general)
     canton = vx.canton_other_only(build_panel(wide, canton=True))
-    f_plain, f_canton = vx.feature_list(), vx.feature_list(canton=True)
+    f_plain, f_canton = vx.feature_list(yearend=args.yearend), vx.feature_list(canton=True)
 
     comp = {}
     for model in ["xgb", "lgbm"]:
@@ -91,10 +99,13 @@ def main():
     out = out.sort_values(["series", "target_date"])
     cols = ["origin", "target_date", "h", "series", "forecast", "xgb", "lgbm", "xgb_canton", "lgbm_canton",
             "canton_routed"]
-    path = Path(args.out or f"reports/forecasts/forecast_{origin.date()}.csv")
+    suffix = ("_ye" if args.yearend else "") + ("_hkgen" if args.hk_general else "")
+    path = Path(args.out or f"reports/forecasts/forecast_{origin.date()}{suffix}.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
     out[cols].round(1).to_csv(path, index=False)
-    print(f"wrote {path} ({len(out)} rows, {int(routed.sum())} routed to the Canton models)")
+    print(f"wrote {path} ({len(out)} rows, {int(routed.sum())} routed to the Canton models; "
+          f"plain models: year-end {'on' if args.yearend else 'off'}, "
+          f"HK holidays {'general' if args.hk_general else 'statutory'})")
 
 
 if __name__ == "__main__":
