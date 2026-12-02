@@ -1,0 +1,21 @@
+series,TFT tune_e4,TFT tune_e8,TFT tune_e12,Seasonal naive (7 days)
+Airport | Mainland,0.986201,0.984804,1.012517,1.267961
+Airport | Other,1.598319,1.886225,1.519629,1.42574
+China Ferry Terminal | Mainland,0.648511,0.605751,0.560688,1.017626
+China Ferry Terminal | Other,0.637728,0.750053,0.76176,0.95622
+Express Rail Link West Kowloon | Mainland,0.759028,0.62477,0.670833,1.485728
+Express Rail Link West Kowloon | Other,1.674803,1.372399,1.606322,2.069057
+Heung Yuen Wai | Mainland,0.750053,0.750036,0.912985,1.080162
+Heung Yuen Wai | Other,1.355538,1.157467,1.017763,1.878019
+Hong Kong-Zhuhai-Macao Bridge | Mainland,0.699265,0.687389,0.674699,1.103144
+Hong Kong-Zhuhai-Macao Bridge | Other,1.085986,1.053751,1.113013,1.16176
+Lo Wu | Mainland,0.654988,0.625479,0.69236,1.253662
+Lo Wu | Other,1.198124,1.036122,1.020121,1.12202
+Lok Ma Chau Spur Line | Mainland,0.630216,0.596639,0.683848,1.443687
+Lok Ma Chau Spur Line | Other,0.828164,0.944451,0.926483,1.2805
+Macao Ferry Terminal | Mainland,0.732455,0.736376,0.907912,1.196653
+Macao Ferry Terminal | Other,1.142486,1.235087,1.183625,1.491005
+Man Kam To | Mainland,0.848232,0.845065,0.867497,1.374777
+Man Kam To | Other,0.883331,0.854111,0.885324,1.519093
+Shenzhen Bay | Mainland,1.116484,0.882742,0.9658,1.735518
+Shenzhen Bay | Other,1.443756,1.309378,1.419154,1.813713

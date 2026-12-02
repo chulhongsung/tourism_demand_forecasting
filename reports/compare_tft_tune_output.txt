@@ -1,0 +1,44 @@
+(tree-model predictions do not cover these origins; TFT and naive only)
+3 origins, 840 scored rows (days 2-15), target dates 2025-06-09 .. 2025-11-09, 14.3% holidays
+
+                         MASE (naive-7)  MASE (naive-1)  WAPE %  ordinary days  holidays  vs TFT tune_e4 %  origins beating TFT tune_e4
+TFT tune_e4                       0.984           1.253  17.420          1.019     1.129             0.000                            0
+TFT tune_e8                       0.947           1.207  16.583          0.989     1.132            -3.739                            2
+TFT tune_e12                      0.970           1.243  17.204          0.993     1.196            -1.379                            2
+Seasonal naive (7 days)           1.384           1.753  27.388          1.220     2.222            40.676                            0
+
+=== MASE (naive-7) by target month ===
+         TFT tune_e4  TFT tune_e8  TFT tune_e12  Seasonal naive (7 days)
+2025-06        0.589        0.544         0.572                    0.859
+2025-09        1.682        1.623         1.613                    1.917
+2025-10        1.132        1.100         1.178                    2.095
+2025-11        0.735        0.727         0.715                    0.877
+
+=== MASE (naive-7) by series ===
+                                           TFT tune_e4  TFT tune_e8  TFT tune_e12  Seasonal naive (7 days)
+series                                                                                                    
+Airport | Mainland                               0.986        0.985         1.013                    1.268
+Airport | Other                                  1.598        1.886         1.520                    1.426
+China Ferry Terminal | Mainland                  0.649        0.606         0.561                    1.018
+China Ferry Terminal | Other                     0.638        0.750         0.762                    0.956
+Express Rail Link West Kowloon | Mainland        0.759        0.625         0.671                    1.486
+Express Rail Link West Kowloon | Other           1.675        1.372         1.606                    2.069
+Heung Yuen Wai | Mainland                        0.750        0.750         0.913                    1.080
+Heung Yuen Wai | Other                           1.356        1.157         1.018                    1.878
+Hong Kong-Zhuhai-Macao Bridge | Mainland         0.699        0.687         0.675                    1.103
+Hong Kong-Zhuhai-Macao Bridge | Other            1.086        1.054         1.113                    1.162
+Lo Wu | Mainland                                 0.655        0.625         0.692                    1.254
+Lo Wu | Other                                    1.198        1.036         1.020                    1.122
+Lok Ma Chau Spur Line | Mainland                 0.630        0.597         0.684                    1.444
+Lok Ma Chau Spur Line | Other                    0.828        0.944         0.926                    1.280
+Macao Ferry Terminal | Mainland                  0.732        0.736         0.908                    1.197
+Macao Ferry Terminal | Other                     1.142        1.235         1.184                    1.491
+Man Kam To | Mainland                            0.848        0.845         0.867                    1.375
+Man Kam To | Other                               0.883        0.854         0.885                    1.519
+Shenzhen Bay | Mainland                          1.116        0.883         0.966                    1.736
+Shenzhen Bay | Other                             1.444        1.309         1.419                    1.814
+
+=== Share of actuals inside the TFT 15%-85% interval (nominal 70%) ===
+tune_e4     0.625
+tune_e8     0.560
+tune_e12    0.536
