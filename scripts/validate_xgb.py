@@ -68,6 +68,7 @@ def main():
                     help="training weight of rows whose target day is a holiday")
     ap.add_argument("--analog", action="store_true",
                     help="add last year's uplift on the matching holiday day (tfc.features.holiday_analogs)")
+    ap.add_argument("--seed", type=int, default=0, help="XGBoost random_state (row / column subsampling)")
     ap.add_argument("--canton", action="store_true",
                     help="add Canton Fair calendar features of the target day (tfc.calendar.canton_calendar)")
     ap.add_argument("--canton-scope", default="all", choices=["all", "other"],
@@ -76,6 +77,7 @@ def main():
                     help="all: key flag, 1y, 2y and mean uplift; mean: key flag and mean uplift only")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
+    PARAMS["random_state"] = args.seed
     suffix = f"_{args.tag}" if args.tag else ""
 
     wide = load_wide()
