@@ -28,13 +28,18 @@ RUNS = {
     "LightGBM + Fourier": ("lgbm_fourier", "xgb"),
     "LightGBM + Canton (all series)": ("lgbm_canton", "xgb"),
     "LightGBM + Canton (Other only)": ("lgbm_canton_other", "xgb"),
+    "XGBoost + year-end": ("ye", "xgb"),
+    "XGBoost + HK general holidays": ("hkgen", "xgb"),
+    "XGBoost + year-end + HK general": ("yehk", "xgb"),
+    "LightGBM + year-end + HK general": ("lgbm_yehk", "xgb"),
+    "Theta": ("theta", "xgb"),
     "Hyper-Tree-AR": ("hypertree", "hypertree"),
     "ETSformer": ("etsformer", "etsformer"),
     "Same weekday, median of 4 weeks": ("", "median4"),
     "Seasonal naive (7 days)": ("", "snaive"),
 }
 ORDER = ["Recommended: XGB+LGBM average, both routed", "XGBoost, routed", "LightGBM, routed",
-         "XGBoost + LightGBM average"]
+         "XGBoost + LightGBM average", "Recommended, year-end + HK general (XGB+LGBM, routed)"]
 
 
 def main():
@@ -64,6 +69,8 @@ def main():
     preds["LightGBM, routed"] = preds["LightGBM"].where(~routed, preds["LightGBM + Canton (Other only)"])
     preds["XGBoost + LightGBM average"] = (preds["XGBoost"] + preds["LightGBM"]) / 2
     preds[ORDER[0]] = (preds["XGBoost, routed"] + preds["LightGBM, routed"]) / 2
+    preds[ORDER[4]] = (preds["XGBoost + year-end + HK general"].where(~routed, preds["XGBoost + Canton (Other only)"])
+                       + preds["LightGBM + year-end + HK general"].where(~routed, preds["LightGBM + Canton (Other only)"])) / 2
     preds = preds[ORDER + list(RUNS)]
 
     ae = preds.sub(base["y"], axis=0).abs()
@@ -88,6 +95,8 @@ def main():
     month = dates.to_period("M")
     by_month = pd.DataFrame({str(m): mase(month == m) for m in sorted(month.unique())}).T
     by_series = mase(by="series")
+    by_day = ae.groupby(level="target_date").sum().div(
+        base["scale7"].groupby(level="target_date").sum(), axis=0)  # summed abs error / summed scale
 
     pd.set_option("display.width", 220)
     print(f"Evaluation period {start.date()} .. {end.date()}: {base.index.get_level_values('origin').nunique()} "
@@ -98,10 +107,14 @@ def main():
           .round(3).to_string())
     print("\n=== MASE (naive-7) by series ===")
     print(by_series[ORDER[:1] + ["XGBoost", "LightGBM", "Hyper-Tree-AR", "ETSformer"]].round(3).to_string())
+    show = ORDER[:1] + [ORDER[4], "XGBoost", "LightGBM", "XGBoost + year-end + HK general", "Theta"]
+    print("\n=== Scaled abs error (sum of abs errors / sum of naive-7 scales) by target date ===")
+    print(by_day[show].round(3).to_string())
     stem = f"reports/evaluation_{start.date()}_{end.date()}"
     overall.round(6).to_csv(f"{stem}.csv")
     by_month.round(6).to_csv(f"{stem}_by_month.csv")
     by_series.round(6).to_csv(f"{stem}_by_series.csv")
+    by_day.round(6).to_csv(f"{stem}_by_day.csv")
 
 
 if __name__ == "__main__":

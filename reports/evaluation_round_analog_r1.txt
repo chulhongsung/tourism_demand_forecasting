@@ -1,0 +1,57 @@
+Origin 2025-12-14, scored target dates 2025-12-16 .. 2025-12-29 (days 2-15), 20 series, seeds [0, 1, 2]
+Tree models: MASE of each seed's forecast, mean over seeds (min, max).
+
+                                                                             MASE (naive-7)  seed min  seed max  MASE (naive-1)  WAPE %
+Recommended, year-end + HK general                                                    0.674     0.657     0.684           0.823   7.720
+LightGBM + year-end + HK general                                                      0.678     0.657     0.690           0.827   7.863
+XGBoost + LightGBM, both year-end + HK general, + XGBoost analog (1/3 each)           0.680     0.669     0.688           0.830   7.906
+XGBoost + year-end + HK general                                                       0.690     0.683     0.696           0.845   7.853
+LightGBM                                                                              0.708     0.688     0.724           0.860   8.723
+Recommended: XGBoost + LightGBM average                                               0.710     0.704     0.722           0.865   8.640
+XGBoost + holiday analog                                                              0.714     0.713     0.715           0.874   8.722
+XGBoost                                                                               0.722     0.705     0.733           0.882   8.712
+Theta                                                                                 1.020       NaN       NaN           1.268  14.353
+Same weekday, median of 4 weeks                                                       1.034       NaN       NaN           1.252  14.675
+Seasonal naive (7 days)                                                               1.034       NaN       NaN           1.261  13.741
+
+=== MASE (naive-7) by series, seed-averaged forecasts ===
+                                           Recommended: XGBoost + LightGBM average  Recommended, year-end + HK general  Theta
+series                                                                                                                       
+Airport | Mainland                                                           0.506                               0.489  0.715
+Airport | Other                                                              0.991                               0.871  1.654
+China Ferry Terminal | Mainland                                              0.196                               0.196  0.309
+China Ferry Terminal | Other                                                 0.436                               0.431  0.549
+Express Rail Link West Kowloon | Mainland                                    0.358                               0.284  0.522
+Express Rail Link West Kowloon | Other                                       1.386                               1.269  1.752
+Heung Yuen Wai | Mainland                                                    0.386                               0.377  1.055
+Heung Yuen Wai | Other                                                       1.102                               1.110  0.913
+Hong Kong-Zhuhai-Macao Bridge | Mainland                                     0.224                               0.242  1.256
+Hong Kong-Zhuhai-Macao Bridge | Other                                        1.257                               1.241  2.175
+Lo Wu | Mainland                                                             0.389                               0.343  0.458
+Lo Wu | Other                                                                1.294                               1.228  1.723
+Lok Ma Chau Spur Line | Mainland                                             0.427                               0.328  0.529
+Lok Ma Chau Spur Line | Other                                                1.122                               1.141  1.290
+Macao Ferry Terminal | Mainland                                              0.317                               0.327  0.477
+Macao Ferry Terminal | Other                                                 1.109                               1.069  1.810
+Man Kam To | Mainland                                                        0.372                               0.365  0.414
+Man Kam To | Other                                                           0.861                               0.829  0.978
+Shenzhen Bay | Mainland                                                      0.441                               0.387  0.800
+Shenzhen Bay | Other                                                         0.970                               0.839  1.024
+
+=== Sum of the 20 series by target date (seed-averaged forecasts) ===
+               actual  Recommended: XGBoost + LightGBM average  Recommended: XGBoost + LightGBM average error %  Recommended, year-end + HK general  Recommended, year-end + HK general error %     Theta  Theta error %
+target_date                                                                                                                                                                                                             
+2025-12-16   118539.0                                 119125.0                                              0.0                            118488.0                                        -0.0  127056.0            7.0
+2025-12-17   126352.0                                 122372.0                                             -3.0                            125514.0                                        -1.0  129766.0            3.0
+2025-12-18   130425.0                                 127521.0                                             -2.0                            128637.0                                        -1.0  137008.0            5.0
+2025-12-19   145094.0                                 140699.0                                             -3.0                            140849.0                                        -3.0  154507.0            6.0
+2025-12-20   226110.0                                 212917.0                                             -6.0                            216177.0                                        -4.0  194906.0          -14.0
+2025-12-21   160067.0                                 161226.0                                              1.0                            163062.0                                         2.0  160668.0            0.0
+2025-12-22   142170.0                                 133521.0                                             -6.0                            133156.0                                        -6.0  136431.0           -4.0
+2025-12-23   140053.0                                 125185.0                                            -11.0                            127790.0                                        -9.0  127070.0           -9.0
+2025-12-24   145690.0                                 131741.0                                            -10.0                            134173.0                                        -8.0  129779.0          -11.0
+2025-12-25   127841.0                                 126973.0                                             -1.0                            126340.0                                        -1.0  137024.0            7.0
+2025-12-26   120798.0                                 139981.0                                             16.0                            135275.0                                        12.0  154525.0           28.0
+2025-12-27   191172.0                                 188883.0                                             -1.0                            191962.0                                         0.0  194929.0            2.0
+2025-12-28   144926.0                                 155633.0                                              7.0                            156456.0                                         8.0  160686.0           11.0
+2025-12-29   139765.0                                 129630.0                                             -7.0                            130685.0                                        -6.0  136445.0           -2.0

@@ -1,0 +1,12 @@
+,MASE (naive-7),seed min,seed max,MASE (naive-1),WAPE %
+"Recommended, year-end + HK general",0.673976,0.657143,0.683926,0.823374,7.719671
+LightGBM + year-end + HK general,0.677854,0.656679,0.689679,0.827061,7.86274
+"XGBoost + LightGBM, both year-end + HK general, + XGBoost analog (1/3 each)",0.679558,0.668746,0.687579,0.830381,7.906104
+XGBoost + year-end + HK general,0.689759,0.683282,0.695632,0.845044,7.852899
+LightGBM,0.707514,0.688239,0.724387,0.859935,8.723148
+Recommended: XGBoost + LightGBM average,0.709649,0.703582,0.721565,0.864769,8.639899
+XGBoost + holiday analog,0.714018,0.713145,0.714501,0.87351,8.721814
+XGBoost,0.721949,0.70528,0.733376,0.882487,8.712057
+Theta,1.020163,,,1.268007,14.353069
+"Same weekday, median of 4 weeks",1.033516,,,1.2524,14.675175
+Seasonal naive (7 days),1.034332,,,1.260852,13.740832

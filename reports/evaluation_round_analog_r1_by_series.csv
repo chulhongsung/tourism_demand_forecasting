@@ -1,0 +1,21 @@
+series,Recommended: XGBoost + LightGBM average,"Recommended, year-end + HK general",Theta
+Airport | Mainland,0.506487,0.488538,0.715206
+Airport | Other,0.991183,0.870674,1.654111
+China Ferry Terminal | Mainland,0.196411,0.196391,0.309143
+China Ferry Terminal | Other,0.436127,0.43074,0.549254
+Express Rail Link West Kowloon | Mainland,0.35761,0.283841,0.521643
+Express Rail Link West Kowloon | Other,1.385824,1.269485,1.751709
+Heung Yuen Wai | Mainland,0.385855,0.377305,1.054717
+Heung Yuen Wai | Other,1.101929,1.110213,0.912854
+Hong Kong-Zhuhai-Macao Bridge | Mainland,0.223973,0.24184,1.256407
+Hong Kong-Zhuhai-Macao Bridge | Other,1.256961,1.24137,2.175129
+Lo Wu | Mainland,0.388804,0.34279,0.458409
+Lo Wu | Other,1.293583,1.227916,1.722796
+Lok Ma Chau Spur Line | Mainland,0.427406,0.328366,0.529328
+Lok Ma Chau Spur Line | Other,1.122107,1.141138,1.289998
+Macao Ferry Terminal | Mainland,0.31743,0.327314,0.477253
+Macao Ferry Terminal | Other,1.108881,1.069495,1.809607
+Man Kam To | Mainland,0.371592,0.36473,0.413604
+Man Kam To | Other,0.860619,0.828975,0.978028
+Shenzhen Bay | Mainland,0.441413,0.387172,0.79967
+Shenzhen Bay | Other,0.970411,0.839197,1.024391

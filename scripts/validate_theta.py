@@ -109,6 +109,8 @@ def main():
     ap.add_argument("--season", default="2526", choices=list(SEASON_PREFIX))
     ap.add_argument("--window", type=int, default=364, help="days of history per fit")
     ap.add_argument("--tag", default="theta")
+    ap.add_argument("--base", default=None,
+                    help="tag of a validate_xgb run to take origins / actuals from (overrides --season)")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--windows", default="56,112,182,364")
     args = ap.parse_args()
@@ -119,7 +121,7 @@ def main():
         tune(wide, clean, [int(w) for w in args.windows.split(",")])
         return
 
-    prefix = SEASON_PREFIX[args.season]
+    prefix = f"_{args.base}" if args.base else SEASON_PREFIX[args.season]
     base = pd.read_csv(f"reports/validation_predictions{prefix}.csv", parse_dates=["origin", "target_date"])
     fc = pd.concat([forecast_origin(clean, o, args.window) for o in sorted(base["origin"].unique())])
     out = base.drop(columns="xgb").merge(fc, on=["origin", "target_date", "series", "h"], how="left")
