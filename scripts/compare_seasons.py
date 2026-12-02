@@ -5,9 +5,10 @@ Seasons (prefix of the run tag): '' = 2025-26 (52 origins), 's2425_' = 2024-25 a
 over target days in December-April, and over the Canton Fair window for the 'Other' series.
 'route:<base>+<canton>' rows use the <base> run everywhere except XRL / Shenzhen Bay 'Other'
 during the Canton Fair window, where they use the <canton> run (the routing recommended in README).
+'ens:<run>|<run>' rows are the equal-weight average of two runs (each may itself be a route: run).
 
 Run from the repository root:  python -m scripts.compare_seasons RUN [RUN ...]
-RUN is a tag without the season prefix ('base' for the default run), or route:BASE+CANTON.
+RUN is a tag without the season prefix ('base' for the default run), route:BASE+CANTON or ens:RUN|RUN.
 """
 import sys
 
@@ -49,7 +50,12 @@ def main():
                 cache[run] = load(tag_for(prefix, run))
             return cache[run]
 
-        for run in runs:
+        def resolve(run):
+            if run.startswith("ens:"):
+                a, b = (resolve(r) for r in run[4:].split("|"))
+                p = a.copy()
+                p["xgb"] = (a["xgb"] + b["xgb"].reindex(a.index)) / 2
+                return p
             if run.startswith("route:"):
                 base_run, canton_run = run[6:].split("+")
                 p = get(base_run).copy()
@@ -59,8 +65,11 @@ def main():
                 win = dates.map(cf["cf_session_day"].notna()).values.astype(bool)
                 sel = win & p.index.get_level_values("series").isin(ROUTED)
                 p.loc[sel, "xgb"] = c.loc[sel, "xgb"].values
-            else:
-                p = get(run)
+                return p
+            return get(run)
+
+        for run in runs:
+            p = resolve(run)
             dates = p.index.get_level_values("target_date")
             cf = canton_calendar(dates.min(), dates.max())
             win = dates.map(cf["cf_session_day"].notna()).values.astype(bool)
