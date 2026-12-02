@@ -1,0 +1,14 @@
+{
+  "objective": "reg:absoluteerror",
+  "tree_method": "hist",
+  "enable_categorical": true,
+  "n_jobs": 4,
+  "n_estimators": 1100,
+  "learning_rate": 0.09334655433248126,
+  "subsample": 0.5170018802474369,
+  "colsample_bytree": 0.669971882279743,
+  "reg_lambda": 9.07317388809603,
+  "reg_alpha": 0.16590359686169992,
+  "max_depth": 10,
+  "min_child_weight": 17.751881816455615
+}
