@@ -20,6 +20,7 @@ import xgboost as xgb
 from tfc.data import load_wide
 from tfc.calendar import CANTON_COLS, CF_CAP, YEAREND_COLS
 from tfc.features import ANALOG_FEATURES, FEATURES, build_panel, fourier_columns
+from tfc.seed import set_seed
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
@@ -112,6 +113,7 @@ def main():
                     help="all: key flag, 1y, 2y and mean uplift; mean: key flag and mean uplift only")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
+    set_seed(args.seed)
     PARAMS["random_state"] = LGB_PARAMS["random_state"] = args.seed
     global MODEL
     MODEL = args.model

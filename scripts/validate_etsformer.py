@@ -23,6 +23,7 @@ import torch
 
 from third_party.etsformer.model import ETSformer
 from tfc.data import load_wide
+from tfc.seed import set_seed
 
 H = 15
 
@@ -67,8 +68,7 @@ def predict(model, x):
     return out + mu
 
 
-def train(model, x, y, args, seed):
-    torch.manual_seed(seed)
+def train(model, x, y, args):
     mu = x.mean(1, keepdims=True)
     xt = torch.tensor(x - mu, dtype=torch.float32).unsqueeze(-1)
     yt = torch.tensor(y - mu, dtype=torch.float32).unsqueeze(-1)
@@ -107,9 +107,12 @@ def main():
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--origins", default="", help="comma-separated origins (overrides --folds)")
+    ap.add_argument("--seed", type=int, default=0,
+                    help="base seed; the model fitted at fold i uses seed + i (weights, shuffling, dropout)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     suffix = f"_{args.tag}" if args.tag else ""
+    set_seed(args.seed)
     torch.set_num_threads(4)
 
     raw = load_wide().loc[args.train_start:]
@@ -125,9 +128,12 @@ def main():
     for i, origin in enumerate(origins):
         end = dates.get_loc(origin)
         if model is None or i % args.retrain_every == 0:
+            # Seed before the model is built, so its initial weights depend only on the seed and
+            # the fold, not on how many random numbers earlier fits used.
+            set_seed(args.seed + i)
             model = make_model(args)
             x, y = windows(logy, end, args.seq_len, args.stride)
-            train(model, x, y, args, seed=i)
+            train(model, x, y, args)
         xin = logy[end - args.seq_len + 1:end + 1].T  # (n_series, seq_len)
         fc = np.clip(np.expm1(predict(model, xin)), 0, None)  # (n_series, H)
         days = pd.date_range(origin + pd.Timedelta(days=1), periods=H, freq="D")

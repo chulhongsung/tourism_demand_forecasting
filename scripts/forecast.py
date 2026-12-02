@@ -26,6 +26,7 @@ import scripts.validate_xgb as vx
 from tfc.calendar import canton_calendar
 from tfc.data import DATA_PATH, load_wide
 from tfc.features import build_panel
+from tfc.seed import set_seed
 
 ROUTED = ["Express Rail Link West Kowloon | Other", "Shenzhen Bay | Other"]
 H = 15
@@ -57,6 +58,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    set_seed(args.seed)
 
     wide = load_wide(args.data)
     origin = pd.Timestamp(args.origin) if args.origin else wide.index[-1]
