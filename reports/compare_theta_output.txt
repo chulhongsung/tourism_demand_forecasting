@@ -1,0 +1,27 @@
+=== MASE, all days ===
+season                                                    2025-26  2024-25  2023-24
+run                                                                                
+base                                                        0.697    0.870    1.597
+lgbm                                                        0.697    0.857    1.506
+theta                                                       1.110    1.200    1.431
+ens:base|theta                                              0.834    0.940    1.347
+ens:route:base+canton_other|route:lgbm+lgbm_canton_other    0.679    0.839    1.517
+
+=== MASE, Dec-Apr ===
+season                                                    2025-26  2024-25  2023-24
+run                                                                                
+base                                                        0.707    0.850    1.573
+lgbm                                                        0.724    0.831    1.487
+theta                                                       1.087    1.117    1.369
+ens:base|theta                                              0.836    0.888    1.305
+ens:route:base+canton_other|route:lgbm+lgbm_canton_other    0.693    0.817    1.497
+
+=== MASE, Canton window, Other ===
+season                                                    2025-26  2024-25  2023-24
+run                                                                                
+base                                                        1.018    1.184    1.641
+lgbm                                                        1.018    1.216    1.585
+theta                                                       1.477    1.637    1.958
+ens:base|theta                                              1.156    1.299    1.739
+ens:route:base+canton_other|route:lgbm+lgbm_canton_other    0.909    1.056    1.425
+
