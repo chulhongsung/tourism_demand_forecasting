@@ -15,7 +15,7 @@ import pandas as pd
 import xgboost as xgb
 
 from tfc.data import load_wide
-from tfc.calendar import CANTON_COLS
+from tfc.calendar import CANTON_COLS, CF_CAP
 from tfc.features import ANALOG_FEATURES, FEATURES, build_panel
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -70,6 +70,8 @@ def main():
                     help="add last year's uplift on the matching holiday day (tfc.features.holiday_analogs)")
     ap.add_argument("--canton", action="store_true",
                     help="add Canton Fair calendar features of the target day (tfc.calendar.canton_calendar)")
+    ap.add_argument("--canton-scope", default="all", choices=["all", "other"],
+                    help="other: Canton Fair features only on the Other series (neutral values on Mainland rows)")
     ap.add_argument("--analog-set", default="all", choices=["all", "mean"],
                     help="all: key flag, 1y, 2y and mean uplift; mean: key flag and mean uplift only")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
@@ -78,6 +80,13 @@ def main():
 
     wide = load_wide()
     panel = build_panel(wide, analog=args.analog, canton=args.canton)
+    if args.canton and args.canton_scope == "other":
+        # Overseas buyers travelling from the fair are counted as 'Other' visitors, so Mainland
+        # rows get the values of an ordinary day far from any fair.
+        mainland = panel["is_mainland"] == 1
+        panel.loc[mainland, ["cf_phase", "cf_day"]] = 0
+        panel.loc[mainland, ["cf_days_to_end", "cf_days_since_end"]] = CF_CAP
+        panel.loc[mainland, "cf_session_day"] = np.nan
     global CAT_LEVELS, FEATURE_LIST
     analog_cols = ANALOG_FEATURES if args.analog_set == "all" else ["hol_key", "hol_uplift_mean"]
     FEATURE_LIST = FEATURES + (analog_cols if args.analog else []) + (CANTON_COLS if args.canton else [])
