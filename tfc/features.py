@@ -8,7 +8,7 @@ learn deviations (holidays, drift) rather than levels they cannot extrapolate.
 import numpy as np
 import pandas as pd
 
-from tfc.calendar import CANTON_COLS, build_calendar, canton_calendar, holiday_keys
+from tfc.calendar import CANTON_COLS, YEAREND_COLS, build_calendar, canton_calendar, holiday_keys, yearend_calendar
 
 HORIZONS = range(1, 16)
 N_LAGS = 14
@@ -67,14 +67,15 @@ def fourier_columns(k: int) -> list:
 
 
 def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, canton: bool = False,
-                fourier: int = 0) -> pd.DataFrame:
+                fourier: int = 0, yearend: bool = False, hk_general: bool = False) -> pd.DataFrame:
     dates, series = wide.index, list(wide.columns)
     n_days, n_series = wide.shape
     y = wide.values.astype(float)
     logy = np.log1p(y)
-    cal = build_calendar(dates[0], dates[-1] + pd.Timedelta(days=max(horizons)))
+    cal = build_calendar(dates[0], dates[-1] + pd.Timedelta(days=max(horizons)), hk_general=hk_general)
     special = cal["special"].values[:n_days].astype(float)
     cf = canton_calendar(cal.index[0], cal.index[-1]) if canton else None
+    ye = yearend_calendar(cal.index[0], cal.index[-1]) if yearend else None
 
     level = np.log1p(wide.rolling(28, min_periods=14).mean().values)
     mean7 = np.log1p(wide.rolling(7, min_periods=4).mean().values)
@@ -132,6 +133,10 @@ def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, can
                 for p, t in (("year", doy), ("week", dow)):
                     f[f"sin_{p}{i}"] = np.sin(2 * np.pi * i * t)[t_idx]
                     f[f"cos_{p}{i}"] = np.cos(2 * np.pi * i * t)[t_idx]
+        if ye is not None:
+            ye_h = ye.iloc[h: h + n_days]
+            for c in YEAREND_COLS:
+                f[c] = ye_h[c].values[t_idx]
         if cf is not None:
             cf_h = cf.iloc[h: h + n_days]
             for c in CANTON_COLS:

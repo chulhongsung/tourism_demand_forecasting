@@ -29,8 +29,12 @@ def _days_to(flag: np.ndarray) -> np.ndarray:
     return _days_since(flag[::-1])[::-1]
 
 
-def build_calendar(start, end) -> pd.DataFrame:
-    """One row per day in [start, end] with features that are all known in advance."""
+def build_calendar(start, end, hk_general: bool = False) -> pd.DataFrame:
+    """One row per day in [start, end] with features that are all known in advance.
+
+    hk_general: use all Hong Kong general holidays (the 'optional' category of the holidays
+    package adds Good Friday, the day after it and the like), not only the statutory ones.
+    """
     pad = pd.Timedelta(days=CAP + 10)
     idx = pd.date_range(pd.Timestamp(start) - pad, pd.Timestamp(end) + pad, freq="D")
     cal = pd.DataFrame(index=idx)
@@ -65,7 +69,8 @@ def build_calendar(start, end) -> pd.DataFrame:
     cal["cn_days_since_long"] = _days_since(cal["cn_long_block"].values)
 
     # Hong Kong general holidays.
-    hk = holidays.HK(years=range(idx[0].year, idx[-1].year + 1))
+    hk_years = range(idx[0].year, idx[-1].year + 1)
+    hk = holidays.HK(years=hk_years, categories=("public", "optional")) if hk_general else holidays.HK(years=hk_years)
     cal["hk_holiday"] = np.array([d.date() in hk for d in idx], dtype=int)
     cal["hk_off"] = ((cal["hk_holiday"] == 1) | (cal["dow"] >= 5)).astype(int)
     cal["hk_days_to_hol"] = _days_to(cal["hk_holiday"].values)
@@ -170,4 +175,21 @@ def canton_calendar(start, end) -> pd.DataFrame:
     since = [(d - ends[i]).days if i >= 0 else CF_CAP for i, d in zip(prv, idx)]
     cal["cf_days_to_end"] = np.minimum(to_end, CF_CAP)
     cal["cf_days_since_end"] = np.minimum(since, CF_CAP)
+    return cal
+
+
+# Year-end week: overseas ('Other') visitors peak between Christmas and New Year every year, and
+# the model under-forecasts them (scaled bias about -1 to -3 on Dec 26-31 in all three seasons).
+YEAREND_COLS = ["ye_week", "ye_day"]
+
+
+def yearend_calendar(start, end) -> pd.DataFrame:
+    """ye_week: 1 from Dec 24 to Jan 1. ye_day: days since Dec 24, from -7 to 15, else NaN."""
+    idx = pd.date_range(pd.Timestamp(start), pd.Timestamp(end), freq="D")
+    cal = pd.DataFrame(index=idx)
+    anchor = pd.to_datetime([f"{y - (1 if m == 1 else 0)}-12-24" for y, m in zip(idx.year, idx.month)])
+    rel = np.asarray((idx - anchor).days, dtype=float)
+    rel[(rel < -7) | (rel > 15)] = np.nan
+    cal["ye_day"] = rel
+    cal["ye_week"] = ((rel >= 0) & (rel <= 8)).astype(int)
     return cal
