@@ -8,7 +8,7 @@ learn deviations (holidays, drift) rather than levels they cannot extrapolate.
 import numpy as np
 import pandas as pd
 
-from tfc.calendar import CANTON_COLS, YEAREND_COLS, build_calendar, canton_calendar, holiday_keys, yearend_calendar
+from tfc.calendar import CANTON_COLS, HK_BLOCK_COLS, YEAREND_COLS, build_calendar, canton_calendar, holiday_keys, yearend_calendar
 
 HORIZONS = range(1, 16)
 N_LAGS = 14
@@ -67,7 +67,8 @@ def fourier_columns(k: int) -> list:
 
 
 def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, canton: bool = False,
-                fourier: int = 0, yearend: bool = False, hk_general: bool = False) -> pd.DataFrame:
+                fourier: int = 0, yearend: bool = False, hk_general: bool = False,
+                hk_block: bool = False) -> pd.DataFrame:
     dates, series = wide.index, list(wide.columns)
     n_days, n_series = wide.shape
     y = wide.values.astype(float)
@@ -122,7 +123,7 @@ def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, can
             with np.errstate(all="ignore"):
                 f["hol_uplift_mean"] = np.nanmean(np.stack([f["hol_uplift_1y"], f["hol_uplift_2y"]]), axis=0)
         cal_h = cal.iloc[h: h + n_days]  # calendar of the target day for each origin
-        for c in CAL_COLS:
+        for c in CAL_COLS + (HK_BLOCK_COLS if hk_block else []):
             f[c] = cal_h[c].values[t_idx]
         if fourier:
             # Fourier terms of the target day: smooth annual and weekly seasonality, so the trees

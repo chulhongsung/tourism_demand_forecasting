@@ -13,6 +13,11 @@ CN_HOLIDAY_CODES = {
     "Dragon Boat Festival": 5, "Mid-autumn Festival": 6, "National Day": 7,
 }
 CAP = 30  # days-to / days-since features are capped here
+# Hong Kong long-block features and the overlap with Mainland long blocks (--hk-block).
+HK_BLOCK_COLS = [
+    "hk_block_len", "hk_block_pos", "hk_block_rem", "hk_block_frac", "hk_long_block",
+    "hk_days_to_long", "hk_days_since_long", "hol_overlap", "hk_block_cn_share",
+]
 
 
 def _days_since(flag: np.ndarray) -> np.ndarray:
@@ -75,6 +80,25 @@ def build_calendar(start, end, hk_general: bool = False) -> pd.DataFrame:
     cal["hk_off"] = ((cal["hk_holiday"] == 1) | (cal["dow"] >= 5)).astype(int)
     cal["hk_days_to_hol"] = _days_to(cal["hk_holiday"].values)
     cal["hk_days_since_hol"] = _days_since(cal["hk_holiday"].values)
+
+    # Position inside each run of consecutive Hong Kong days off (weekends + holidays), the same
+    # way as for the Mainland, plus where the two calendars overlap (used by --hk-block).
+    hk_run = (cal["hk_off"] != cal["hk_off"].shift()).cumsum()
+    hk_len = cal.groupby(hk_run)["hk_off"].transform("size")
+    hk_pos = cal.groupby(hk_run).cumcount() + 1
+    is_hk_off = cal["hk_off"] == 1
+    cal["hk_block_len"] = np.where(is_hk_off, hk_len, 0)
+    cal["hk_block_pos"] = np.where(is_hk_off, hk_pos, 0)
+    cal["hk_block_rem"] = np.where(is_hk_off, hk_len - hk_pos, 0)
+    cal["hk_block_frac"] = np.where(is_hk_off, hk_pos / hk_len, 0.0)
+    cal["hk_long_block"] = (is_hk_off & (hk_len >= 3)).astype(int)
+    cal["hk_days_to_long"] = _days_to(cal["hk_long_block"].values)
+    cal["hk_days_since_long"] = _days_since(cal["hk_long_block"].values)
+    # 0 = neither, 1 = Hong Kong long block only, 2 = Mainland long block only, 3 = both.
+    cal["hol_overlap"] = cal["hk_long_block"] + 2 * cal["cn_long_block"]
+    # Share of a Hong Kong long block's days that are also inside a Mainland long block.
+    share = cal["cn_long_block"].groupby(hk_run).transform("mean")
+    cal["hk_block_cn_share"] = np.where(cal["hk_long_block"] == 1, share, 0.0)
 
     # Days relative to Lunar New Year (NaN when far away).
     rel = np.full(len(idx), np.nan)
