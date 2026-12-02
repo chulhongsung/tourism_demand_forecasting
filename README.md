@@ -24,6 +24,7 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | `scripts/validate_hypertree.py` | Hyper-Tree-AR 롤링 검증 → `reports/validation_predictions_hypertree.csv` |
 | `scripts/compare_hypertree.py` | XGBoost와 Hyper-Tree-AR 비교 → `reports/compare_hypertree_*` |
 | `scripts/plot_forecasts.py` | 모델별 예측 vs 실제 그림 → `reports/figures/forecasts_2_8/`, `forecasts_9_15/` |
+| `scripts/forecast.py` | 권장 파이프라인으로 실제 15일 예측 → `reports/forecasts/forecast_<기준일>.csv` |
 | `scripts/compare_seasons.py` | 세 시즌(2025~26, 2024~25, 2023~24)의 모델·캔톤 방식·라우팅·앙상블 비교 |
 | `scripts/compare_canton.py` | 캔톤페어 피처 유무 비교 (전체, 12~4월, 캔톤페어 기간, Other 시계열) |
 | `scripts/compare_holiday.py` | XGBoost 실행 결과들을 평상일·연휴 앞뒤·연휴로 나눠 비교 |
@@ -335,4 +336,39 @@ python -m scripts.compare_hypertree
 2. 각 모델에 대해, XRL · Other와 Shenzhen Bay · Other만 춘계 캔톤페어 기간(4/8 ~ 5/11)에 `--canton --canton-scope other` 모델의 예측을 씁니다. 대회 기간 안에서는 4/8 ~ 4/30입니다.
 3. 두 모델의 예측을 같은 가중치로 평균합니다.
 
-**주의**: 평균 조합은 흔한 기본값이지만, 이 조합은 결과를 보고 고른 것입니다. 데이터에는 더 앞선 대회형 시즌이 없어서 별도로 확인하지 못했습니다. 이 파이프라인은 아직 예측 스크립트로 만들지 않았습니다.
+**주의**: 평균 조합은 흔한 기본값이지만, 이 조합은 결과를 보고 고른 것입니다. 데이터에는 더 앞선 대회형 시즌이 없어서 별도로 확인하지 못했습니다.
+
+## 예측 실행 (`scripts/forecast.py`)
+
+위 권장 파이프라인을 그대로 실행해서, 기준일 T 다음 15일(T+1 ~ T+15)의 20개 시계열 예측을 만듭니다. 대회 채점은 2~15일차입니다.
+
+```bash
+python -m scripts.forecast
+```
+
+```bash
+python -m scripts.forecast --origin 2026-11-29 --data data/pre-training_data.xlsx --out reports/forecasts/my_forecast.csv
+```
+
+**동작**
+- 기준일까지의 데이터로 모델 4개를 학습합니다: XGBoost, LightGBM, 그리고 각각 캔톤 피처를 Other에만 넣은 버전입니다. 4코어 CPU 기준 약 1분 걸립니다.
+- XRL · Other와 Shenzhen Bay · Other의 캔톤페어 기간 날짜만 캔톤 모델의 예측으로 바꾼 뒤, XGBoost와 LightGBM을 평균합니다.
+- 기준일은 지정하지 않으면 데이터의 마지막 날입니다. 기준일 이후 데이터는 쓰지 않습니다.
+- 기준일 직전 28일에 결측이 있으면 멈춥니다. 같은 요일 기준선을 만들 수 없기 때문입니다.
+- 새 데이터 파일은 `--data`로 지정합니다. 형식은 `data/pre-training_data.xlsx`와 같아야 합니다(2단 헤더: 관리소 / Mainland·Other).
+
+**출력 열**
+
+| 열 | 내용 |
+|---|---|
+| `origin`, `target_date`, `h` | 기준일, 예측 대상일, 예측일차 |
+| `series` | 시계열 이름 (`<관리소> \| <Mainland/Other>`) |
+| `forecast` | 최종 예측 |
+| `xgb`, `lgbm`, `xgb_canton`, `lgbm_canton` | 모델 4개 각각의 예측 |
+| `canton_routed` | 캔톤 모델 예측으로 바꾼 행이면 1 |
+
+**확인**
+- 기준일 2026-10-24로 돌린 결과가 검증 실행(`validate_xgb`)의 같은 시점 예측과 반올림 오차(0.05 이하) 안에서 같습니다. 모델 4개 모두 확인했습니다.
+- 그날은 캔톤페어 기간이라, 바뀐 행 30개가 두 시계열에만 있는 것도 확인했습니다.
+
+**예시**: 데이터의 마지막 날(2026-11-29) 기준 예측은 `reports/forecasts/forecast_2026-11-29.csv`입니다(2026-11-30 ~ 12-14). 이 기간에는 캔톤페어 기간이 없어서 교체된 행이 없습니다.

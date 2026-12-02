@@ -62,6 +62,23 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
     return model
 
 
+def canton_other_only(panel: pd.DataFrame) -> pd.DataFrame:
+    """Give Mainland rows the Canton Fair values of an ordinary day far from any fair.
+
+    Overseas buyers travelling from the fair are counted as 'Other' visitors."""
+    mainland = panel["is_mainland"] == 1
+    panel.loc[mainland, ["cf_phase", "cf_day"]] = 0
+    panel.loc[mainland, ["cf_days_to_end", "cf_days_since_end"]] = CF_CAP
+    panel.loc[mainland, "cf_session_day"] = np.nan
+    return panel
+
+
+def feature_list(analog=False, analog_set="all", canton=False, fourier=0) -> list:
+    analog_cols = ANALOG_FEATURES if analog_set == "all" else ["hol_key", "hol_uplift_mean"]
+    return FEATURES + (analog_cols if analog else []) + (CANTON_COLS if canton else []) \
+        + fourier_columns(fourier)
+
+
 def naive_scales(wide: pd.DataFrame, origin: pd.Timestamp) -> pd.DataFrame:
     """In-sample MAE of the one-step and the weekly naive forecast, per series (MASE denominators)."""
     hist = wide.loc[:origin]
@@ -99,16 +116,9 @@ def main():
     wide = load_wide()
     panel = build_panel(wide, analog=args.analog, canton=args.canton, fourier=args.fourier)
     if args.canton and args.canton_scope == "other":
-        # Overseas buyers travelling from the fair are counted as 'Other' visitors, so Mainland
-        # rows get the values of an ordinary day far from any fair.
-        mainland = panel["is_mainland"] == 1
-        panel.loc[mainland, ["cf_phase", "cf_day"]] = 0
-        panel.loc[mainland, ["cf_days_to_end", "cf_days_since_end"]] = CF_CAP
-        panel.loc[mainland, "cf_session_day"] = np.nan
+        panel = canton_other_only(panel)
     global CAT_LEVELS, FEATURE_LIST
-    analog_cols = ANALOG_FEATURES if args.analog_set == "all" else ["hol_key", "hol_uplift_mean"]
-    FEATURE_LIST = FEATURES + (analog_cols if args.analog else []) + (CANTON_COLS if args.canton else []) \
-        + fourier_columns(args.fourier)
+    FEATURE_LIST = feature_list(args.analog, args.analog_set, args.canton, args.fourier)
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 
