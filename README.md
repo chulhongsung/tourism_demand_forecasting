@@ -24,6 +24,7 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | `scripts/validate_hypertree.py` | Hyper-Tree-AR 롤링 검증 → `reports/validation_predictions_hypertree.csv` |
 | `scripts/compare_hypertree.py` | XGBoost와 Hyper-Tree-AR 비교 → `reports/compare_hypertree_*` |
 | `scripts/plot_forecasts.py` | 모델별 예측 vs 실제 그림 → `reports/figures/forecasts_2_8/`, `forecasts_9_15/` |
+| `scripts/compare_seasons.py` | 세 시즌(2025~26, 2024~25, 2023~24)의 모델·캔톤 방식·라우팅·앙상블 비교 |
 | `scripts/compare_canton.py` | 캔톤페어 피처 유무 비교 (전체, 12~4월, 캔톤페어 기간, Other 시계열) |
 | `scripts/compare_holiday.py` | XGBoost 실행 결과들을 평상일·연휴 앞뒤·연휴로 나눠 비교 |
 | `reports/research_summary.md` | 이전 대회·문헌 조사 요약과 모델링 우선순위 |
@@ -54,7 +55,9 @@ python -m scripts.validate_xgb
 - `--holiday-weight`: 예측 대상일이 연휴인 학습 데이터의 가중치 (기본 1)
 - `--canton`: 캔톤페어 달력 피처 추가 (아래 "캔톤페어 피처 검증" 참고)
 - `--canton-scope`: `all`(기본) 또는 `other` (캔톤페어 피처를 Other 시계열에만)
-- `--seed`: XGBoost 난수 시드 (기본 0)
+- `--seed`: 난수 시드 (기본 0)
+- `--model`: `xgb`(기본) 또는 `lgbm` (LightGBM, 같은 설정). 출력 파일의 예측 열 이름은 두 모델 모두 `xgb`입니다.
+- `--fourier K`: 예측 대상일의 연간·주간 Fourier 항(sin/cos) K개씩 추가 (기본 0)
 
 4코어 CPU 기준 약 6분이 걸립니다.
 
@@ -286,3 +289,50 @@ python -m scripts.compare_hypertree
 상세 결과는 `reports/compare_canton_s2324_output.txt`(2023~24)와 `reports/compare_seed_noise_s2324.txt`(시드 변동)에 있습니다.
 
 상세 결과는 `reports/compare_canton_output.txt`에 있습니다.
+
+## LightGBM과 Fourier 항 비교, 최종 권장 파이프라인
+
+### 설정
+
+- **LightGBM** (`--model lgbm`): XGBoost와 같은 설정입니다. L1 손실, 트리 600개, 학습률 0.05, 깊이 6(num_leaves 63), 행·열 80% 샘플링을 쓰고, 피처·폐쇄일 처리·검증 방식도 같습니다.
+- **Fourier 항** (`--fourier 3`): 예측 대상일의 연간 주기(연중 일수 / 365.25)와 주간 주기(요일 / 7)에 대해 sin·cos를 3차까지 넣었습니다.
+- **검증 시즌**: 세 시즌 모두 같은 방식으로 돌렸습니다. 2025~26은 52개 시점, 2024~25와 2023~24는 각 23개 시점입니다.
+
+### 결과 (12~4월 MASE, 7일 naive 기준)
+
+| 모델 | 2025~26 | 2024~25 | 2023~24 |
+|---|---|---|---|
+| XGBoost | 0.707 | 0.850 | 1.573 |
+| XGBoost + Fourier | 0.726 | 0.887 | 1.661 |
+| LightGBM | 0.724 | 0.831 | 1.487 |
+| LightGBM + Fourier | 0.728 | 0.871 | 1.565 |
+| LightGBM + 캔톤(모든 시계열) | 0.704 | 0.812 | 1.530 |
+| LightGBM + 캔톤(Other만) | 0.708 | 0.825 | 1.547 |
+| XGBoost, 두 시계열 교체 | 0.694 | 0.835 | 1.555 |
+| LightGBM, 두 시계열 교체 | 0.708 | 0.818 | 1.468 |
+| XGBoost + LightGBM 평균 | 0.709 | 0.831 | 1.516 |
+| **XGBoost + LightGBM 평균, 둘 다 두 시계열 교체** | **0.693** | **0.817** | 1.497 |
+
+"두 시계열 교체"는 XRL · Other와 Shenzhen Bay · Other만 캔톤페어 기간에 캔톤 모델(Other만 넣은 버전)의 예측으로 바꾼 것입니다. 전체 기간, 캔톤페어 기간 Other 기준 결과는 `reports/compare_seasons_output.txt`에 있습니다.
+
+### 해석
+
+- **Fourier 항은 쓰지 않습니다.**
+  - 두 모델 모두 세 시즌 내내 1~6% 나빠졌습니다. 월·연중 일수·요일 피처와 같은 요일 기준선이 이미 있어서, 매끈한 계절 항은 과적합만 더하는 것으로 보입니다.
+  - 예외로 캔톤페어 기간 Other 시계열은 좋아졌습니다(예: 2023~24 1.641 → 1.432). 연간 주기 항이 4월·10월의 캔톤페어 시기를 일부 학습한 것으로 보입니다.
+- **LightGBM과 XGBoost는 어느 한쪽이 확실히 낫지 않습니다.**
+  - 2025~26은 XGBoost가, 2024~25와 2023~24는 LightGBM이 낫습니다.
+  - LightGBM은 시드에 따른 변동이 더 큽니다. 2023~24 전체 MASE가 1.506~1.546으로 약 ±1.3%이고, XGBoost는 약 ±0.2%입니다.
+- **캔톤페어 결론은 LightGBM에서도 같습니다.**
+  - 피처를 모든 시계열이나 Other 시계열 전체에 넣으면 시즌마다 방향이 바뀝니다(2023~24는 +2.9%, +4.0%).
+  - 두 시계열만 교체하면 세 시즌 모두 12~4월 MASE가 1.3~2.2% 낮아집니다.
+- **두 모델 평균에 두 시계열 교체를 더한 조합**: 기존 XGBoost보다 12~4월 MASE가 2.0%, 3.9%, 4.8% 낮고, 세 시즌 어디에서도 가장 나쁘지 않습니다.
+  - 2025~26과 2024~25에서는 최선의 단일 모델과 비슷하고, 2023~24에서는 LightGBM 단독보다 2% 뒤집니다.
+
+### 최종 권장 파이프라인
+
+1. XGBoost와 LightGBM을 각각 학습합니다(Fourier 항 없이).
+2. 각 모델에 대해, XRL · Other와 Shenzhen Bay · Other만 춘계 캔톤페어 기간(4/8 ~ 5/11)에 `--canton --canton-scope other` 모델의 예측을 씁니다. 대회 기간 안에서는 4/8 ~ 4/30입니다.
+3. 두 모델의 예측을 같은 가중치로 평균합니다.
+
+**주의**: 평균 조합은 흔한 기본값이지만, 이 조합은 결과를 보고 고른 것입니다. 데이터에는 더 앞선 대회형 시즌이 없어서 별도로 확인하지 못했습니다. 이 파이프라인은 아직 예측 스크립트로 만들지 않았습니다.

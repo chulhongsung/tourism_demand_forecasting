@@ -1,4 +1,6 @@
-"""Rolling-origin validation of a global XGBoost model, mirroring the TFC III rounds.
+"""Rolling-origin validation of a global gradient-boosted tree model (XGBoost or LightGBM),
+mirroring the TFC III rounds. The forecast column in the outputs is called 'xgb' for either
+model, so the comparison scripts work unchanged; the run's tag says which model it was.
 
 For each origin T (last observed day) the model is trained only on targets dated <= T, forecasts
 T+1..T+15, and is scored on T+2..T+15 (the competition drops the first day).
@@ -12,11 +14,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import lightgbm as lgb
 import xgboost as xgb
 
 from tfc.data import load_wide
 from tfc.calendar import CANTON_COLS, CF_CAP
-from tfc.features import ANALOG_FEATURES, FEATURES, build_panel
+from tfc.features import ANALOG_FEATURES, FEATURES, build_panel, fourier_columns
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
@@ -25,6 +28,14 @@ PARAMS = dict(
     tree_method="hist", n_estimators=600, learning_rate=0.05, max_depth=6, min_child_weight=5,
     subsample=0.8, colsample_bytree=0.8, enable_categorical=True, n_jobs=4, random_state=0,
 )
+# LightGBM with the same setting as far as the two libraries allow: L1 objective, 600 trees,
+# learning rate 0.05, depth 6 (num_leaves 63), min child weight 5, 80% row / column sampling.
+LGB_PARAMS = dict(
+    objective="l1", n_estimators=600, learning_rate=0.05, max_depth=6, num_leaves=63,
+    min_child_weight=5, min_child_samples=20, subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
+    n_jobs=4, random_state=0, verbose=-1,
+)
+MODEL = "xgb"
 CATEGORICAL = ["series_id", "cn_holiday_code", "dow"]
 FEATURE_LIST = list(FEATURES)
 SCORED = range(2, 16)
@@ -37,7 +48,7 @@ def design(frame: pd.DataFrame) -> pd.DataFrame:
     return x
 
 
-def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_weight=1.0) -> xgb.XGBRegressor:
+def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_weight=1.0):
     train = panel[(panel["target_date"] <= origin) & panel["y"].notna()]
     if train_start is not None:  # drop early history (e.g. the 2023 post-reopening recovery)
         train = train[train["origin"] >= pd.Timestamp(train_start)]
@@ -45,7 +56,7 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
     # from the calendar, so keep it out of training. It stays in the evaluation.
     closure = (train["y"] == 0) & (np.expm1(train["level"]) > 20)
     train = train[~closure]
-    model = xgb.XGBRegressor(**PARAMS)
+    model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
     weight = np.where((train["cn_long_block"] == 1) | (train["hk_holiday"] == 1), holiday_weight, 1.0)
     model.fit(design(train), train["resid"], sample_weight=weight)
     return model
@@ -68,7 +79,10 @@ def main():
                     help="training weight of rows whose target day is a holiday")
     ap.add_argument("--analog", action="store_true",
                     help="add last year's uplift on the matching holiday day (tfc.features.holiday_analogs)")
-    ap.add_argument("--seed", type=int, default=0, help="XGBoost random_state (row / column subsampling)")
+    ap.add_argument("--seed", type=int, default=0, help="random_state (row / column subsampling)")
+    ap.add_argument("--model", default="xgb", choices=["xgb", "lgbm"], help="XGBoost or LightGBM")
+    ap.add_argument("--fourier", type=int, default=0,
+                    help="number of annual and weekly Fourier harmonics of the target day (0 = none)")
     ap.add_argument("--canton", action="store_true",
                     help="add Canton Fair calendar features of the target day (tfc.calendar.canton_calendar)")
     ap.add_argument("--canton-scope", default="all", choices=["all", "other"],
@@ -77,11 +91,13 @@ def main():
                     help="all: key flag, 1y, 2y and mean uplift; mean: key flag and mean uplift only")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
-    PARAMS["random_state"] = args.seed
+    PARAMS["random_state"] = LGB_PARAMS["random_state"] = args.seed
+    global MODEL
+    MODEL = args.model
     suffix = f"_{args.tag}" if args.tag else ""
 
     wide = load_wide()
-    panel = build_panel(wide, analog=args.analog, canton=args.canton)
+    panel = build_panel(wide, analog=args.analog, canton=args.canton, fourier=args.fourier)
     if args.canton and args.canton_scope == "other":
         # Overseas buyers travelling from the fair are counted as 'Other' visitors, so Mainland
         # rows get the values of an ordinary day far from any fair.
@@ -91,7 +107,8 @@ def main():
         panel.loc[mainland, "cf_session_day"] = np.nan
     global CAT_LEVELS, FEATURE_LIST
     analog_cols = ANALOG_FEATURES if args.analog_set == "all" else ["hol_key", "hol_uplift_mean"]
-    FEATURE_LIST = FEATURES + (analog_cols if args.analog else []) + (CANTON_COLS if args.canton else [])
+    FEATURE_LIST = FEATURES + (analog_cols if args.analog else []) + (CANTON_COLS if args.canton else []) \
+        + fourier_columns(args.fourier)
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 

@@ -62,7 +62,12 @@ def holiday_analogs(wide: pd.DataFrame, n_ahead: int) -> dict:
     return out
 
 
-def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, canton: bool = False) -> pd.DataFrame:
+def fourier_columns(k: int) -> list:
+    return [f"{fn}_{p}{i}" for p in ("year", "week") for i in range(1, k + 1) for fn in ("sin", "cos")]
+
+
+def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, canton: bool = False,
+                fourier: int = 0) -> pd.DataFrame:
     dates, series = wide.index, list(wide.columns)
     n_days, n_series = wide.shape
     y = wide.values.astype(float)
@@ -118,6 +123,15 @@ def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, can
         cal_h = cal.iloc[h: h + n_days]  # calendar of the target day for each origin
         for c in CAL_COLS:
             f[c] = cal_h[c].values[t_idx]
+        if fourier:
+            # Fourier terms of the target day: smooth annual and weekly seasonality, so the trees
+            # get a continuous position in the year / week instead of only month, doy and dow.
+            doy = (cal_h.index.dayofyear.values - 1) / 365.25
+            dow = cal_h.index.dayofweek.values / 7.0
+            for i in range(1, fourier + 1):
+                for p, t in (("year", doy), ("week", dow)):
+                    f[f"sin_{p}{i}"] = np.sin(2 * np.pi * i * t)[t_idx]
+                    f[f"cos_{p}{i}"] = np.cos(2 * np.pi * i * t)[t_idx]
         if cf is not None:
             cf_h = cf.iloc[h: h + n_days]
             for c in CANTON_COLS:
