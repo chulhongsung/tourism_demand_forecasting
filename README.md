@@ -23,6 +23,7 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | `scripts/validate_xgb.py` | XGBoost 롤링 검증 → `reports/validation_*` |
 | `scripts/validate_hypertree.py` | Hyper-Tree-AR 롤링 검증 → `reports/validation_predictions_hypertree.csv` |
 | `scripts/compare_hypertree.py` | XGBoost와 Hyper-Tree-AR 비교 → `reports/compare_hypertree_*` |
+| `scripts/plot_forecasts.py` | 모델별 예측 vs 실제 그림 → `reports/figures/forecasts_2_8/`, `forecasts_9_15/` |
 | `scripts/compare_holiday.py` | XGBoost 실행 결과들을 평상일·연휴 앞뒤·연휴로 나눠 비교 |
 | `reports/research_summary.md` | 이전 대회·문헌 조사 요약과 모델링 우선순위 |
 
