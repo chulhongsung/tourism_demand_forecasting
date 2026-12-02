@@ -8,7 +8,7 @@ learn deviations (holidays, drift) rather than levels they cannot extrapolate.
 import numpy as np
 import pandas as pd
 
-from tfc.calendar import build_calendar, holiday_keys
+from tfc.calendar import CANTON_COLS, build_calendar, canton_calendar, holiday_keys
 
 HORIZONS = range(1, 16)
 N_LAGS = 14
@@ -62,13 +62,14 @@ def holiday_analogs(wide: pd.DataFrame, n_ahead: int) -> dict:
     return out
 
 
-def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False) -> pd.DataFrame:
+def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, canton: bool = False) -> pd.DataFrame:
     dates, series = wide.index, list(wide.columns)
     n_days, n_series = wide.shape
     y = wide.values.astype(float)
     logy = np.log1p(y)
     cal = build_calendar(dates[0], dates[-1] + pd.Timedelta(days=max(horizons)))
     special = cal["special"].values[:n_days].astype(float)
+    cf = canton_calendar(cal.index[0], cal.index[-1]) if canton else None
 
     level = np.log1p(wide.rolling(28, min_periods=14).mean().values)
     mean7 = np.log1p(wide.rolling(7, min_periods=4).mean().values)
@@ -117,6 +118,10 @@ def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False) -> 
         cal_h = cal.iloc[h: h + n_days]  # calendar of the target day for each origin
         for c in CAL_COLS:
             f[c] = cal_h[c].values[t_idx]
+        if cf is not None:
+            cf_h = cf.iloc[h: h + n_days]
+            for c in CANTON_COLS:
+                f[c] = cf_h[c].values[t_idx]
         frames.append(pd.DataFrame(f))
     panel = pd.concat(frames, ignore_index=True)
     return panel[panel["base"].notna()].reset_index(drop=True)
