@@ -1,0 +1,19 @@
+                      runs                      subset  rows  base  variant  change %
+      s2324 -> s2324_seed1                    all days  6440 1.597    1.595    -0.158
+      s2324 -> s2324_seed1             Dec-Apr targets  6020 1.573    1.571    -0.155
+      s2324 -> s2324_seed1               Canton window  1260 1.338    1.327    -0.826
+      s2324 -> s2324_seed1 Canton window, Other series   630 1.641    1.626    -0.881
+      s2324 -> s2324_seed1      Dec-Apr, Canton window   920 1.208    1.196    -0.952
+      s2324 -> s2324_seed1       outside Canton window  5180 1.636    1.635    -0.091
+      s2324 -> s2324_seed2                    all days  6440 1.597    1.599     0.113
+      s2324 -> s2324_seed2             Dec-Apr targets  6020 1.573    1.577     0.263
+      s2324 -> s2324_seed2               Canton window  1260 1.338    1.313    -1.910
+      s2324 -> s2324_seed2 Canton window, Other series   630 1.641    1.594    -2.855
+      s2324 -> s2324_seed2      Dec-Apr, Canton window   920 1.208    1.191    -1.385
+      s2324 -> s2324_seed2       outside Canton window  5180 1.636    1.643     0.417
+s2324_seed1 -> s2324_seed2                    all days  6440 1.595    1.599     0.272
+s2324_seed1 -> s2324_seed2             Dec-Apr targets  6020 1.571    1.577     0.418
+s2324_seed1 -> s2324_seed2               Canton window  1260 1.327    1.313    -1.094
+s2324_seed1 -> s2324_seed2 Canton window, Other series   630 1.626    1.594    -1.991
+s2324_seed1 -> s2324_seed2      Dec-Apr, Canton window   920 1.196    1.191    -0.438
+s2324_seed1 -> s2324_seed2       outside Canton window  5180 1.635    1.643     0.509
