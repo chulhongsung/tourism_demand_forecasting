@@ -8,6 +8,7 @@ T+1..T+15, and is scored on T+2..T+15 (the competition drops the first day).
 Run from the repository root:  python -m scripts.validate_xgb
 """
 import argparse
+import json
 import time
 import warnings
 from pathlib import Path
@@ -115,8 +116,15 @@ def main():
                     help="other: Canton Fair features only on the Other series (neutral values on Mainland rows)")
     ap.add_argument("--analog-set", default="all", choices=["all", "mean"],
                     help="all: key flag, 1y, 2y and mean uplift; mean: key flag and mean uplift only")
+    ap.add_argument("--params", default=None,
+                    help="JSON file with the model's parameters (e.g. reports/tuning/xgb_best_params.json); "
+                         "replaces PARAMS / LGB_PARAMS for the chosen --model, random_state from --seed")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
+    if args.params:
+        target = PARAMS if args.model == "xgb" else LGB_PARAMS
+        target.clear()
+        target.update(json.loads(Path(args.params).read_text()))
     PARAMS["random_state"] = LGB_PARAMS["random_state"] = args.seed
     global MODEL
     MODEL = args.model
