@@ -21,6 +21,7 @@ import xgboost as xgb
 from tfc.data import load_wide
 from tfc.calendar import CANTON_COLS, CF_CAP, HK_BLOCK_COLS, YEAREND_COLS
 from tfc.features import ANALOG_FEATURES, FEATURES, PATH_COLS, build_panel, fourier_columns, window_columns
+from tfc.seed import set_seed
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
@@ -136,6 +137,7 @@ def main():
         target = PARAMS if args.model == "xgb" else LGB_PARAMS
         target.clear()
         target.update(json.loads(Path(args.params).read_text()))
+    set_seed(args.seed)
     PARAMS["random_state"] = LGB_PARAMS["random_state"] = args.seed
     global MODEL
     MODEL = args.model

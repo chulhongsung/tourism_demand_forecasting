@@ -30,6 +30,7 @@ from hypertrees.models import HyperTreeAR
 
 from tfc.calendar import build_calendar
 from tfc.data import load_wide
+from tfc.seed import set_seed
 
 warnings.filterwarnings("ignore")
 
@@ -82,9 +83,11 @@ def main():
                     help="constant added after centring, so the AR lags carry a level the "
                          "coefficients can scale up or down on holidays")
     ap.add_argument("--origins", default="", help="comma-separated origins (overrides --folds)")
+    ap.add_argument("--seed", type=int, default=0, help="LightGBM seed of the Hyper-Tree")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     suffix = f"_{args.tag}" if args.tag else ""
+    set_seed(args.seed)
 
     raw = load_wide().loc[args.train_start:]
     series = list(raw.columns)
@@ -110,7 +113,7 @@ def main():
             train = data[data["date"] <= origin].copy()
             train["value"] -= train["series_id"].map(center)
             model.train(lgb_params=lgb_params, num_iterations=args.rounds,
-                        train_data=train[["series_id", "date", "value"] + FEATURES], seed=0)
+                        train_data=train[["series_id", "date", "value"] + FEATURES], seed=args.seed)
         hist = data[data["date"] <= origin].copy()
         hist["value"] -= hist["series_id"].map(center)
         model.set_forecast_origin(hist[["series_id", "date", "value"]])
