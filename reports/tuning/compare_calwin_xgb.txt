@@ -1,0 +1,36 @@
+=== MASE, all days ===
+season                                  2025-26  2024-25  2023-24
+run                                                              
+tuned                                     0.678    0.874    1.594
+tuned_win                                 0.665    0.862    1.601
+tuned_path                                0.680    0.856    1.595
+tuned_winpath                             0.673    0.848    1.559
+route:tuned+canton_other_tuned            0.673    0.869    1.584
+route:tuned_win+canton_other_tuned        0.660    0.855    1.590
+route:tuned_path+canton_other_tuned       0.675    0.850    1.584
+route:tuned_winpath+canton_other_tuned    0.668    0.844    1.548
+
+=== MASE, Dec-Apr ===
+season                                  2025-26  2024-25  2023-24
+run                                                              
+tuned                                     0.692    0.853    1.572
+tuned_win                                 0.680    0.839    1.581
+tuned_path                                0.695    0.836    1.569
+tuned_winpath                             0.687    0.829    1.536
+route:tuned+canton_other_tuned            0.688    0.849    1.562
+route:tuned_win+canton_other_tuned        0.676    0.832    1.572
+route:tuned_path+canton_other_tuned       0.689    0.831    1.560
+route:tuned_winpath+canton_other_tuned    0.681    0.823    1.526
+
+=== MASE, Canton window, Other ===
+season                                  2025-26  2024-25  2023-24
+run                                                              
+tuned                                     0.918    1.172    1.615
+tuned_win                                 0.891    1.170    1.614
+tuned_path                                0.913    1.141    1.661
+tuned_winpath                             0.884    1.128    1.639
+route:tuned+canton_other_tuned            0.861    1.121    1.517
+route:tuned_win+canton_other_tuned        0.848    1.108    1.512
+route:tuned_path+canton_other_tuned       0.856    1.093    1.543
+route:tuned_winpath+canton_other_tuned    0.842    1.084    1.523
+
