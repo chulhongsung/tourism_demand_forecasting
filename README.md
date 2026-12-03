@@ -437,13 +437,15 @@ python -m scripts.validate_mqboost --model xgb --params reports/mqboost_best_par
 python -m scripts.plot_forecast reports/forecasts/forecast_2026-11-29.csv
 ```
 
-**기준일 2026-11-29 구간 결과** (24코어 PC에서 실행. 이 저장소의 `reports/forecasts/forecast_2026-11-29.csv`는 아직 구간이 없는 이전 파일입니다)
+**기준일 2026-11-29 구간 결과** (`reports/forecasts/forecast_2026-11-29.csv`의 `lower`, `upper`)
 - 보정에 쓴 행은 14,000개이고, 대상일은 2026-11-29까지입니다.
 - CQR 이동량은 아래 끝 −0.012 ~ +0.026, 위 끝 +0.011 ~ +0.045입니다. 대체로 위쪽을 조금 넓힙니다.
 - 구간 폭은 점예측의 중앙값 24%입니다.
-  - 큰 시계열(Lo Wu, Lok Ma Chau, Airport · Other 등)은 19~20%입니다.
-  - 작은 시계열은 넓습니다: China Ferry Terminal 47~50%, Man Kam To · Other 61%.
-- 점예측 때문에 구간을 넓힌 행은 1개(12/1 Macao Ferry Terminal · Mainland)입니다.
+  - 큰 시계열(Airport · Other, Lo Wu, Lok Ma Chau 등)은 19~20%입니다.
+  - 작은 시계열은 넓습니다: China Ferry Terminal 44~47%, Man Kam To · Other 64%.
+- 점예측 때문에 구간을 넓힌 행은 없습니다.
+- 점예측은 구간을 넣기 전 파일과 똑같습니다(같은 seed로 다시 돌려 확인).
+- 4코어 클라우드 환경에서 전체 실행에 약 20분 걸렸습니다(MQBoost 학습이 대부분).
 
 ## 예측 결과 (기준일 2026-11-29)
 
@@ -453,6 +455,8 @@ python -m scripts.plot_forecast reports/forecasts/forecast_2026-11-29.csv
 - 대회 채점 대상은 2~15일차(12/1 ~ 12/14)입니다.
 
 ![기준일 2026-11-29 예측](reports/figures/forecast_2026-11-29.png)
+
+그림의 음영은 시계열별 70% 구간입니다. 합계 그림에는 구간을 그리지 않습니다(시계열별 분위수를 더해도 합계의 분위수가 되지 않습니다).
 
 **20개 시계열 합계** (튜닝한 하이퍼파라미터 + 창·구간 피처; "이전"은 창·구간 피처 없이 만든 최종 예측)
 
