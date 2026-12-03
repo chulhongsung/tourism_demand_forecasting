@@ -113,24 +113,32 @@ def season_runs(prefix):
     cur_x = route(get(""), get("canton_other"), ["xgb", "q50"])
     cur_l = route(get("lgbm"), get("lgbm_canton_other"), ["xgb", "q50"])
     cur = average(cur_x, cur_l, ["xgb", "q50"])
-    mq_x = route(get("mq_xgb"), get("mq_xgb_canton_other"), Q)
-    mq_l = route(get("mq_lgbm"), get("mq_lgbm_canton_other"), Q)
-    mq = average(mq_x, mq_l, Q)
-    idx = mq.index
-    runs = {
-        "Current pipeline (point) + empirical": empirical(cur.reindex(idx)),
-        "MQ-XGB routed, raw": mq_x.reindex(idx),
-        "MQ-LGBM routed, raw": mq_l.reindex(idx),
-        "MQ avg routed, raw": mq,
-        "MQ-XGB routed + CQR": conformalise(mq_x.reindex(idx)),
-        "MQ avg routed + CQR": conformalise(mq),
-        "MQ avg (no routing), raw": average(get("mq_xgb"), get("mq_lgbm"), Q).reindex(idx),
-    }
+    idx = None
+    runs, point_all = {}, {"Current pipeline (point)": cur}
+    for v, label in [("", ""), ("_tuned", " [tuned]")]:
+        if v and not Path(f"reports/validation_predictions_{prefix}mq_xgb{v}.csv").exists():
+            continue
+        mq_x = route(get(f"mq_xgb{v}"), get(f"mq_xgb_canton_other{v}"), Q)
+        mq_l = route(get(f"mq_lgbm{v}"), get(f"mq_lgbm_canton_other{v}"), Q)
+        mq = average(mq_x, mq_l, Q)
+        idx = mq.index if idx is None else idx
+        mq_x, mq_l, mq = mq_x.reindex(idx), mq_l.reindex(idx), mq.reindex(idx)
+        runs.update({
+            f"MQ-XGB routed, raw{label}": mq_x,
+            f"MQ-LGBM routed, raw{label}": mq_l,
+            f"MQ avg routed, raw{label}": mq,
+            f"MQ-XGB routed + CQR{label}": conformalise(mq_x),
+            f"MQ avg routed + CQR{label}": conformalise(mq),
+        })
+        if not v:
+            runs["MQ avg (no routing), raw"] = average(get("mq_xgb"), get("mq_lgbm"), Q).reindex(idx)
+        point_all.update({f"MQ avg routed (q50){label}": mq, f"MQ-XGB routed (q50){label}": mq_x,
+                          f"MQ-LGBM routed (q50){label}": mq_l})
+    point_all["Current pipeline (point)"] = cur.reindex(idx)
+    runs = {"Current pipeline (point) + empirical": empirical(cur.reindex(idx)), **runs}
     # Score every run on the same rows: origins where the rolling calibration sets exist.
     common = runs["Current pipeline (point) + empirical"]["calibrated"]
     common &= runs["MQ avg routed + CQR"]["calibrated"]
-    point_all = {"Current pipeline (point)": cur.reindex(idx), "MQ avg routed (q50)": mq,
-                 "MQ-XGB routed (q50)": mq_x.reindex(idx), "MQ-LGBM routed (q50)": mq_l.reindex(idx)}
     return {k: v[common.values] for k, v in runs.items()}, point_all
 
 
@@ -185,7 +193,8 @@ def main():
         lines.append("")
 
     # Dec-Apr of 2025-26 by horizon and by series for the main MQ run
-    main_runs = ["Current pipeline (point) + empirical", "MQ avg routed, raw", "MQ avg routed + CQR"]
+    main_runs = [r for r in ["Current pipeline (point) + empirical", "MQ avg routed, raw", "MQ avg routed + CQR",
+                             "MQ avg routed, raw [tuned]", "MQ avg routed + CQR [tuned]"] if r in detail]
     by_h, by_s = {}, {}
     for name in main_runs:
         s = detail[name]

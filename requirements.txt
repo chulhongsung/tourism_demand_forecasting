@@ -11,3 +11,5 @@ hypertrees-forecasting
 einops
 torch
 scipy
+mqboost
+optuna
