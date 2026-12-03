@@ -1,0 +1,25 @@
+{
+  "model": "lgbm",
+  "objective": "mean scaled pinball (0.15, 0.5, 0.85), days 2-15",
+  "tuning_origins": [
+    "2025-05-10",
+    "2025-06-14",
+    "2025-07-19",
+    "2025-08-23",
+    "2025-09-27",
+    "2025-11-01"
+  ],
+  "best_value": 0.2876334395001175,
+  "best_trial": 23,
+  "params": {
+    "learning_rate": 0.012139471208428575,
+    "rounds": 1000,
+    "max_depth": -1,
+    "num_leaves": 119,
+    "min_rows": 0.001,
+    "min_data_in_leaf": 16,
+    "subsample": 0.9865841286424266,
+    "colsample": 0.436600035752613,
+    "lambda_rows": 7.752791424612775
+  }
+}
