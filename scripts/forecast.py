@@ -6,6 +6,9 @@
    Optuna-tuned hyperparameters in validate_xgb.PARAMS / LGB_PARAMS (README, "하이퍼파라미터 튜닝").
    --xgb-params / --lgbm-params replace them with a JSON file, e.g. reports/tuning/xgb_prev_params.json
    for the earlier hand-set values.
+   The plain models also get the ordered future-calendar features (validate_xgb --cal-window 3
+   --cal-path; README, "순서를 고려한 미래 달력 피처"); the Canton models do not, as in the validation.
+   --cal-window 0 / --no-cal-path turn them off.
 2. Per model family, take the plain model's forecast, except for XRL West Kowloon | Other and
    Shenzhen Bay | Other on days in a Canton Fair window (7 days before a session to 6 days after
    its last phase), where the Canton model's forecast is used.
@@ -60,6 +63,10 @@ def main():
     ap.add_argument("--data", default=str(DATA_PATH), help="Excel file in the competition layout")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--cal-window", type=int, default=3,
+                    help="days before / after the target day in the calendar window of the plain models (0 = off)")
+    ap.add_argument("--no-cal-path", action="store_true",
+                    help="leave out the origin-to-target / after-target calendar counts of the plain models")
     ap.add_argument("--xgb-params", default=None, help="JSON file replacing validate_xgb.PARAMS")
     ap.add_argument("--lgbm-params", default=None, help="JSON file replacing validate_xgb.LGB_PARAMS")
     args = ap.parse_args()
@@ -77,9 +84,11 @@ def main():
         raise ValueError("missing values in the last 28 days before the origin; the baseline needs them")
 
     t0 = time.time()
-    plain = build_panel(wide)
+    cal_path = not args.no_cal_path
+    plain = build_panel(wide, cal_window=args.cal_window, cal_path=cal_path)
     canton = vx.canton_other_only(build_panel(wide, canton=True))
-    f_plain, f_canton = vx.feature_list(), vx.feature_list(canton=True)
+    f_plain = vx.feature_list(cal_window=args.cal_window, cal_path=cal_path)
+    f_canton = vx.feature_list(canton=True)
 
     comp = {}
     for model in ["xgb", "lgbm"]:
