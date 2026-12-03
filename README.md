@@ -24,7 +24,7 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | `scripts/validate_hypertree.py` | Hyper-Tree-AR 롤링 검증 → `reports/validation_predictions_hypertree.csv` |
 | `scripts/compare_hypertree.py` | XGBoost와 Hyper-Tree-AR 비교 → `reports/compare_hypertree_*` |
 | `scripts/plot_forecasts.py` | 모델별 예측 vs 실제 그림 → `reports/figures/forecasts_2_8/`, `forecasts_9_15/` |
-| `scripts/forecast.py` | 권장 파이프라인으로 실제 15일 예측 → `reports/forecasts/forecast_<기준일>.csv` |
+| `scripts/forecast.py` | 권장 파이프라인으로 실제 15일 예측과 70% 구간 → `reports/forecasts/forecast_<기준일>.csv` |
 | `scripts/plot_forecast.py` | 예측 파일을 최근 실제값과 함께 그림 → `reports/figures/forecast_<기준일>.png` |
 | `scripts/evaluate_period.py` | 저장된 검증 예측으로 지정 기간(예측 대상일)의 모든 모델 성능 계산 → `reports/evaluation_<시작>_<끝>*` |
 | `scripts/fetch_hkia_flights.py` | 홍콩공항 여객 도착 편수 수집(91일 전 ~ 14일 후) → `data/external/hkia_arrivals_daily.csv` |
@@ -35,6 +35,7 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | `scripts/tune_mqboost.py` | MQBoost 하이퍼파라미터 Optuna 튜닝 → `reports/mqboost_best_params_<xgb\|lgbm>.json` |
 | `scripts/compare_mqboost.py` | MQBoost 점예측(중앙값)·70% 구간을 현재 파이프라인과 비교 → `reports/compare_mqboost_*` |
 | `tfc/metrics.py` | Winkler 점수, scaled Winkler, 커버리지 |
+| `tfc/interval.py` | 70% 구간의 CQR 보정 (예측일차별 이동량) |
 | `reports/research_summary.md` | 이전 대회·문헌 조사 요약과 모델링 우선순위 |
 
 ## 실행
@@ -371,6 +372,7 @@ README와 스크립트에서 "두 시계열 교체"나 "routed"는 **시계열·
 ## 예측 실행 (`scripts/forecast.py`)
 
 위 권장 파이프라인을 그대로 실행해서, 기준일 T 다음 15일(T+1 ~ T+15)의 20개 시계열 예측을 만듭니다. 대회 채점은 2~15일차입니다.
+70% 예측 구간도 함께 만듭니다. 방식은 아래 "MQBoost: 중앙값 점예측과 70% 구간 예측"의 권장안(튜닝한 MQ-XGB, 두 시계열 교체, CQR 보정)입니다.
 
 ```bash
 python -m scripts.forecast
@@ -387,6 +389,26 @@ python -m scripts.forecast --origin 2026-11-29 --data data/pre-training_data.xls
 - 기준일 직전 28일에 결측이 있으면 멈춥니다. 같은 요일 기준선을 만들 수 없기 때문입니다.
 - 새 데이터 파일은 `--data`로 지정합니다. 형식은 `data/pre-training_data.xlsx`와 같아야 합니다(2단 헤더: 관리소 / Mainland·Other).
 
+**70% 구간 동작** (`--no-interval`을 주면 건너뜁니다)
+1. MQBoost(XGBoost 백엔드)를 캔톤 피처 없는 버전과 있는 버전으로 학습합니다. 하이퍼파라미터는 튜닝 결과(`--mq-params`, 기본 `reports/mqboost_best_params_xgb.json`)를 씁니다. 분위수 q15·q50·q85를 내고, 점예측과 같은 방식으로 두 시계열을 교체합니다.
+   - 튜닝한 설정은 트리 1,500개, 깊이 10이라 학습이 오래 걸립니다. 4스레드 기준 두 모델에 약 7분이고, `--threads`로 늘릴 수 있습니다.
+2. 예측일차마다 CQR로 구간 끝을 옮깁니다.
+   - 아래 끝은 "과거에 실제값이 q15보다 얼마나 아래였는지"(로그 척도)의 85% 분위수만큼 내리고, 위 끝은 "q85보다 얼마나 위였는지"의 85% 분위수만큼 올립니다. 값이 음수면 구간이 좁아집니다.
+   - 과거 오차는 저장된 MQBoost 검증 예측에서 가져옵니다(`--calibration`, 기본 `reports/validation_predictions_mq_xgb_tuned.csv`와 `..._mq_xgb_canton_other_tuned.csv`). 두 시계열 교체도 똑같이 적용합니다.
+   - 대상일이 기준일 이전인 행만 쓰고, 최근 52주(`--cal-weeks`)의 예측 시점만 씁니다.
+   - 1일차는 채점 대상이 아니라 과거 오차가 없어서 2일차 값을 씁니다.
+3. 점예측(XGB+LGBM 평균)은 다른 모델에서 나오므로, 구간 밖에 있으면 구간을 점예측까지 넓힙니다(`interval_widened` = 1).
+
+**보정용 검증 예측 늘리기**: 보정에 쓰는 검증 예측이 기준일보다 3주 넘게 뒤처지면 경고가 나옵니다. 대회 중 기준일이 바뀌면 두 검증 실행을 새 기준일까지 다시 돌립니다(태그는 그대로).
+
+```bash
+python -m scripts.validate_mqboost --model xgb --params reports/mqboost_best_params_xgb.json --last-origin 2027-01-09 --folds 60 --tag mq_xgb_tuned
+```
+
+```bash
+python -m scripts.validate_mqboost --model xgb --params reports/mqboost_best_params_xgb.json --last-origin 2027-01-09 --folds 60 --canton --canton-scope other --tag mq_xgb_canton_other_tuned
+```
+
 **출력 열**
 
 | 열 | 내용 |
@@ -396,16 +418,29 @@ python -m scripts.forecast --origin 2026-11-29 --data data/pre-training_data.xls
 | `forecast` | 최종 예측 |
 | `xgb`, `lgbm`, `xgb_canton`, `lgbm_canton` | 모델 4개 각각의 예측 |
 | `canton_routed` | 캔톤 모델 예측으로 바꾼 행이면 1 |
+| `lower`, `upper` | 70% 예측 구간 (CQR 보정 후, 점예측을 포함하도록 조정) |
+| `mq_q15`, `mq_q50`, `mq_q85` | MQBoost 분위수 (보정 전, 두 시계열 교체 후) |
+| `cqr_shift_lo`, `cqr_shift_hi` | 그 예측일차의 CQR 이동량 (로그 척도) |
+| `interval_widened` | 점예측을 넣으려고 구간을 넓힌 행이면 1 |
 
 **확인**
 - 기준일 2026-10-24로 돌린 결과가 검증 실행(`validate_xgb`)의 같은 시점 예측과 반올림 오차(0.05 이하) 안에서 같습니다. 모델 4개 모두 확인했습니다.
 - 그날은 캔톤페어 기간이라, 바뀐 행 30개가 두 시계열에만 있는 것도 확인했습니다.
+- 구간도 같은 기준일로 확인했습니다. MQBoost 분위수는 검증 실행(`validate_mqboost`, 튜닝)의 같은 시점 예측과, 보정 구간은 `compare_mqboost`의 CQR 구간과 반올림 오차(0.05 이하) 안에서 같습니다. 이날 2~15일차 실제값의 71%가 구간 안에 들어갔습니다.
 
-그림은 다음 명령으로 만듭니다.
+그림은 다음 명령으로 만듭니다. 파일에 구간이 있으면 시계열별 그림에 70% 구간을 음영으로 그립니다. 20개 합계 그림에는 그리지 않습니다(시계열별 분위수의 합은 합계의 분위수가 아니기 때문).
 
 ```bash
 python -m scripts.plot_forecast reports/forecasts/forecast_2026-11-29.csv
 ```
+
+**기준일 2026-11-29 구간 결과** (24코어 PC에서 실행. 이 저장소의 `reports/forecasts/forecast_2026-11-29.csv`는 아직 구간이 없는 이전 파일입니다)
+- 보정에 쓴 행은 14,000개이고, 대상일은 2026-11-29까지입니다.
+- CQR 이동량은 아래 끝 −0.012 ~ +0.026, 위 끝 +0.011 ~ +0.045입니다. 대체로 위쪽을 조금 넓힙니다.
+- 구간 폭은 점예측의 중앙값 24%입니다.
+  - 큰 시계열(Lo Wu, Lok Ma Chau, Airport · Other 등)은 19~20%입니다.
+  - 작은 시계열은 넓습니다: China Ferry Terminal 47~50%, Man Kam To · Other 61%.
+- 점예측 때문에 구간을 넓힌 행은 1개(12/1 Macao Ferry Terminal · Mainland)입니다.
 
 ## 예측 결과 (기준일 2026-11-29)
 
@@ -703,8 +738,8 @@ MQBoost를 쓸 때 맞춘 점입니다.
   - 최근 두 시즌에서 scaled Winkler가 2~6% 낮고, 세 시즌 모두 커버리지가 65~69%입니다.
   - 2023~24에서는 경험 구간보다 7% 나쁩니다. 대회 시즌(2026~27)은 학습 이력이 3년 이상이라 2025~26에 더 가까울 것으로 봅니다.
 - **주의**
-  - 대회 제출용으로는 점예측과 구간이 서로 다른 모델에서 나옵니다. 그래서 점예측이 구간 밖에 놓이지 않는지 확인해야 합니다(벗어나면 구간 끝으로 자르기).
-  - 이 조합은 아직 `scripts/forecast.py`에 넣지 않았습니다.
+  - 대회 제출용으로는 점예측과 구간이 서로 다른 모델에서 나옵니다. `forecast.py`는 점예측이 구간 밖에 놓이면 구간을 점예측까지 넓힙니다.
+  - 이 조합은 `scripts/forecast.py`에 들어 있습니다(위 "예측 실행" 참고).
   - 튜닝한 XGB는 트리 1,500개, 깊이 10이라 학습 한 번에 4코어 기준 5~8분이 걸립니다.
 
 ### 실행

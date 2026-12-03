@@ -8,15 +8,32 @@
    its last phase), where the Canton model's forecast is used.
 3. The final forecast is the equal-weight average of the XGBoost and LightGBM results.
 
+70% prediction interval (README, "MQBoost: 중앙값 점예측과 70% 구간 예측", 권장):
+4. Train MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json)
+   for the 0.15 / 0.5 / 0.85 quantiles, without and with Canton features, routed as in step 2.
+5. Calibrate [q15, q85] with CQR (tfc.interval): per forecast day, shift each end on the log scale by
+   the conformal 85% quantile of past misses. The calibration rows are saved MQBoost validation
+   predictions (--calibration, same model and routing) with target days on or before T, from the
+   last --cal-weeks weeks of origins.
+6. The interval is widened where needed so it contains the point forecast.
+
 Forecasts cover T+1 .. T+15 for all 20 series (the competition scores days 2-15).
 
 Run from the repository root:
-    python -m scripts.forecast [--origin YYYY-MM-DD] [--data PATH] [--out PATH]
+    python -m scripts.forecast [--origin YYYY-MM-DD] [--data PATH] [--out PATH] [--no-interval]
 Output (default reports/forecasts/forecast_<T>.csv): one row per series and day with the final
-forecast and the four component forecasts.
+forecast, the 70% interval (lower, upper) and the component forecasts.
+
+The calibration set must reach close to T. For a later origin, extend it first with the MQBoost
+validation runs (both, same tags), e.g. for origins up to 2027-01-09:
+    python -m scripts.validate_mqboost --model xgb --params reports/mqboost_best_params_xgb.json \
+        --last-origin 2027-01-09 --folds 60 --tag mq_xgb_tuned
+    (and the same with --canton --canton-scope other --tag mq_xgb_canton_other_tuned)
 """
 import argparse
+import json
 import time
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +43,7 @@ import scripts.validate_xgb as vx
 from tfc.calendar import canton_calendar
 from tfc.data import DATA_PATH, load_wide
 from tfc.features import build_panel
+from tfc.interval import MIN_CAL, apply_shifts, cqr_shifts
 
 ROUTED = ["Express Rail Link West Kowloon | Other", "Shenzhen Bay | Other"]
 H = 15
@@ -50,12 +68,66 @@ def in_canton_window(dates: pd.Index) -> np.ndarray:
     return dates.map(cf["cf_session_day"].notna()).values.astype(bool)
 
 
+def mq_fit_predict(panel, features, origin, params_path, threads, seed):
+    """MQBoost (XGBoost backend, tuned hyperparameters): q15 / q50 / q85 for the origin's 15 days."""
+    import scripts.validate_mqboost as vm  # imports mqboost only when the interval is wanted
+
+    vm.MODEL, vm.THREADS, vm.SEED = "xgb", threads, seed
+    vm.HP.clear()
+    vm.HP.update(vm.DEFAULT_HP)
+    vm.HP.update(json.loads(Path(params_path).read_text())["params"])
+    vx.FEATURE_LIST = features
+    vx.CAT_LEVELS = {c: sorted(panel[c].unique()) for c in vx.CATEGORICAL}
+    model = vm.fit(panel, origin)
+    test = panel[panel["origin"] == origin].copy()
+    q = vm.predict(model, test)
+    q.index = pd.MultiIndex.from_frame(test[["target_date", "series"]])
+    return q
+
+
+def calibration_shifts(paths, origin, weeks):
+    """CQR shifts per forecast day from saved MQBoost validation predictions, routed like the forecast."""
+    key = ["origin", "target_date", "series"]
+    base, canton = (pd.read_csv(p, parse_dates=["origin", "target_date"]).set_index(key).sort_index()
+                    for p in paths)
+    cal = base.copy()
+    sel = in_canton_window(cal.index.get_level_values("target_date")) \
+        & cal.index.get_level_values("series").isin(ROUTED)
+    cols = ["q15", "q50", "q85"]
+    cal.loc[sel, cols] = canton[cols].reindex(cal.index).loc[sel].values
+    cal = cal.reset_index()
+    cal = cal[cal["h"].between(2, 15) & cal["y"].notna() & (cal["target_date"] <= origin)
+              & (cal["origin"] > origin - pd.Timedelta(weeks=weeks))]
+    if cal.empty:
+        raise ValueError(f"no calibration rows with target days on or before {origin.date()} in {paths}")
+    last = cal["target_date"].max()
+    if (origin - last).days > 21:
+        warnings.warn(f"the calibration set ends {last.date()}, {(origin - last).days} days before the "
+                      "origin; extend it with validate_mqboost (see the docstring)")
+    shifts = cqr_shifts(cal)
+    if shifts["s_lo"].isna().any():
+        warnings.warn(f"fewer than {MIN_CAL} calibration rows for some forecast days; "
+                      "those days use the uncalibrated interval")
+    # day 1 is not scored, so it has no calibration rows: use day 2's shift
+    shifts.loc[1] = shifts.loc[2]
+    return shifts.sort_index(), len(cal), last
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--origin", default=None, help="last observed day used (default: last day in the data)")
     ap.add_argument("--data", default=str(DATA_PATH), help="Excel file in the competition layout")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--no-interval", action="store_true", help="point forecast only (skip MQBoost)")
+    ap.add_argument("--mq-params", default="reports/mqboost_best_params_xgb.json",
+                    help="tuned MQBoost (XGBoost) hyperparameters from scripts/tune_mqboost.py")
+    ap.add_argument("--calibration", nargs=2, metavar=("BASE_CSV", "CANTON_CSV"),
+                    default=["reports/validation_predictions_mq_xgb_tuned.csv",
+                             "reports/validation_predictions_mq_xgb_canton_other_tuned.csv"],
+                    help="MQBoost validation predictions for the CQR calibration (plain, Canton model)")
+    ap.add_argument("--cal-weeks", type=int, default=52, help="use calibration origins of the last N weeks")
+    ap.add_argument("--threads", type=int, default=4, help="threads for the MQBoost fits")
     args = ap.parse_args()
 
     wide = load_wide(args.data)
@@ -85,16 +157,39 @@ def main():
     out["forecast"] = (out["xgb_routed"] + out["lgbm_routed"]) / 2
     out["canton_routed"] = routed.astype(int)
 
+    interval_cols = []
+    if not args.no_interval:
+        shifts, n_cal, cal_last = calibration_shifts(args.calibration, origin, args.cal_weeks)
+        mq_plain = mq_fit_predict(plain, f_plain, origin, args.mq_params, args.threads, args.seed)
+        mq_canton = mq_fit_predict(canton, f_canton, origin, args.mq_params, args.threads, args.seed)
+        print(f"mqboost: trained  {time.time() - t0:5.0f}s  (calibration: {n_cal} rows, "
+              f"target days up to {cal_last.date()})", flush=True)
+        for q in ["q15", "q50", "q85"]:
+            out[f"mq_{q}"] = np.where(routed, mq_canton[q].reindex(out.index), mq_plain[q].reindex(out.index))
+        h = (out.index.get_level_values("target_date") - origin).days
+        s = shifts.reindex(h)
+        lo, hi = apply_shifts(out["mq_q15"], out["mq_q85"], s["s_lo"].values, s["s_hi"].values)
+        # the point forecast comes from another model: keep it inside the interval
+        out["interval_widened"] = ((out["forecast"] < lo) | (out["forecast"] > hi)).astype(int)
+        out["lower"] = np.minimum(lo, out["forecast"])
+        out["upper"] = np.maximum(hi, out["forecast"])
+        out["cqr_shift_lo"], out["cqr_shift_hi"] = s["s_lo"].values, s["s_hi"].values
+        interval_cols = ["lower", "upper"]
+        extra = ["mq_q15", "mq_q50", "mq_q85", "cqr_shift_lo", "cqr_shift_hi", "interval_widened"]
+
     out = out.reset_index()
     out.insert(0, "origin", origin)
     out.insert(2, "h", (out["target_date"] - origin).dt.days)
     out = out.sort_values(["series", "target_date"])
-    cols = ["origin", "target_date", "h", "series", "forecast", "xgb", "lgbm", "xgb_canton", "lgbm_canton",
-            "canton_routed"]
+    cols = ["origin", "target_date", "h", "series", "forecast", *interval_cols, "xgb", "lgbm", "xgb_canton",
+            "lgbm_canton", "canton_routed"] + (extra if interval_cols else [])
     path = Path(args.out or f"reports/forecasts/forecast_{origin.date()}.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
-    out[cols].round(1).to_csv(path, index=False)
+    num = out[cols].select_dtypes("number").columns
+    out[cols].round({c: (4 if c.startswith("cqr_shift") else 1) for c in num}).to_csv(path, index=False)
     print(f"wrote {path} ({len(out)} rows, {int(routed.sum())} routed to the Canton models)")
+    if interval_cols:
+        print(f"70% interval: {int(out['interval_widened'].sum())} rows widened to contain the point forecast")
 
 
 if __name__ == "__main__":
