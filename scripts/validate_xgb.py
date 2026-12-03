@@ -24,16 +24,20 @@ from tfc.features import ANALOG_FEATURES, FEATURES, build_panel, fourier_columns
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
+# Hyperparameters from the Optuna search (scripts/tune_gbdt.py, reports/tuning/*_best_params.json).
+# The previous hand-set values (600 trees, learning rate 0.05, depth 6, 80% sampling) are in
+# reports/tuning/*_prev_params.json; pass one with --params to reproduce the earlier runs.
 PARAMS = dict(
     objective="reg:absoluteerror",  # MASE rewards the median, so train on absolute error
-    tree_method="hist", n_estimators=600, learning_rate=0.05, max_depth=6, min_child_weight=5,
-    subsample=0.8, colsample_bytree=0.8, enable_categorical=True, n_jobs=4, random_state=0,
+    tree_method="hist", n_estimators=1100, learning_rate=0.09334655433248126, max_depth=10,
+    min_child_weight=17.751881816455615, subsample=0.5170018802474369, colsample_bytree=0.669971882279743,
+    reg_lambda=9.07317388809603, reg_alpha=0.16590359686169992,
+    enable_categorical=True, n_jobs=4, random_state=0,
 )
-# LightGBM with the same setting as far as the two libraries allow: L1 objective, 600 trees,
-# learning rate 0.05, depth 6 (num_leaves 63), min child weight 5, 80% row / column sampling.
 LGB_PARAMS = dict(
-    objective="l1", n_estimators=600, learning_rate=0.05, max_depth=6, num_leaves=63,
-    min_child_weight=5, min_child_samples=20, subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
+    objective="l1", n_estimators=1500, learning_rate=0.032985661585383956, max_depth=11, num_leaves=187,
+    min_child_weight=5, min_child_samples=121, subsample=0.6479271987680825, subsample_freq=1,
+    colsample_bytree=0.7775931252049442, reg_lambda=0.019248989226851903, reg_alpha=2.040941288587876,
     n_jobs=4, random_state=0, verbose=-1,
 )
 MODEL = "xgb"

@@ -2,7 +2,10 @@
 
 1. Train four global models on all data up to the origin T (the last observed day by default):
    XGBoost and LightGBM, each without and with Canton Fair features on the Other series
-   (validate_xgb --canton --canton-scope other). Same settings as in the validation.
+   (validate_xgb --canton --canton-scope other). Same settings as in the validation: the
+   Optuna-tuned hyperparameters in validate_xgb.PARAMS / LGB_PARAMS (README, "하이퍼파라미터 튜닝").
+   --xgb-params / --lgbm-params replace them with a JSON file, e.g. reports/tuning/xgb_prev_params.json
+   for the earlier hand-set values.
 2. Per model family, take the plain model's forecast, except for XRL West Kowloon | Other and
    Shenzhen Bay | Other on days in a Canton Fair window (7 days before a session to 6 days after
    its last phase), where the Canton model's forecast is used.
@@ -16,6 +19,7 @@ Output (default reports/forecasts/forecast_<T>.csv): one row per series and day 
 forecast and the four component forecasts.
 """
 import argparse
+import json
 import time
 from pathlib import Path
 
@@ -56,7 +60,13 @@ def main():
     ap.add_argument("--data", default=str(DATA_PATH), help="Excel file in the competition layout")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--xgb-params", default=None, help="JSON file replacing validate_xgb.PARAMS")
+    ap.add_argument("--lgbm-params", default=None, help="JSON file replacing validate_xgb.LGB_PARAMS")
     args = ap.parse_args()
+    for path, target in ((args.xgb_params, vx.PARAMS), (args.lgbm_params, vx.LGB_PARAMS)):
+        if path:
+            target.clear()
+            target.update(json.loads(Path(path).read_text()))
 
     wide = load_wide(args.data)
     origin = pd.Timestamp(args.origin) if args.origin else wide.index[-1]
