@@ -269,7 +269,7 @@ python -m scripts.forecast --no-interval
 - **점예측**: 모델 4개(XGBoost, LightGBM, 각각의 캔톤 버전)를 학습합니다. 4코어 CPU 기준 약 3.5분 걸립니다.
   - `--cal-window 0`, `--no-cal-path`: 순서형 달력 피처를 끕니다.
   - `--xgb-params`, `--lgbm-params`: 하이퍼파라미터 JSON을 바꿉니다. 예를 들어 `reports/tuning/xgb_prev_params.json`은 튜닝 전 값입니다.
-- **구간** (`--no-interval`이면 건너뜀): MQ-XGB 두 개를 학습합니다. 4스레드 기준 약 7분이고, `--threads`로 늘릴 수 있습니다.
+- **구간** (`--no-interval`이면 건너뜀): MQ-XGB 두 개를 학습합니다. 4코어 CPU 기준 약 16분이고, `--threads`로 늘릴 수 있습니다. `mqboost` 패키지가 필요합니다.
   - 보정용 과거 예측은 `--calibration`(기본 `reports/validation_predictions_mq_xgb_tuned.csv`, `..._mq_xgb_canton_other_tuned.csv`)에서 최근 52주(`--cal-weeks`)분을 씁니다.
   - 보정용 예측이 기준일보다 3주 넘게 뒤처지면 경고가 나옵니다. 대회 중 기준일이 바뀌면 [MQBoost 검증](#mqboost-검증과-튜닝)을 새 기준일까지 다시 돌립니다.
 
@@ -301,7 +301,7 @@ python -m scripts.plot_forecast reports/forecasts/forecast_2026-11-29.csv
 
 데이터의 마지막 날을 기준일로 최종 파이프라인을 돌린 결과입니다(`reports/forecasts/forecast_2026-11-29.csv`).
 
-- 이 저장소의 파일은 **점예측만** 있습니다. 구간에 필요한 MQBoost 검증 예측이 커밋되어 있지 않기 때문입니다.
+- 점예측과 70% 구간(`lower`, `upper`)이 함께 들어 있습니다.
 - 이 기간(11/30 ~ 12/14)에는 캔톤페어 기간이 없어서, 최종 예측은 XGBoost와 LightGBM의 평균입니다.
 - 채점 대상은 2~15일차(12/1 ~ 12/14)입니다.
 
@@ -330,8 +330,15 @@ python -m scripts.plot_forecast reports/forecasts/forecast_2026-11-29.csv
 - 평일은 약 11.9만~14.5만 명, 토요일은 약 19.7만~20.1만 명, 일요일은 약 16.6만~16.8만 명입니다.
 - XGBoost와 LightGBM의 차이는 대부분 1% 안쪽이고, 주말(12/5, 12/6)은 3~4%입니다.
 - 실제값과는 아직 비교하지 않았습니다.
-- 24코어 PC에서 구간까지 돌린 결과(순서형 달력 피처를 넣기 전):
-  - 구간 폭은 점예측의 중앙값 24%입니다. 큰 시계열은 19~20%이고, 작은 시계열은 넓습니다(China Ferry Terminal 47~50%, Man Kam To · Other 61%).
+
+**70% 구간**
+- **보정**: 보정에 쓴 과거 예측은 14,000행이고, 대상일은 2026-11-29까지입니다.
+  - CQR 이동량은 아래 끝 −0.012 ~ +0.026, 위 끝 +0.011 ~ +0.045입니다. 대체로 위쪽을 조금 넓힙니다.
+- **구간 폭**: 점예측의 중앙값 23.6%입니다.
+  - 큰 시계열(Airport · Other, Lo Wu · Mainland, Lok Ma Chau 등)은 19~20%입니다.
+  - 작은 시계열은 넓습니다: China Ferry Terminal 44~47%, Man Kam To · Other 64%.
+- **점예측 포함**: 점예측 때문에 구간을 넓힌 행은 없습니다.
+- **합계 그림**: 20개 합계 그림에는 구간을 그리지 않았습니다. 시계열별 구간의 합은 합계의 구간이 아니기 때문입니다.
 
 ## 실험 기록
 
