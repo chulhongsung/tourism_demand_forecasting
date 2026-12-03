@@ -1,0 +1,51 @@
+=== MASE, all days ===
+season                                                                                       2025-26  2024-25  2023-24
+run                                                                                                                   
+lgbm_tuned                                                                                     0.672    0.851    1.525
+lgbm_tuned_win                                                                                 0.664    0.862    1.523
+lgbm_tuned_path                                                                                0.670    0.855    1.549
+lgbm_tuned_winpath                                                                             0.666    0.855    1.535
+route:lgbm_tuned+lgbm_canton_other_tuned                                                       0.668    0.844    1.511
+route:lgbm_tuned_win+lgbm_canton_other_tuned                                                   0.659    0.855    1.508
+route:lgbm_tuned_path+lgbm_canton_other_tuned                                                  0.665    0.849    1.533
+route:lgbm_tuned_winpath+lgbm_canton_other_tuned                                               0.661    0.849    1.521
+ens:route:tuned+canton_other_tuned|route:lgbm_tuned+lgbm_canton_other_tuned                    0.662    0.843    1.530
+ens:route:tuned_win+canton_other_tuned|route:lgbm_tuned_win+lgbm_canton_other_tuned            0.651    0.844    1.526
+ens:route:tuned_path+canton_other_tuned|route:lgbm_tuned_path+lgbm_canton_other_tuned          0.662    0.837    1.540
+ens:route:tuned_winpath+canton_other_tuned|route:lgbm_tuned_winpath+lgbm_canton_other_tuned    0.657    0.836    1.517
+ens:route:tuned_winpath+canton_other_tuned|route:lgbm_tuned+lgbm_canton_other_tuned            0.659    0.832    1.514
+
+=== MASE, Dec-Apr ===
+season                                                                                       2025-26  2024-25  2023-24
+run                                                                                                                   
+lgbm_tuned                                                                                     0.684    0.827    1.501
+lgbm_tuned_win                                                                                 0.678    0.835    1.504
+lgbm_tuned_path                                                                                0.682    0.833    1.524
+lgbm_tuned_winpath                                                                             0.670    0.831    1.510
+route:lgbm_tuned+lgbm_canton_other_tuned                                                       0.680    0.820    1.489
+route:lgbm_tuned_win+lgbm_canton_other_tuned                                                   0.671    0.828    1.489
+route:lgbm_tuned_path+lgbm_canton_other_tuned                                                  0.676    0.826    1.511
+route:lgbm_tuned_winpath+lgbm_canton_other_tuned                                               0.664    0.824    1.497
+ens:route:tuned+canton_other_tuned|route:lgbm_tuned+lgbm_canton_other_tuned                    0.673    0.822    1.508
+ens:route:tuned_win+canton_other_tuned|route:lgbm_tuned_win+lgbm_canton_other_tuned            0.664    0.819    1.508
+ens:route:tuned_path+canton_other_tuned|route:lgbm_tuned_path+lgbm_canton_other_tuned          0.673    0.817    1.517
+ens:route:tuned_winpath+canton_other_tuned|route:lgbm_tuned_winpath+lgbm_canton_other_tuned    0.663    0.813    1.495
+ens:route:tuned_winpath+canton_other_tuned|route:lgbm_tuned+lgbm_canton_other_tuned            0.669    0.810    1.492
+
+=== MASE, Canton window, Other ===
+season                                                                                       2025-26  2024-25  2023-24
+run                                                                                                                   
+lgbm_tuned                                                                                     0.924    1.158    1.630
+lgbm_tuned_win                                                                                 0.915    1.180    1.627
+lgbm_tuned_path                                                                                0.910    1.164    1.652
+lgbm_tuned_winpath                                                                             0.903    1.166    1.628
+route:lgbm_tuned+lgbm_canton_other_tuned                                                       0.885    1.097    1.484
+route:lgbm_tuned_win+lgbm_canton_other_tuned                                                   0.877    1.120    1.479
+route:lgbm_tuned_path+lgbm_canton_other_tuned                                                  0.870    1.102    1.487
+route:lgbm_tuned_winpath+lgbm_canton_other_tuned                                               0.868    1.112    1.488
+ens:route:tuned+canton_other_tuned|route:lgbm_tuned+lgbm_canton_other_tuned                    0.866    1.099    1.489
+ens:route:tuned_win+canton_other_tuned|route:lgbm_tuned_win+lgbm_canton_other_tuned            0.854    1.106    1.486
+ens:route:tuned_path+canton_other_tuned|route:lgbm_tuned_path+lgbm_canton_other_tuned          0.853    1.090    1.504
+ens:route:tuned_winpath+canton_other_tuned|route:lgbm_tuned_winpath+lgbm_canton_other_tuned    0.847    1.089    1.497
+ens:route:tuned_winpath+canton_other_tuned|route:lgbm_tuned+lgbm_canton_other_tuned            0.856    1.080    1.493
+
