@@ -17,6 +17,7 @@
 70% prediction interval (README, "MQBoost: 중앙값 점예측과 70% 구간 예측", 권장):
 4. Train MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json)
    for the 0.15 / 0.5 / 0.85 quantiles, without and with Canton features, routed as in step 2.
+   As in its validation, the plain MQBoost model does not get the ordered future-calendar features.
 5. Calibrate [q15, q85] with CQR (tfc.interval): per forecast day, shift each end on the log scale by
    the conformal 85% quantile of past misses. The calibration rows are saved MQBoost validation
    predictions (--calibration, same model and routing) with target days on or before T, from the
@@ -50,6 +51,7 @@ from tfc.calendar import canton_calendar
 from tfc.data import DATA_PATH, load_wide
 from tfc.features import build_panel
 from tfc.interval import MIN_CAL, apply_shifts, cqr_shifts
+from tfc.seed import set_seed
 
 ROUTED = ["Express Rail Link West Kowloon | Other", "Shenzhen Bay | Other"]
 H = 15
@@ -125,6 +127,12 @@ def main():
     ap.add_argument("--data", default=str(DATA_PATH), help="Excel file in the competition layout")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--cal-window", type=int, default=3,
+                    help="days before / after the target day in the calendar window of the plain models (0 = off)")
+    ap.add_argument("--no-cal-path", action="store_true",
+                    help="leave out the origin-to-target / after-target calendar counts of the plain models")
+    ap.add_argument("--xgb-params", default=None, help="JSON file replacing validate_xgb.PARAMS")
+    ap.add_argument("--lgbm-params", default=None, help="JSON file replacing validate_xgb.LGB_PARAMS")
     ap.add_argument("--no-interval", action="store_true", help="point forecast only (skip MQBoost)")
     ap.add_argument("--mq-params", default="reports/mqboost_best_params_xgb.json",
                     help="tuned MQBoost (XGBoost) hyperparameters from scripts/tune_mqboost.py")
@@ -139,6 +147,7 @@ def main():
         if path:
             target.clear()
             target.update(json.loads(Path(path).read_text()))
+    set_seed(args.seed)
 
     wide = load_wide(args.data)
     origin = pd.Timestamp(args.origin) if args.origin else wide.index[-1]
@@ -172,7 +181,9 @@ def main():
     interval_cols = []
     if not args.no_interval:
         shifts, n_cal, cal_last = calibration_shifts(args.calibration, origin, args.cal_weeks)
-        mq_plain = mq_fit_predict(plain, f_plain, origin, args.mq_params, args.threads, args.seed)
+        # MQBoost was tuned and calibrated without the ordered future-calendar features: same inputs here
+        mq_panel = plain if args.cal_window == 0 and not cal_path else build_panel(wide)
+        mq_plain = mq_fit_predict(mq_panel, vx.feature_list(), origin, args.mq_params, args.threads, args.seed)
         mq_canton = mq_fit_predict(canton, f_canton, origin, args.mq_params, args.threads, args.seed)
         print(f"mqboost: trained  {time.time() - t0:5.0f}s  (calibration: {n_cal} rows, "
               f"target days up to {cal_last.date()})", flush=True)

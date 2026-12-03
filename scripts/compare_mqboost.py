@@ -1,7 +1,9 @@
 """Compare MQBoost point and 70% interval forecasts with the current pipeline, over three seasons.
 
 Point forecasts (MASE, 7-day naive scale):
-- current pipeline: XGBoost + LightGBM average, both routed (README, "최종 권장 파이프라인")
+- current pipeline: XGBoost + LightGBM average, both routed (README, "최종 권장 파이프라인"), with the
+  Optuna-tuned hyperparameters and the ordered calendar features on the plain models
+  (validation tags tuned_winpath / canton_other_tuned); the untuned pipeline is kept for reference
 - MQBoost median (q50) from the XGBoost / LightGBM backends, routed the same way, and their average
 
 Interval forecasts, central 70% interval (alpha = 0.3; tfc.metrics):
@@ -110,9 +112,13 @@ def empirical(p: pd.DataFrame) -> pd.DataFrame:
 
 def season_runs(prefix):
     get = lambda tag: load(prefix + tag if tag else prefix.rstrip("_"))
-    cur_x = route(get(""), get("canton_other"), ["xgb", "q50"])
-    cur_l = route(get("lgbm"), get("lgbm_canton_other"), ["xgb", "q50"])
+    # current pipeline: tuned hyperparameters, ordered calendar features on the plain models
+    cur_x = route(get("tuned_winpath"), get("canton_other_tuned"), ["xgb", "q50"])
+    cur_l = route(get("lgbm_tuned_winpath"), get("lgbm_canton_other_tuned"), ["xgb", "q50"])
     cur = average(cur_x, cur_l, ["xgb", "q50"])
+    # the pipeline before tuning, for reference (the earlier README tables compared against it)
+    old = average(route(get(""), get("canton_other"), ["xgb", "q50"]),
+                  route(get("lgbm"), get("lgbm_canton_other"), ["xgb", "q50"]), ["xgb", "q50"])
     idx = None
     runs, point_all = {}, {"Current pipeline (point)": cur}
     for v, label in [("", ""), ("_tuned", " [tuned]")]:
@@ -135,6 +141,7 @@ def season_runs(prefix):
         point_all.update({f"MQ avg routed (q50){label}": mq, f"MQ-XGB routed (q50){label}": mq_x,
                           f"MQ-LGBM routed (q50){label}": mq_l})
     point_all["Current pipeline (point)"] = cur.reindex(idx)
+    point_all["Previous pipeline, untuned (point)"] = old.reindex(idx)
     runs = {"Current pipeline (point) + empirical": empirical(cur.reindex(idx)), **runs}
     # Score every run on the same rows: origins where the rolling calibration sets exist.
     common = runs["Current pipeline (point) + empirical"]["calibrated"]
