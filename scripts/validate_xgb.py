@@ -8,6 +8,7 @@ T+1..T+15, and is scored on T+2..T+15 (the competition drops the first day).
 Run from the repository root:  python -m scripts.validate_xgb
 """
 import argparse
+import json
 import time
 import warnings
 from pathlib import Path
@@ -19,20 +20,24 @@ import xgboost as xgb
 
 from tfc.data import load_wide
 from tfc.calendar import CANTON_COLS, CF_CAP, HK_BLOCK_COLS, YEAREND_COLS
-from tfc.features import ANALOG_FEATURES, FEATURES, build_panel, fourier_columns
+from tfc.features import ANALOG_FEATURES, FEATURES, PATH_COLS, build_panel, fourier_columns, window_columns
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
+# Hyperparameters from the Optuna search (scripts/tune_gbdt.py, reports/tuning/*_best_params.json).
+# The previous hand-set values (600 trees, learning rate 0.05, depth 6, 80% sampling) are in
+# reports/tuning/*_prev_params.json; pass one with --params to reproduce the earlier runs.
 PARAMS = dict(
     objective="reg:absoluteerror",  # MASE rewards the median, so train on absolute error
-    tree_method="hist", n_estimators=600, learning_rate=0.05, max_depth=6, min_child_weight=5,
-    subsample=0.8, colsample_bytree=0.8, enable_categorical=True, n_jobs=4, random_state=0,
+    tree_method="hist", n_estimators=1100, learning_rate=0.09334655433248126, max_depth=10,
+    min_child_weight=17.751881816455615, subsample=0.5170018802474369, colsample_bytree=0.669971882279743,
+    reg_lambda=9.07317388809603, reg_alpha=0.16590359686169992,
+    enable_categorical=True, n_jobs=4, random_state=0,
 )
-# LightGBM with the same setting as far as the two libraries allow: L1 objective, 600 trees,
-# learning rate 0.05, depth 6 (num_leaves 63), min child weight 5, 80% row / column sampling.
 LGB_PARAMS = dict(
-    objective="l1", n_estimators=600, learning_rate=0.05, max_depth=6, num_leaves=63,
-    min_child_weight=5, min_child_samples=20, subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
+    objective="l1", n_estimators=1500, learning_rate=0.032985661585383956, max_depth=11, num_leaves=187,
+    min_child_weight=5, min_child_samples=121, subsample=0.6479271987680825, subsample_freq=1,
+    colsample_bytree=0.7775931252049442, reg_lambda=0.019248989226851903, reg_alpha=2.040941288587876,
     n_jobs=4, random_state=0, verbose=-1,
 )
 MODEL = "xgb"
@@ -74,11 +79,12 @@ def canton_other_only(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def feature_list(analog=False, analog_set="all", canton=False, fourier=0, yearend=False,
-                 hk_block=False) -> list:
+                 hk_block=False, cal_window=0, cal_path=False) -> list:
     analog_cols = ANALOG_FEATURES if analog_set == "all" else ["hol_key", "hol_uplift_mean"]
     return FEATURES + (analog_cols if analog else []) + (CANTON_COLS if canton else []) \
         + fourier_columns(fourier) + (YEAREND_COLS if yearend else []) \
-        + (HK_BLOCK_COLS if hk_block else [])
+        + (HK_BLOCK_COLS if hk_block else []) + window_columns(cal_window) \
+        + (PATH_COLS if cal_path else [])
 
 
 def naive_scales(wide: pd.DataFrame, origin: pd.Timestamp) -> pd.DataFrame:
@@ -109,14 +115,27 @@ def main():
     ap.add_argument("--hk-block", action="store_true",
                     help="add Hong Kong long-block position / length and Mainland-overlap features "
                          "of the target day (tfc.calendar.HK_BLOCK_COLS)")
+    ap.add_argument("--cal-window", type=int, default=0,
+                    help="add Mainland day-off / long-block and HK holiday flags of the K days before and "
+                         "after the target day, one column per position (tfc.features.window_columns)")
+    ap.add_argument("--cal-path", action="store_true",
+                    help="add day-off / holiday counts between origin and target and after the target "
+                         "within the 15-day window (tfc.features.PATH_COLS)")
     ap.add_argument("--canton", action="store_true",
                     help="add Canton Fair calendar features of the target day (tfc.calendar.canton_calendar)")
     ap.add_argument("--canton-scope", default="all", choices=["all", "other"],
                     help="other: Canton Fair features only on the Other series (neutral values on Mainland rows)")
     ap.add_argument("--analog-set", default="all", choices=["all", "mean"],
                     help="all: key flag, 1y, 2y and mean uplift; mean: key flag and mean uplift only")
+    ap.add_argument("--params", default=None,
+                    help="JSON file with the model's parameters (e.g. reports/tuning/xgb_best_params.json); "
+                         "replaces PARAMS / LGB_PARAMS for the chosen --model, random_state from --seed")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
+    if args.params:
+        target = PARAMS if args.model == "xgb" else LGB_PARAMS
+        target.clear()
+        target.update(json.loads(Path(args.params).read_text()))
     PARAMS["random_state"] = LGB_PARAMS["random_state"] = args.seed
     global MODEL
     MODEL = args.model
@@ -125,12 +144,12 @@ def main():
     wide = load_wide()
     panel = build_panel(wide, analog=args.analog, canton=args.canton, fourier=args.fourier,
                         yearend=args.yearend, hk_general=args.hk_general,
-                        hk_block=args.hk_block)
+                        hk_block=args.hk_block, cal_window=args.cal_window, cal_path=args.cal_path)
     if args.canton and args.canton_scope == "other":
         panel = canton_other_only(panel)
     global CAT_LEVELS, FEATURE_LIST
     FEATURE_LIST = feature_list(args.analog, args.analog_set, args.canton, args.fourier, args.yearend,
-                                args.hk_block)
+                                args.hk_block, args.cal_window, args.cal_path)
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 

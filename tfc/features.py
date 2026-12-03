@@ -12,6 +12,57 @@ from tfc.calendar import CANTON_COLS, HK_BLOCK_COLS, YEAREND_COLS, build_calenda
 
 HORIZONS = range(1, 16)
 N_LAGS = 14
+# Ordered future-calendar features (--cal-window / --cal-path), see calendar_window_features.
+WIN_VARS = ["cn_off", "cn_long_block", "hk_holiday"]
+PATH_COLS = ["btw_cn_off", "btw_cn_long", "btw_hk_hol", "btw_last_long", "aft_cn_long", "aft_hk_hol"]
+
+
+def window_columns(k: int) -> list:
+    """Target-centred window: <var>_m<j> = value j days before the target day, <var>_p<j> = after."""
+    return [f"{v}_{side}{j}" for v in WIN_VARS for side in ("m", "p") for j in range(1, k + 1)]
+
+
+def calendar_window_features(dates: pd.DatetimeIndex, h: int, k: int, path: bool, hk_general: bool,
+                             max_h: int) -> dict:
+    """Ordered calendar of the days around the target day and between origin and target.
+
+    For origin t (each day in `dates`) and horizon h:
+      window (k > 0): WIN_VARS at target-k .. target-1 and target+1 .. target+k, one column per
+        position, so the trees see where in the neighbourhood the days off fall. Aligned on the
+        target day, so the same pattern lands in the same column for every h.
+      path: btw_* = counts over the days strictly between origin and target (t+1 .. t+h-1),
+        btw_last_long = days from the last Mainland long-block day in that span to the target
+        (0 if none), aft_* = counts over t+h+1 .. t+max_h (the rest of the 15-day window).
+    All of it is calendar only, known in advance.
+    """
+    pad = max(k, 1)
+    cal = build_calendar(dates[0] - pd.Timedelta(days=pad), dates[-1] + pd.Timedelta(days=max_h + pad),
+                         hk_general=hk_general)
+    n = len(dates)
+    tpos = np.arange(n) + pad + h            # row of the target day in cal
+    out = {}
+    for v in WIN_VARS:
+        a = cal[v].values.astype(float)
+        for j in range(1, k + 1):
+            out[f"{v}_m{j}"] = a[tpos - j]
+            out[f"{v}_p{j}"] = a[tpos + j]
+    if path:
+        opos = np.arange(n) + pad             # row of the origin day
+        def span(v, lo, hi):                  # sum over cal rows lo+1 .. hi
+            cs = np.concatenate([[0.0], np.cumsum(cal[v].values.astype(float))])
+            return cs[hi + 1] - cs[lo + 1]
+        out["btw_cn_off"] = span("cn_off", opos, tpos - 1)
+        out["btw_cn_long"] = span("cn_long_block", opos, tpos - 1)
+        out["btw_hk_hol"] = span("hk_holiday", opos, tpos - 1)
+        long_ = cal["cn_long_block"].values
+        last = np.zeros(n)
+        for d in range(1, h):                 # nearest long-block day before the target, within the span
+            hit = (last == 0) & (long_[tpos - d] == 1)
+            last[hit] = d
+        out["btw_last_long"] = last
+        out["aft_cn_long"] = span("cn_long_block", tpos, opos + max_h)
+        out["aft_hk_hol"] = span("hk_holiday", tpos, opos + max_h)
+    return out
 CAL_COLS = [
     "dow", "dom", "month", "doy", "cn_off", "cn_legal", "cn_makeup", "cn_holiday_code",
     "cn_block_len", "cn_block_pos", "cn_block_rem", "cn_long_block", "cn_days_to_long",
@@ -68,7 +119,7 @@ def fourier_columns(k: int) -> list:
 
 def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, canton: bool = False,
                 fourier: int = 0, yearend: bool = False, hk_general: bool = False,
-                hk_block: bool = False) -> pd.DataFrame:
+                hk_block: bool = False, cal_window: int = 0, cal_path: bool = False) -> pd.DataFrame:
     dates, series = wide.index, list(wide.columns)
     n_days, n_series = wide.shape
     y = wide.values.astype(float)
@@ -134,6 +185,10 @@ def build_panel(wide: pd.DataFrame, horizons=HORIZONS, analog: bool = False, can
                 for p, t in (("year", doy), ("week", dow)):
                     f[f"sin_{p}{i}"] = np.sin(2 * np.pi * i * t)[t_idx]
                     f[f"cos_{p}{i}"] = np.cos(2 * np.pi * i * t)[t_idx]
+        if cal_window or cal_path:
+            for c, a in calendar_window_features(dates, h, cal_window, cal_path, hk_general,
+                                                 max(horizons)).items():
+                f[c] = a[t_idx]
         if ye is not None:
             ye_h = ye.iloc[h: h + n_days]
             for c in YEAREND_COLS:

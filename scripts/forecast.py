@@ -2,7 +2,13 @@
 
 1. Train four global models on all data up to the origin T (the last observed day by default):
    XGBoost and LightGBM, each without and with Canton Fair features on the Other series
-   (validate_xgb --canton --canton-scope other). Same settings as in the validation.
+   (validate_xgb --canton --canton-scope other). Same settings as in the validation: the
+   Optuna-tuned hyperparameters in validate_xgb.PARAMS / LGB_PARAMS (README, "하이퍼파라미터 튜닝").
+   --xgb-params / --lgbm-params replace them with a JSON file, e.g. reports/tuning/xgb_prev_params.json
+   for the earlier hand-set values.
+   The plain models also get the ordered future-calendar features (validate_xgb --cal-window 3
+   --cal-path; README, "순서를 고려한 미래 달력 피처"); the Canton models do not, as in the validation.
+   --cal-window 0 / --no-cal-path turn them off.
 2. Per model family, take the plain model's forecast, except for XRL West Kowloon | Other and
    Shenzhen Bay | Other on days in a Canton Fair window (7 days before a session to 6 days after
    its last phase), where the Canton model's forecast is used.
@@ -129,6 +135,10 @@ def main():
     ap.add_argument("--cal-weeks", type=int, default=52, help="use calibration origins of the last N weeks")
     ap.add_argument("--threads", type=int, default=4, help="threads for the MQBoost fits")
     args = ap.parse_args()
+    for path, target in ((args.xgb_params, vx.PARAMS), (args.lgbm_params, vx.LGB_PARAMS)):
+        if path:
+            target.clear()
+            target.update(json.loads(Path(path).read_text()))
 
     wide = load_wide(args.data)
     origin = pd.Timestamp(args.origin) if args.origin else wide.index[-1]
@@ -139,9 +149,11 @@ def main():
         raise ValueError("missing values in the last 28 days before the origin; the baseline needs them")
 
     t0 = time.time()
-    plain = build_panel(wide)
+    cal_path = not args.no_cal_path
+    plain = build_panel(wide, cal_window=args.cal_window, cal_path=cal_path)
     canton = vx.canton_other_only(build_panel(wide, canton=True))
-    f_plain, f_canton = vx.feature_list(), vx.feature_list(canton=True)
+    f_plain = vx.feature_list(cal_window=args.cal_window, cal_path=cal_path)
+    f_canton = vx.feature_list(canton=True)
 
     comp = {}
     for model in ["xgb", "lgbm"]:
