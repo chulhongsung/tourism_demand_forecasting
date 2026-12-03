@@ -7,7 +7,8 @@
    --xgb-params / --lgbm-params replace them with a JSON file, e.g. reports/tuning/xgb_prev_params.json
    for the earlier hand-set values.
    The plain models also get the ordered future-calendar features (validate_xgb --cal-window 3
-   --cal-path; README, "순서를 고려한 미래 달력 피처"); the Canton models do not, as in the validation.
+   --cal-path; README, "순서를 고려한 미래 달력 피처"); the Canton models and MQBoost do not, as in the
+   validation.
    --cal-window 0 / --no-cal-path turn them off.
 2. Per model family, take the plain model's forecast, except for XRL West Kowloon | Other and
    Shenzhen Bay | Other on days in a Canton Fair window (7 days before a session to 6 days after
@@ -134,6 +135,12 @@ def main():
                     help="MQBoost validation predictions for the CQR calibration (plain, Canton model)")
     ap.add_argument("--cal-weeks", type=int, default=52, help="use calibration origins of the last N weeks")
     ap.add_argument("--threads", type=int, default=4, help="threads for the MQBoost fits")
+    ap.add_argument("--cal-window", type=int, default=3,
+                    help="days before / after the target day in the calendar window of the plain models (0 = off)")
+    ap.add_argument("--no-cal-path", action="store_true",
+                    help="leave out the origin-to-target / after-target calendar counts of the plain models")
+    ap.add_argument("--xgb-params", default=None, help="JSON file replacing validate_xgb.PARAMS")
+    ap.add_argument("--lgbm-params", default=None, help="JSON file replacing validate_xgb.LGB_PARAMS")
     args = ap.parse_args()
     for path, target in ((args.xgb_params, vx.PARAMS), (args.lgbm_params, vx.LGB_PARAMS)):
         if path:
@@ -172,7 +179,8 @@ def main():
     interval_cols = []
     if not args.no_interval:
         shifts, n_cal, cal_last = calibration_shifts(args.calibration, origin, args.cal_weeks)
-        mq_plain = mq_fit_predict(plain, f_plain, origin, args.mq_params, args.threads, args.seed)
+        # MQBoost was tuned, validated and calibrated without the calendar window / path features
+        mq_plain = mq_fit_predict(plain, vx.feature_list(), origin, args.mq_params, args.threads, args.seed)
         mq_canton = mq_fit_predict(canton, f_canton, origin, args.mq_params, args.threads, args.seed)
         print(f"mqboost: trained  {time.time() - t0:5.0f}s  (calibration: {n_cal} rows, "
               f"target days up to {cal_last.date()})", flush=True)

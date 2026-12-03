@@ -1,6 +1,5 @@
 __pycache__/
 *.pyc
-data/external/hkia_raw/
 .venv/
 reports/tuning/log_*.txt
 reports/tuning/*.db
