@@ -1,0 +1,16 @@
+{
+  "objective": "l1",
+  "subsample_freq": 1,
+  "min_child_weight": 5,
+  "n_jobs": 4,
+  "verbose": -1,
+  "n_estimators": 1500,
+  "learning_rate": 0.032985661585383956,
+  "subsample": 0.6479271987680825,
+  "colsample_bytree": 0.7775931252049442,
+  "reg_lambda": 0.019248989226851903,
+  "reg_alpha": 2.040941288587876,
+  "num_leaves": 187,
+  "max_depth": 11,
+  "min_child_samples": 121
+}

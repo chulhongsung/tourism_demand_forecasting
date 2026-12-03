@@ -10,3 +10,5 @@ hypertrees-forecasting
 einops
 torch
 scipy
+lightgbm
+optuna
