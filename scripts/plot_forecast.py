@@ -2,7 +2,8 @@
 
 Run from the repository root:
     python -m scripts.plot_forecast [reports/forecasts/forecast_<T>.csv] [--weeks 8]
-Output: reports/figures/forecast_<T>.png (total of all series, then each of the 20 series).
+Output: reports/figures/forecast_<T>.png (total of all series, then each of the 20 series; the
+70% interval is shaded on the series panels when the file has one).
 """
 import argparse
 from pathlib import Path
@@ -31,11 +32,13 @@ def kfmt(ax):
     ax.yaxis.set_major_formatter(lambda v, _: f"{v / 1000:g}k" if abs(v) >= 1000 else f"{v:.0f}")
 
 
-def panel(ax, actual, fc, title):
+def panel(ax, actual, fc, title, band=True):
     origin = fc.index.min() - pd.Timedelta(days=1)
     ax.axvspan(origin + pd.Timedelta(hours=12), fc.index.max() + pd.Timedelta(hours=12), color=SHADE, lw=0)
     ax.plot(actual.index, actual.values, color=TEXT, lw=1)
     last = actual.loc[[origin]]
+    if band and "lower" in fc:
+        ax.fill_between(fc.index, fc["lower"], fc["upper"], color=FINAL, alpha=0.15, lw=0)
     for col, color, lw, ls in [("xgb", XGB, 1, "--"), ("lgbm", LGBM, 1, "--"), ("forecast", FINAL, 1.8, "-")]:
         s = pd.concat([last, fc[col]])
         ax.plot(s.index, s.values, color=color, lw=lw, ls=ls)
@@ -59,7 +62,8 @@ def main():
     gs = fig.add_gridspec(6, 4, height_ratios=[1.4, 1, 1, 1, 1, 1])
     ax = fig.add_subplot(gs[0, :])
     total = fc.groupby("target_date")[["forecast", "xgb", "lgbm"]].sum()
-    panel(ax, wide.sum(axis=1), total, "All 20 series")
+    # the sum of per-series quantiles is not a quantile of the sum, so no band on the total
+    panel(ax, wide.sum(axis=1), total, "All 20 series", band=False)
     ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d"))
     for i, s in enumerate(series):
@@ -72,7 +76,9 @@ def main():
                plt.Line2D([], [], color=FINAL, lw=1.8, label="Forecast (average)"),
                plt.Line2D([], [], color=XGB, lw=1, ls="--", label="XGBoost"),
                plt.Line2D([], [], color=LGBM, lw=1, ls="--", label="LightGBM")]
-    fig.legend(handles=handles, loc="upper right", ncol=4, frameon=False, fontsize=9)
+    if "lower" in fc:
+        handles.append(plt.Rectangle((0, 0), 1, 1, color=FINAL, alpha=0.15, label="70% interval"))
+    fig.legend(handles=handles, loc="upper right", ncol=len(handles), frameon=False, fontsize=9)
     fig.suptitle(f"Forecast from {origin.date()} (days 1-15, shaded) after the last {args.weeks} weeks of actuals",
                  x=0.01, ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.97))

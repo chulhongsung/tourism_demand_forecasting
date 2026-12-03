@@ -11,4 +11,5 @@ einops
 torch
 scipy
 lightgbm
+mqboost
 optuna
