@@ -127,6 +127,12 @@ def main():
     ap.add_argument("--data", default=str(DATA_PATH), help="Excel file in the competition layout")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--cal-window", type=int, default=3,
+                    help="days before / after the target day in the calendar window of the plain models (0 = off)")
+    ap.add_argument("--no-cal-path", action="store_true",
+                    help="leave out the origin-to-target / after-target calendar counts of the plain models")
+    ap.add_argument("--xgb-params", default=None, help="JSON file replacing validate_xgb.PARAMS")
+    ap.add_argument("--lgbm-params", default=None, help="JSON file replacing validate_xgb.LGB_PARAMS")
     ap.add_argument("--no-interval", action="store_true", help="point forecast only (skip MQBoost)")
     ap.add_argument("--mq-params", default="reports/mqboost_best_params_xgb.json",
                     help="tuned MQBoost (XGBoost) hyperparameters from scripts/tune_mqboost.py")
