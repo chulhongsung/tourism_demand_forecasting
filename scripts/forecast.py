@@ -2,7 +2,10 @@
 
 1. Train four global models on all data up to the origin T (the last observed day by default):
    XGBoost and LightGBM, each without and with Canton Fair features on the Other series
-   (validate_xgb --canton --canton-scope other). Same settings as in the validation.
+   (validate_xgb --canton --canton-scope other). Same settings as in the validation, with the
+   Optuna-tuned parameters (reports/optuna_best_xgb.json, reports/optuna_best_lgbm.json; tuned on
+   the 2024-25 season with scripts.tune_optuna). --params-xgb none / --params-lgbm none use the
+   previous defaults of validate_xgb.
 2. Per model family, take the plain model's forecast, except for XRL West Kowloon | Other and
    Shenzhen Bay | Other on days in a Canton Fair window (7 days before a session to 6 days after
    its last phase), where the Canton model's forecast is used.
@@ -16,6 +19,7 @@ Output (default reports/forecasts/forecast_<T>.csv): one row per series and day 
 forecast and the four component forecasts.
 """
 import argparse
+import json
 import time
 from pathlib import Path
 
@@ -27,6 +31,8 @@ from tfc.calendar import canton_calendar
 from tfc.data import DATA_PATH, load_wide
 from tfc.features import build_panel
 
+PARAMS_XGB = "reports/optuna_best_xgb.json"
+PARAMS_LGBM = "reports/optuna_best_lgbm.json"
 ROUTED = ["Express Rail Link West Kowloon | Other", "Shenzhen Bay | Other"]
 H = 15
 
@@ -56,7 +62,13 @@ def main():
     ap.add_argument("--data", default=str(DATA_PATH), help="Excel file in the competition layout")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--params-xgb", default=PARAMS_XGB, help="JSON of XGBoost parameters, or 'none' for the defaults")
+    ap.add_argument("--params-lgbm", default=PARAMS_LGBM, help="JSON of LightGBM parameters, or 'none' for the defaults")
     args = ap.parse_args()
+    for path, params in [(args.params_xgb, vx.PARAMS), (args.params_lgbm, vx.LGB_PARAMS)]:
+        if path and path.lower() != "none":
+            with open(path) as fh:
+                params.update(json.load(fh))
 
     wide = load_wide(args.data)
     origin = pd.Timestamp(args.origin) if args.origin else wide.index[-1]
