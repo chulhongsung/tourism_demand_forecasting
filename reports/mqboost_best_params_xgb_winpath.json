@@ -1,0 +1,27 @@
+{
+  "model": "xgb",
+  "objective": "mean scaled pinball (0.15, 0.5, 0.85), days 2-15",
+  "tuning_origins": [
+    "2025-05-10",
+    "2025-06-14",
+    "2025-07-19",
+    "2025-08-23",
+    "2025-09-27",
+    "2025-11-01"
+  ],
+  "best_value": 0.25238442029080066,
+  "cal_window": 3,
+  "cal_path": true,
+  "best_trial": 19,
+  "params": {
+    "learning_rate": 0.012881263991009341,
+    "rounds": 1300,
+    "max_depth": 10,
+    "num_leaves": 63,
+    "min_rows": 173.74326137749748,
+    "min_data_in_leaf": 20,
+    "subsample": 0.6800097389439265,
+    "colsample": 0.43955890816461224,
+    "lambda_rows": 1.8704400543507922
+  }
+}
