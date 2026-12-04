@@ -1,0 +1,15 @@
+{
+  "loss_function": "MAE",
+  "bootstrap_type": "Bernoulli",
+  "thread_count": 4,
+  "verbose": 0,
+  "allow_writing_files": false,
+  "iterations": 1800,
+  "learning_rate": 0.05041066863039579,
+  "depth": 7,
+  "l2_leaf_reg": 0.12667974618064382,
+  "subsample": 0.9207384737037165,
+  "rsm": 0.6850568583966006,
+  "random_strength": 9.471450565462158,
+  "one_hot_max_size": 32
+}
