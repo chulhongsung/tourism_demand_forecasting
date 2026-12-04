@@ -74,12 +74,18 @@ def canton_other_only(panel: pd.DataFrame) -> pd.DataFrame:
     return panel
 
 
+def events_other_only(panel: pd.DataFrame) -> pd.DataFrame:
+    """Blank the event features on Mainland rows (as on a day outside any event window)."""
+    panel.loc[panel["is_mainland"] == 1, EVENT_COLS] = np.nan
+    return panel
+
+
 def feature_list(analog=False, analog_set="all", canton=False, fourier=0, yearend=False,
-                 hk_block=False, events=False) -> list:
+                 hk_block=False, events=()) -> list:
     analog_cols = ANALOG_FEATURES if analog_set == "all" else ["hol_key", "hol_uplift_mean"]
     return FEATURES + (analog_cols if analog else []) + (CANTON_COLS if canton else []) \
         + fourier_columns(fourier) + (YEAREND_COLS if yearend else []) \
-        + (HK_BLOCK_COLS if hk_block else []) + (EVENT_COLS if events else [])
+        + (HK_BLOCK_COLS if hk_block else []) + list(events)
 
 
 def naive_scales(wide: pd.DataFrame, origin: pd.Timestamp) -> pd.DataFrame:
@@ -113,6 +119,10 @@ def main():
     ap.add_argument("--events", action="store_true",
                     help="add recurring event features of the target day (marathon, Sevens, HKIR, large "
                          "concerts; tfc.calendar.event_calendar, data/external/events_recurring.csv)")
+    ap.add_argument("--event-types", default="marathon,sevens,hkir,concert",
+                    help="comma-separated event types used by --events (default: all four)")
+    ap.add_argument("--events-scope", default="all", choices=["all", "other"],
+                    help="'other' blanks the event features on Mainland rows")
     ap.add_argument("--canton", action="store_true",
                     help="add Canton Fair calendar features of the target day (tfc.calendar.canton_calendar)")
     ap.add_argument("--canton-scope", default="all", choices=["all", "other"],
@@ -137,9 +147,15 @@ def main():
                         hk_block=args.hk_block, events=args.events)
     if args.canton and args.canton_scope == "other":
         panel = canton_other_only(panel)
+    event_cols = [f"ev_{t}_rel" for t in args.event_types.split(",")] if args.events else []
+    unknown = set(event_cols) - set(EVENT_COLS)
+    if unknown:
+        ap.error(f"unknown event types: {sorted(unknown)}")
+    if args.events and args.events_scope == "other":
+        panel = events_other_only(panel)
     global CAT_LEVELS, FEATURE_LIST
     FEATURE_LIST = feature_list(args.analog, args.analog_set, args.canton, args.fourier, args.yearend,
-                                args.hk_block, args.events)
+                                args.hk_block, event_cols)
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 
