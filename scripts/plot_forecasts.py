@@ -1,11 +1,11 @@
-"""Forecast vs actual charts for the validated models (XGBoost, Hyper-Tree-AR, ETSformer).
+"""Forecast vs actual charts for the validated models (XGBoost, Hyper-Tree-AR).
 
 For each series, one PNG with a panel per model: the actual daily arrivals and the model's
 forecasts from the 52 weekly rolling-origin folds. Origins are Saturdays one week apart, so the
 forecasts for days 2-8 of every fold join into one continuous line (likewise days 9-15).
 Holidays (Mainland 3+ day blocks and Hong Kong general holidays) are shaded.
 
-Run from the repository root after validate_xgb, validate_hypertree and validate_etsformer:
+Run from the repository root after validate_xgb and validate_hypertree:
     python -m scripts.plot_forecasts [--window 2-8|9-15]
 Output: reports/figures/forecasts_<window>/<series>.png and an overview of all 20 series.
 """
@@ -22,8 +22,7 @@ import pandas as pd
 
 from tfc.calendar import build_calendar
 
-MODELS = [("xgb", "XGBoost", "#257de0"), ("hypertree", "Hyper-Tree-AR", "#f47230"),
-          ("etsformer", "ETSformer", "#00b894")]
+MODELS = [("xgb", "XGBoost", "#257de0"), ("hypertree", "Hyper-Tree-AR", "#f47230")]
 TEXT, MUTED, GRID, HOLIDAY = "#191919", "#666666", "#e6e6e6", "#f3e7c9"
 plt.rcParams.update({
     "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
@@ -38,7 +37,7 @@ plt.rcParams.update({
 def load(window):
     lo, hi = window
     b = pd.read_csv("reports/validation_predictions.csv", parse_dates=["origin", "target_date"])
-    for name in ["hypertree", "etsformer"]:
+    for name in ["hypertree"]:
         o = pd.read_csv(f"reports/validation_predictions_{name}.csv", parse_dates=["origin", "target_date"])
         b = b.merge(o, on=["origin", "target_date", "series"])
     return b[b["h"].between(lo, hi)]
@@ -75,7 +74,7 @@ def main():
         x = df[df["series"] == s].sort_values("target_date")
         actual = actual_all[s]
         ymax = max(actual.max(), *(x[m].max() for m, _, _ in MODELS)) * 1.05
-        fig, axes = plt.subplots(3, 1, figsize=(11, 7.2), sharex=True, sharey=True)
+        fig, axes = plt.subplots(len(MODELS), 1, figsize=(11, 2.4 * len(MODELS)), sharex=True, sharey=True)
         for ax, (col, name, color) in zip(axes, MODELS):
             shade(ax, holidays)
             ax.plot(actual.index, actual.values, color=TEXT, lw=0.9, alpha=0.85, label="Actual")
