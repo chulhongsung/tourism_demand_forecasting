@@ -1,6 +1,0 @@
-,MASE (naive-7),MASE (naive-1),WAPE %,ordinary day,holiday day,folds beating xgb
-xgb,0.6973,0.9018,11.3223,0.647,1.0935,0
-etsformer,1.1055,1.4459,21.288,0.998,1.9519,0
-mean_xgb_etsformer,0.8344,1.0871,14.7677,0.7639,1.3898,9
-median4,1.1449,1.5227,20.9657,1.0435,1.9438,1
-snaive,1.2629,1.6586,23.3858,1.1532,2.1271,0

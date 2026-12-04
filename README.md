@@ -169,7 +169,6 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | 방법 | 결과 | 판단 |
 |---|---|---|
 | Hyper-Tree-AR (LightGBM이 AR(56) 계수 학습) | 2025~26 12~4월 0.923 (+31%) | 20개 시계열 모두 XGBoost보다 나쁨 |
-| ETSformer | 2025~26 12~4월 1.138 (+61%) | 단순 기준선 수준 |
 | 연휴 아날로그 피처 (`--analog`) | 연휴 앞뒤 3일 −9%, 연휴·전체는 그대로이거나 나빠짐. 12~4월 +2.4% | 효과가 엇갈림 |
 | 연휴 학습 가중치 3배 | 연휴 −6%, 평상일 나빠짐. 12~4월 +3.1% | 전체 개선 없음 |
 | Fourier 항 (연 365.25일·주 7일, 3차) | 두 모델 모두 세 시즌 1~6% 나빠짐 | 기존 달력 피처와 겹쳐 과적합 |
@@ -179,9 +178,6 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | 홍콩 연휴 블록 피처 (`--hk-block`) | – | 옵션으로만 있음. 권장 파이프라인에 넣지 않음 |
 | MQBoost 중앙값을 점예측으로 | 최종 파이프라인 대비 MQ-XGB +2.7%, −1.0%, +6.8%, 튜닝하면 +4.1%, +0.4%, +2.5% | 세 시즌 모두 이기는 조합 없음 |
 | TFT (코드 삭제) | 휴일 피처로 13% 개선했지만 XGBoost보다 18% 나쁨 | 폐기 |
-| Theta (코드는 main에 없음) | 12~4월 1.087, 1.117, 1.369 (당시 파이프라인 0.693, 0.817, 1.497) | 2023~24만 더 좋음. 채택하지 않음 |
-
-Theta와 4주 중앙값이 2023~24에 더 좋다는 점은, 학습 이력이 짧을 때 단순한 방법이 낫다는 같은 결론을 가리킵니다.
 
 ### 한계와 다음 후보
 
@@ -467,7 +463,6 @@ GBDT는 순서를 따라가는 구조가 없어서, 위치를 열로 고정해 �
   - 연휴에서 격차가 더 큽니다(+48%).
   - Commons Clause 라이선스라 판매 목적으로는 쓸 수 없습니다.
   - 상세: `reports/compare_hypertree_output.txt`
-- **ETSformer**: 2025~26 12~4월 1.138로, 단순 기준선 수준입니다.
 - **2025~26 대회 기간 전체 모델 비교**(튜닝 전): `reports/evaluation_2025-12-01_2026-04-30.txt`
 
 ### MQBoost 검증과 튜닝
@@ -520,7 +515,7 @@ python -m scripts.compare_mqboost
 | `scripts/plot_cal_window.py` | 순서형 달력 피처 그림 |
 | `scripts/evaluate_period.py` | 저장된 검증 예측으로 지정 기간의 모든 모델 채점 |
 | `scripts/compare_canton.py`, `compare_holiday.py` | 캔톤페어, 연휴 실험 비교 |
-| `scripts/validate_hypertree.py`, `compare_hypertree.py`, `validate_etsformer.py`, `compare_etsformer.py` | 다른 모델 비교 |
+| `scripts/validate_hypertree.py`, `compare_hypertree.py` | 다른 모델 비교 |
 | `scripts/eda.py`, `plot_forecasts.py` | 탐색 그림, 모델별 예측 그림 |
 | `reports/research_summary.md` | 이전 대회·문헌 조사 요약 |
 

@@ -16,38 +16,37 @@ LightGBM + Fourier                                   0.728           0.932  11.0
 LightGBM + Canton (all series)                       0.704           0.897  10.744          0.663     1.146        -0.431
 LightGBM + Canton (Other only)                       0.708           0.904  10.847          0.668     1.157         0.069
 Hyper-Tree-AR                                        0.923           1.190  14.762          0.846     1.542        30.516
-ETSformer                                            1.138           1.478  20.452          1.077     1.628        60.928
 Same weekday, median of 4 weeks                      1.194           1.588  20.897          1.127     1.734        68.859
 Seasonal naive (7 days)                              1.278           1.663  22.834          1.204     1.927        80.789
 
 === MASE (naive-7) by target month ===
-         Recommended: XGB+LGBM average, both routed  XGBoost  LightGBM  Hyper-Tree-AR  ETSformer  Seasonal naive (7 days)
-2025-12                                       0.708    0.713     0.723          0.986      1.165                    1.036
-2026-01                                       0.760    0.754     0.779          0.974      1.138                    1.563
-2026-02                                       0.797    0.824     0.787          1.311      1.561                    1.652
-2026-03                                       0.693    0.688     0.711          0.799      1.174                    1.535
-2026-04                                       0.773    0.823     0.847          0.930      1.042                    1.108
+         Recommended: XGB+LGBM average, both routed  XGBoost  LightGBM  Hyper-Tree-AR  Seasonal naive (7 days)
+2025-12                                       0.708    0.713     0.723          0.986                    1.036
+2026-01                                       0.760    0.754     0.779          0.974                    1.563
+2026-02                                       0.797    0.824     0.787          1.311                    1.652
+2026-03                                       0.693    0.688     0.711          0.799                    1.535
+2026-04                                       0.773    0.823     0.847          0.930                    1.108
 
 === MASE (naive-7) by series ===
-                                           Recommended: XGB+LGBM average, both routed  XGBoost  LightGBM  Hyper-Tree-AR  ETSformer
-series                                                                                                                            
-Airport | Mainland                                                              0.828    0.838     0.830          1.010      1.160
-Airport | Other                                                                 0.998    0.985     1.037          1.097      1.512
-China Ferry Terminal | Mainland                                                 0.373    0.370     0.381          0.489      0.666
-China Ferry Terminal | Other                                                    0.491    0.503     0.483          0.538      0.532
-Express Rail Link West Kowloon | Mainland                                       0.492    0.497     0.511          0.792      1.122
-Express Rail Link West Kowloon | Other                                          1.063    1.259     1.284          1.671      1.826
-Heung Yuen Wai | Mainland                                                       0.587    0.579     0.604          0.822      1.053
-Heung Yuen Wai | Other                                                          1.185    1.168     1.208          1.275      1.285
-Hong Kong-Zhuhai-Macao Bridge | Mainland                                        0.436    0.465     0.420          0.727      1.083
-Hong Kong-Zhuhai-Macao Bridge | Other                                           0.630    0.626     0.645          0.884      1.147
-Lo Wu | Mainland                                                                0.422    0.433     0.429          0.662      0.983
-Lo Wu | Other                                                                   0.903    0.900     0.927          1.188      1.380
-Lok Ma Chau Spur Line | Mainland                                                0.536    0.514     0.574          0.740      1.107
-Lok Ma Chau Spur Line | Other                                                   0.854    0.843     0.883          1.125      1.254
-Macao Ferry Terminal | Mainland                                                 0.421    0.438     0.421          0.697      1.190
-Macao Ferry Terminal | Other                                                    0.743    0.744     0.750          0.875      1.015
-Man Kam To | Mainland                                                           0.575    0.571     0.591          0.802      0.871
-Man Kam To | Other                                                              0.895    0.891     0.906          0.955      1.021
-Shenzhen Bay | Mainland                                                         0.651    0.644     0.674          0.856      1.197
-Shenzhen Bay | Other                                                            0.786    0.873     0.927          1.252      1.354
+                                           Recommended: XGB+LGBM average, both routed  XGBoost  LightGBM  Hyper-Tree-AR
+series                                                                                                                 
+Airport | Mainland                                                              0.828    0.838     0.830          1.010
+Airport | Other                                                                 0.998    0.985     1.037          1.097
+China Ferry Terminal | Mainland                                                 0.373    0.370     0.381          0.489
+China Ferry Terminal | Other                                                    0.491    0.503     0.483          0.538
+Express Rail Link West Kowloon | Mainland                                       0.492    0.497     0.511          0.792
+Express Rail Link West Kowloon | Other                                          1.063    1.259     1.284          1.671
+Heung Yuen Wai | Mainland                                                       0.587    0.579     0.604          0.822
+Heung Yuen Wai | Other                                                          1.185    1.168     1.208          1.275
+Hong Kong-Zhuhai-Macao Bridge | Mainland                                        0.436    0.465     0.420          0.727
+Hong Kong-Zhuhai-Macao Bridge | Other                                           0.630    0.626     0.645          0.884
+Lo Wu | Mainland                                                                0.422    0.433     0.429          0.662
+Lo Wu | Other                                                                   0.903    0.900     0.927          1.188
+Lok Ma Chau Spur Line | Mainland                                                0.536    0.514     0.574          0.740
+Lok Ma Chau Spur Line | Other                                                   0.854    0.843     0.883          1.125
+Macao Ferry Terminal | Mainland                                                 0.421    0.438     0.421          0.697
+Macao Ferry Terminal | Other                                                    0.743    0.744     0.750          0.875
+Man Kam To | Mainland                                                           0.575    0.571     0.591          0.802
+Man Kam To | Other                                                              0.895    0.891     0.906          0.955
+Shenzhen Bay | Mainland                                                         0.651    0.644     0.674          0.856
+Shenzhen Bay | Other                                                            0.786    0.873     0.927          1.252

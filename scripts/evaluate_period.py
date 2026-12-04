@@ -29,7 +29,6 @@ RUNS = {
     "LightGBM + Canton (all series)": ("lgbm_canton", "xgb"),
     "LightGBM + Canton (Other only)": ("lgbm_canton_other", "xgb"),
     "Hyper-Tree-AR": ("hypertree", "hypertree"),
-    "ETSformer": ("etsformer", "etsformer"),
     "Same weekday, median of 4 weeks": ("", "median4"),
     "Seasonal naive (7 days)": ("", "snaive"),
 }
@@ -94,10 +93,10 @@ def main():
           f"origins, {len(base)} scored (origin, day, series) rows, {holiday.mean() * 100:.1f}% on holidays\n")
     print(overall.round(3).to_string())
     print("\n=== MASE (naive-7) by target month ===")
-    print(by_month[ORDER[:1] + ["XGBoost", "LightGBM", "Hyper-Tree-AR", "ETSformer", "Seasonal naive (7 days)"]]
+    print(by_month[ORDER[:1] + ["XGBoost", "LightGBM", "Hyper-Tree-AR", "Seasonal naive (7 days)"]]
           .round(3).to_string())
     print("\n=== MASE (naive-7) by series ===")
-    print(by_series[ORDER[:1] + ["XGBoost", "LightGBM", "Hyper-Tree-AR", "ETSformer"]].round(3).to_string())
+    print(by_series[ORDER[:1] + ["XGBoost", "LightGBM", "Hyper-Tree-AR"]].round(3).to_string())
     stem = f"reports/evaluation_{start.date()}_{end.date()}"
     overall.round(6).to_csv(f"{stem}.csv")
     by_month.round(6).to_csv(f"{stem}_by_month.csv")
