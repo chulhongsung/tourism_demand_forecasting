@@ -102,6 +102,10 @@ def main():
     ap.add_argument("--step", type=int, default=7)
     ap.add_argument("--retrain-every", type=int, default=4)
     ap.add_argument("--canton", action="store_true")
+    ap.add_argument("--cal-window", type=int, default=0,
+                    help="ordered future-calendar window of K days around the target day (validate_xgb --cal-window)")
+    ap.add_argument("--cal-path", action="store_true",
+                    help="origin-to-target / after-target calendar counts (validate_xgb --cal-path)")
     ap.add_argument("--canton-scope", default="all", choices=["all", "other"])
     ap.add_argument("--params", default=None, help="JSON file of tuned hyperparameters (tune_mqboost)")
     ap.add_argument("--seed", type=int, default=0)
@@ -114,10 +118,10 @@ def main():
     print("hyperparameters:", HP, flush=True)
 
     wide = load_wide()
-    panel = build_panel(wide, canton=args.canton)
+    panel = build_panel(wide, canton=args.canton, cal_window=args.cal_window, cal_path=args.cal_path)
     if args.canton and args.canton_scope == "other":
         panel = vx.canton_other_only(panel)
-    vx.FEATURE_LIST = vx.feature_list(canton=args.canton)
+    vx.FEATURE_LIST = vx.feature_list(canton=args.canton, cal_window=args.cal_window, cal_path=args.cal_path)
     vx.CAT_LEVELS = {c: sorted(panel[c].unique()) for c in vx.CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k)
                for k in range(args.folds)][::-1]

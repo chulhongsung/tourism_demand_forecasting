@@ -17,11 +17,14 @@
 70% prediction interval (README, "MQBoost: 중앙값 점예측과 70% 구간 예측", 권장):
 4. Train MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json)
    for the 0.15 / 0.5 / 0.85 quantiles, without and with Canton features, routed as in step 2.
-   As in its validation, the plain MQBoost model does not get the ordered future-calendar features.
+   The plain MQBoost model gets the same ordered future-calendar features as the point models
+   (validate_mqboost --cal-window 3 --cal-path with the earlier tuned hyperparameters; README,
+   "구간 예측"); the Canton model does not.
 5. Calibrate [q15, q85] with CQR (tfc.interval): per forecast day, shift each end on the log scale by
    the conformal 85% quantile of past misses. The calibration rows are saved MQBoost validation
-   predictions (--calibration, same model and routing) with target days on or before T, from the
-   last --cal-weeks weeks of origins.
+   predictions (--calibration, same model, features and routing) with target days on or before T,
+   from the last --cal-weeks weeks of origins. With --cal-window / --no-cal-path changed, pass
+   calibration predictions made with the same features.
 6. The interval is widened where needed so it contains the point forecast.
 
 Forecasts cover T+1 .. T+15 for all 20 series (the competition scores days 2-15).
@@ -34,7 +37,7 @@ forecast, the 70% interval (lower, upper) and the component forecasts.
 The calibration set must reach close to T. For a later origin, extend it first with the MQBoost
 validation runs (both, same tags), e.g. for origins up to 2027-01-09:
     python -m scripts.validate_mqboost --model xgb --params reports/mqboost_best_params_xgb.json \
-        --last-origin 2027-01-09 --folds 60 --tag mq_xgb_tuned
+        --cal-window 3 --cal-path --last-origin 2027-01-09 --folds 60 --tag mq_xgb_winpath_prevhp
     (and the same with --canton --canton-scope other --tag mq_xgb_canton_other_tuned)
 """
 import argparse
@@ -137,7 +140,7 @@ def main():
     ap.add_argument("--mq-params", default="reports/mqboost_best_params_xgb.json",
                     help="tuned MQBoost (XGBoost) hyperparameters from scripts/tune_mqboost.py")
     ap.add_argument("--calibration", nargs=2, metavar=("BASE_CSV", "CANTON_CSV"),
-                    default=["reports/validation_predictions_mq_xgb_tuned.csv",
+                    default=["reports/validation_predictions_mq_xgb_winpath_prevhp.csv",
                              "reports/validation_predictions_mq_xgb_canton_other_tuned.csv"],
                     help="MQBoost validation predictions for the CQR calibration (plain, Canton model)")
     ap.add_argument("--cal-weeks", type=int, default=52, help="use calibration origins of the last N weeks")
@@ -181,9 +184,8 @@ def main():
     interval_cols = []
     if not args.no_interval:
         shifts, n_cal, cal_last = calibration_shifts(args.calibration, origin, args.cal_weeks)
-        # MQBoost was tuned and calibrated without the ordered future-calendar features: same inputs here
-        mq_panel = plain if args.cal_window == 0 and not cal_path else build_panel(wide)
-        mq_plain = mq_fit_predict(mq_panel, vx.feature_list(), origin, args.mq_params, args.threads, args.seed)
+        # same inputs as the point models (and as the calibration predictions)
+        mq_plain = mq_fit_predict(plain, f_plain, origin, args.mq_params, args.threads, args.seed)
         mq_canton = mq_fit_predict(canton, f_canton, origin, args.mq_params, args.threads, args.seed)
         print(f"mqboost: trained  {time.time() - t0:5.0f}s  (calibration: {n_cal} rows, "
               f"target days up to {cal_last.date()})", flush=True)

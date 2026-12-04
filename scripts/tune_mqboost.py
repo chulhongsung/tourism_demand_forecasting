@@ -73,12 +73,19 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--storage", default="reports/optuna_mqboost.log")
     ap.add_argument("--enqueue-default", action="store_true", help="also evaluate the default setting")
+    ap.add_argument("--enqueue-params", default=None,
+                    help="also evaluate this setting first (a reports/mqboost_best_params_<model>.json file)")
+    ap.add_argument("--cal-window", type=int, default=0, help="ordered future-calendar window (validate_xgb)")
+    ap.add_argument("--cal-path", action="store_true", help="origin-to-target / after-target calendar counts")
+    ap.add_argument("--sampler-seed", type=int, default=None, help="TPE sampler seed (None = random)")
+    ap.add_argument("--out-suffix", default="",
+                    help="suffix for reports/mqboost_best_params_<model><suffix>.json and the trials file")
     args = ap.parse_args()
     vm.MODEL, vm.THREADS = args.model, args.threads
 
     wide = load_wide()
-    panel = build_panel(wide)
-    vx.FEATURE_LIST = vx.feature_list()
+    panel = build_panel(wide, cal_window=args.cal_window, cal_path=args.cal_path)
+    vx.FEATURE_LIST = vx.feature_list(cal_window=args.cal_window, cal_path=args.cal_path)
     vx.CAT_LEVELS = {c: sorted(panel[c].unique()) for c in vx.CATEGORICAL}
     first, last = pd.Timestamp(args.first_origin), pd.Timestamp(args.last_origin)
     origins = list(pd.date_range(first, last, freq=f"{args.step}D"))
@@ -102,24 +109,30 @@ def main():
 
     storage = JournalStorage(JournalFileBackend(args.storage))
     study = optuna.create_study(study_name=f"mqboost_{args.model}", storage=storage, direction="minimize",
-                                load_if_exists=True, sampler=optuna.samplers.TPESampler(seed=None),
+                                load_if_exists=True, sampler=optuna.samplers.TPESampler(seed=args.sampler_seed),
                                 pruner=optuna.pruners.MedianPruner(n_startup_trials=6, n_warmup_steps=3))
     if args.enqueue_default:  # the default setting as a trial, for reference (pass to one worker only)
         study.enqueue_trial({k: v for k, v in dict(
             learning_rate=0.05, rounds=600, subsample=0.8, colsample=0.8, lambda_rows=1.0,
             **(dict(max_depth=6, min_rows=5) if args.model == "xgb"
                else dict(num_leaves=63, min_data_in_leaf=20))).items()})
+    if args.enqueue_params:  # e.g. the setting tuned without the calendar features, as trial 0
+        hp0 = json.loads(Path(args.enqueue_params).read_text())["params"]
+        keys = ["learning_rate", "rounds", "subsample", "colsample", "lambda_rows"]
+        keys += ["max_depth", "min_rows"] if args.model == "xgb" else ["num_leaves", "min_data_in_leaf"]
+        study.enqueue_trial({k: hp0[k] for k in keys}, skip_if_exists=True)
     study.optimize(objective, n_trials=args.trials)
 
     best = study.best_trial
     hp = dict(vm.DEFAULT_HP)
     vm.HP.clear()
     hp.update(suggest(optuna.trial.FixedTrial(best.params), args.model))
-    Path(f"reports/mqboost_best_params_{args.model}.json").write_text(json.dumps(
+    Path(f"reports/mqboost_best_params_{args.model}{args.out_suffix}.json").write_text(json.dumps(
         {"model": args.model, "objective": "mean scaled pinball (0.15, 0.5, 0.85), days 2-15",
          "tuning_origins": [str(o.date()) for o in origins], "best_value": best.value,
+         "cal_window": args.cal_window, "cal_path": args.cal_path,
          "best_trial": best.number, "params": hp}, indent=2))
-    study.trials_dataframe().to_csv(f"reports/mqboost_trials_{args.model}.csv", index=False)
+    study.trials_dataframe().to_csv(f"reports/mqboost_trials_{args.model}{args.out_suffix}.csv", index=False)
     print("best", best.number, best.value, hp)
 
 

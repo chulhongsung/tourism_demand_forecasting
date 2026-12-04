@@ -1,395 +1,543 @@
 ===== Point MASE7, all origins, all days =====
-season                              2025-26  2024-25  2023-24
-run                                                          
-Current pipeline (point)              0.657    0.836    1.517
-MQ avg routed (q50)                   0.688    0.869    1.549
-MQ avg routed (q50) [tuned]           0.697    0.884    1.515
-MQ-LGBM routed (q50)                  0.747    0.964    1.577
-MQ-LGBM routed (q50) [tuned]          0.752    0.954    1.527
-MQ-XGB routed (q50)                   0.666    0.833    1.612
-MQ-XGB routed (q50) [tuned]           0.671    0.842    1.545
-Previous pipeline, untuned (point)    0.679    0.839    1.517
+season                                   2025-26  2024-25  2023-24
+run                                                               
+Current pipeline (point)                   0.657    0.836    1.517
+MQ avg routed (q50)                        0.688    0.869    1.549
+MQ avg routed (q50) [tuned]                0.697    0.884    1.515
+MQ-LGBM routed (q50)                       0.747    0.964    1.577
+MQ-LGBM routed (q50) [tuned]               0.752    0.954    1.527
+MQ-XGB routed (q50)                        0.666    0.833    1.612
+MQ-XGB routed (q50) [retuned, win+path]    0.669    0.846    1.512
+MQ-XGB routed (q50) [tuned, win+path]      0.664    0.848    1.510
+MQ-XGB routed (q50) [tuned]                0.671    0.842    1.545
+Previous pipeline, untuned (point)         0.679    0.839    1.517
 ===== Point MASE7, all origins, Dec-Apr =====
-season                              2025-26  2024-25  2023-24
-run                                                          
-Current pipeline (point)              0.663    0.813    1.495
-MQ avg routed (q50)                   0.706    0.839    1.536
-MQ avg routed (q50) [tuned]           0.723    0.854    1.501
-MQ-LGBM routed (q50)                  0.778    0.935    1.568
-MQ-LGBM routed (q50) [tuned]          0.790    0.920    1.510
-MQ-XGB routed (q50)                   0.681    0.805    1.596
-MQ-XGB routed (q50) [tuned]           0.690    0.816    1.533
-Previous pipeline, untuned (point)    0.693    0.817    1.497
+season                                   2025-26  2024-25  2023-24
+run                                                               
+Current pipeline (point)                   0.663    0.813    1.495
+MQ avg routed (q50)                        0.706    0.839    1.536
+MQ avg routed (q50) [tuned]                0.723    0.854    1.501
+MQ-LGBM routed (q50)                       0.778    0.935    1.568
+MQ-LGBM routed (q50) [tuned]               0.790    0.920    1.510
+MQ-XGB routed (q50)                        0.681    0.805    1.596
+MQ-XGB routed (q50) [retuned, win+path]    0.694    0.817    1.494
+MQ-XGB routed (q50) [tuned, win+path]      0.686    0.819    1.495
+MQ-XGB routed (q50) [tuned]                0.690    0.816    1.533
+Previous pipeline, untuned (point)         0.693    0.817    1.497
 
 Interval tables below: only origins where the rolling calibration sets exist.
 
 ===== all days =====
 --- MASE7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    0.664    0.868    1.546
-MQ-XGB routed, raw                      0.674    0.865    1.638
-MQ-LGBM routed, raw                     0.758    1.013    1.618
-MQ avg routed, raw                      0.697    0.908    1.583
-MQ-XGB routed + CQR                     0.674    0.865    1.638
-MQ avg routed + CQR                     0.697    0.908    1.583
-MQ avg (no routing), raw                0.706    0.920    1.597
-MQ-XGB routed, raw [tuned]              0.679    0.877    1.586
-MQ-LGBM routed, raw [tuned]             0.764    1.004    1.573
-MQ avg routed, raw [tuned]              0.707    0.926    1.557
-MQ-XGB routed + CQR [tuned]             0.679    0.877    1.586
-MQ avg routed + CQR [tuned]             0.707    0.926    1.557
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     0.664    0.868    1.546
+MQ-XGB routed, raw                                       0.674    0.865    1.638
+MQ-LGBM routed, raw                                      0.758    1.013    1.618
+MQ avg routed, raw                                       0.697    0.908    1.583
+MQ-XGB routed + CQR                                      0.674    0.865    1.638
+MQ avg routed + CQR                                      0.697    0.908    1.583
+MQ avg (no routing), raw                                 0.706    0.920    1.597
+MQ-XGB routed, raw [tuned]                               0.679    0.877    1.586
+MQ-LGBM routed, raw [tuned]                              0.764    1.004    1.573
+MQ avg routed, raw [tuned]                               0.707    0.926    1.557
+MQ-XGB routed + CQR [tuned]                              0.679    0.877    1.586
+MQ avg routed + CQR [tuned]                              0.707    0.926    1.557
+MQ-XGB routed, raw [tuned, win+path]                     0.672    0.883    1.545
+MQ-XGB routed + CQR [tuned, win+path]                    0.672    0.883    1.545
+MQ-XGB routed, raw [retuned, win+path]                   0.677    0.881    1.554
+MQ-XGB routed + CQR [retuned, win+path]                  0.677    0.881    1.554
+MQ-XGB routed + CQR [tuned], contains point              0.679    0.877    1.586
+MQ-XGB routed + CQR [tuned, win+path], contains point    0.672    0.883    1.545
 --- sWinkler7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    2.956    3.799    6.775
-MQ-XGB routed, raw                      2.954    3.731    7.256
-MQ-LGBM routed, raw                     3.257    4.228    7.107
-MQ avg routed, raw                      3.024    3.866    6.994
-MQ-XGB routed + CQR                     2.919    3.838    7.304
-MQ avg routed + CQR                     2.998    3.948    7.126
-MQ avg (no routing), raw                3.066    3.921    7.062
-MQ-XGB routed, raw [tuned]              2.839    3.701    7.348
-MQ-LGBM routed, raw [tuned]             3.187    4.215    7.291
-MQ avg routed, raw [tuned]              2.940    3.873    7.180
-MQ-XGB routed + CQR [tuned]             2.877    3.738    7.125
-MQ avg routed + CQR [tuned]             2.986    3.898    6.921
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     2.956    3.799    6.775
+MQ-XGB routed, raw                                       2.954    3.731    7.256
+MQ-LGBM routed, raw                                      3.257    4.228    7.107
+MQ avg routed, raw                                       3.024    3.866    6.994
+MQ-XGB routed + CQR                                      2.919    3.838    7.304
+MQ avg routed + CQR                                      2.998    3.948    7.126
+MQ avg (no routing), raw                                 3.066    3.921    7.062
+MQ-XGB routed, raw [tuned]                               2.839    3.701    7.348
+MQ-LGBM routed, raw [tuned]                              3.187    4.215    7.291
+MQ avg routed, raw [tuned]                               2.940    3.873    7.180
+MQ-XGB routed + CQR [tuned]                              2.877    3.738    7.125
+MQ avg routed + CQR [tuned]                              2.986    3.898    6.921
+MQ-XGB routed, raw [tuned, win+path]                     2.815    3.684    7.220
+MQ-XGB routed + CQR [tuned, win+path]                    2.847    3.735    7.034
+MQ-XGB routed, raw [retuned, win+path]                   2.838    3.729    7.332
+MQ-XGB routed + CQR [retuned, win+path]                  2.876    3.752    6.879
+MQ-XGB routed + CQR [tuned], contains point              2.870    3.737    7.092
+MQ-XGB routed + CQR [tuned, win+path], contains point    2.846    3.735    7.006
 --- coverage % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   67.016   64.022   66.273
-MQ-XGB routed, raw                     76.455   70.609   49.391
-MQ-LGBM routed, raw                    73.227   65.258   48.930
-MQ avg routed, raw                     75.768   69.114   50.554
-MQ-XGB routed + CQR                    66.957   68.469   68.192
-MQ avg routed + CQR                    66.278   67.934   67.989
-MQ avg (no routing), raw               75.391   68.745   50.037
-MQ-XGB routed, raw [tuned]             65.591   57.214   37.011
-MQ-LGBM routed, raw [tuned]            65.037   55.609   39.539
-MQ avg routed, raw [tuned]             66.403   56.845   39.225
-MQ-XGB routed + CQR [tuned]            67.570   66.919   65.535
-MQ avg routed + CQR [tuned]            67.496   66.292   64.982
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    67.016   64.022   66.273
+MQ-XGB routed, raw                                      76.455   70.609   49.391
+MQ-LGBM routed, raw                                     73.227   65.258   48.930
+MQ avg routed, raw                                      75.768   69.114   50.554
+MQ-XGB routed + CQR                                     66.957   68.469   68.192
+MQ avg routed + CQR                                     66.278   67.934   67.989
+MQ avg (no routing), raw                                75.391   68.745   50.037
+MQ-XGB routed, raw [tuned]                              65.591   57.214   37.011
+MQ-LGBM routed, raw [tuned]                             65.037   55.609   39.539
+MQ avg routed, raw [tuned]                              66.403   56.845   39.225
+MQ-XGB routed + CQR [tuned]                             67.570   66.919   65.535
+MQ avg routed + CQR [tuned]                             67.496   66.292   64.982
+MQ-XGB routed, raw [tuned, win+path]                    66.773   58.524   38.450
+MQ-XGB routed + CQR [tuned, win+path]                   67.267   67.804   67.159
+MQ-XGB routed, raw [retuned, win+path]                  64.948   56.716   36.900
+MQ-XGB routed + CQR [retuned, win+path]                 67.651   66.679   66.458
+MQ-XGB routed + CQR [tuned], contains point             67.585   66.937   65.664
+MQ-XGB routed + CQR [tuned, win+path], contains point   67.275   67.804   67.214
 --- below % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   15.731   20.886   24.059
-MQ-XGB routed, raw                     10.185   17.712   40.295
-MQ-LGBM routed, raw                    12.954   22.878   40.166
-MQ avg routed, raw                     11.300   19.576   39.686
-MQ-XGB routed + CQR                    15.805   19.077   23.672
-MQ avg routed + CQR                    16.285   19.188   24.594
-MQ avg (no routing), raw               11.366   19.649   39.815
-MQ-XGB routed, raw [tuned]             15.362   27.269   47.915
-MQ-LGBM routed, raw [tuned]            17.208   28.524   44.557
-MQ avg routed, raw [tuned]             15.886   28.026   46.070
-MQ-XGB routed + CQR [tuned]            15.310   20.461   26.310
-MQ avg routed + CQR [tuned]            15.628   20.554   26.531
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    15.731   20.886   24.059
+MQ-XGB routed, raw                                      10.185   17.712   40.295
+MQ-LGBM routed, raw                                     12.954   22.878   40.166
+MQ avg routed, raw                                      11.300   19.576   39.686
+MQ-XGB routed + CQR                                     15.805   19.077   23.672
+MQ avg routed + CQR                                     16.285   19.188   24.594
+MQ avg (no routing), raw                                11.366   19.649   39.815
+MQ-XGB routed, raw [tuned]                              15.362   27.269   47.915
+MQ-LGBM routed, raw [tuned]                             17.208   28.524   44.557
+MQ avg routed, raw [tuned]                              15.886   28.026   46.070
+MQ-XGB routed + CQR [tuned]                             15.310   20.461   26.310
+MQ avg routed + CQR [tuned]                             15.628   20.554   26.531
+MQ-XGB routed, raw [tuned, win+path]                    15.177   26.199   46.863
+MQ-XGB routed + CQR [tuned, win+path]                   15.517   19.908   25.295
+MQ-XGB routed, raw [retuned, win+path]                  16.071   27.214   48.137
+MQ-XGB routed + CQR [retuned, win+path]                 15.185   20.203   25.000
+MQ-XGB routed + CQR [tuned], contains point             15.310   20.461   26.181
+MQ-XGB routed + CQR [tuned, win+path], contains point   15.517   19.908   25.240
 --- above % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   17.253   15.092    9.668
-MQ-XGB routed, raw                     13.360   11.679   10.314
-MQ-LGBM routed, raw                    13.818   11.863   10.904
-MQ avg routed, raw                     12.932   11.310    9.760
-MQ-XGB routed + CQR                    17.238   12.454    8.137
-MQ avg routed + CQR                    17.437   12.878    7.417
-MQ avg (no routing), raw               13.242   11.605   10.148
-MQ-XGB routed, raw [tuned]             19.047   15.517   15.074
-MQ-LGBM routed, raw [tuned]            17.755   15.867   15.904
-MQ avg routed, raw [tuned]             17.710   15.129   14.705
-MQ-XGB routed + CQR [tuned]            17.120   12.620    8.155
-MQ avg routed + CQR [tuned]            16.876   13.155    8.487
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    17.253   15.092    9.668
+MQ-XGB routed, raw                                      13.360   11.679   10.314
+MQ-LGBM routed, raw                                     13.818   11.863   10.904
+MQ avg routed, raw                                      12.932   11.310    9.760
+MQ-XGB routed + CQR                                     17.238   12.454    8.137
+MQ avg routed + CQR                                     17.437   12.878    7.417
+MQ avg (no routing), raw                                13.242   11.605   10.148
+MQ-XGB routed, raw [tuned]                              19.047   15.517   15.074
+MQ-LGBM routed, raw [tuned]                             17.755   15.867   15.904
+MQ avg routed, raw [tuned]                              17.710   15.129   14.705
+MQ-XGB routed + CQR [tuned]                             17.120   12.620    8.155
+MQ avg routed + CQR [tuned]                             16.876   13.155    8.487
+MQ-XGB routed, raw [tuned, win+path]                    18.050   15.277   14.686
+MQ-XGB routed + CQR [tuned, win+path]                   17.216   12.288    7.546
+MQ-XGB routed, raw [retuned, win+path]                  18.981   16.070   14.963
+MQ-XGB routed + CQR [retuned, win+path]                 17.164   13.118    8.542
+MQ-XGB routed + CQR [tuned], contains point             17.105   12.601    8.155
+MQ-XGB routed + CQR [tuned, win+path], contains point   17.208   12.288    7.546
 --- rel. width % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   28.424   35.989   68.146
-MQ-XGB routed, raw                     37.560   44.258   55.330
-MQ-LGBM routed, raw                    39.269   44.872   51.141
-MQ avg routed, raw                     38.414   44.565   53.235
-MQ-XGB routed + CQR                    31.121   44.194   82.997
-MQ avg routed + CQR                    31.712   44.548   79.076
-MQ avg (no routing), raw               38.367   44.517   53.205
-MQ-XGB routed, raw [tuned]             27.140   30.730   36.903
-MQ-LGBM routed, raw [tuned]            30.928   33.783   37.157
-MQ avg routed, raw [tuned]             29.034   32.257   37.030
-MQ-XGB routed + CQR [tuned]            28.912   39.351   75.766
-MQ avg routed + CQR [tuned]            30.223   40.240   70.996
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    28.424   35.989   68.146
+MQ-XGB routed, raw                                      37.560   44.258   55.330
+MQ-LGBM routed, raw                                     39.269   44.872   51.141
+MQ avg routed, raw                                      38.414   44.565   53.235
+MQ-XGB routed + CQR                                     31.121   44.194   82.997
+MQ avg routed + CQR                                     31.712   44.548   79.076
+MQ avg (no routing), raw                                38.367   44.517   53.205
+MQ-XGB routed, raw [tuned]                              27.140   30.730   36.903
+MQ-LGBM routed, raw [tuned]                             30.928   33.783   37.157
+MQ avg routed, raw [tuned]                              29.034   32.257   37.030
+MQ-XGB routed + CQR [tuned]                             28.912   39.351   75.766
+MQ avg routed + CQR [tuned]                             30.223   40.240   70.996
+MQ-XGB routed, raw [tuned, win+path]                    27.941   31.260   37.303
+MQ-XGB routed + CQR [tuned, win+path]                   28.869   39.342   76.748
+MQ-XGB routed, raw [retuned, win+path]                  27.061   30.034   35.932
+MQ-XGB routed + CQR [retuned, win+path]                 29.257   38.346   73.339
+MQ-XGB routed + CQR [tuned], contains point             28.962   39.366   75.893
+MQ-XGB routed + CQR [tuned, win+path], contains point   28.893   39.343   76.829
 
 ===== Dec-Apr =====
 --- MASE7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    0.680    0.842    1.509
-MQ-XGB routed, raw                      0.706    0.834    1.609
-MQ-LGBM routed, raw                     0.808    0.979    1.591
-MQ avg routed, raw                      0.732    0.875    1.554
-MQ-XGB routed + CQR                     0.706    0.834    1.609
-MQ avg routed + CQR                     0.732    0.875    1.554
-MQ avg (no routing), raw                0.745    0.885    1.566
-MQ-XGB routed, raw [tuned]              0.713    0.848    1.556
-MQ-LGBM routed, raw [tuned]             0.822    0.965    1.539
-MQ avg routed, raw [tuned]              0.750    0.892    1.526
-MQ-XGB routed + CQR [tuned]             0.713    0.848    1.556
-MQ avg routed + CQR [tuned]             0.750    0.892    1.526
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     0.680    0.842    1.509
+MQ-XGB routed, raw                                       0.706    0.834    1.609
+MQ-LGBM routed, raw                                      0.808    0.979    1.591
+MQ avg routed, raw                                       0.732    0.875    1.554
+MQ-XGB routed + CQR                                      0.706    0.834    1.609
+MQ avg routed + CQR                                      0.732    0.875    1.554
+MQ avg (no routing), raw                                 0.745    0.885    1.566
+MQ-XGB routed, raw [tuned]                               0.713    0.848    1.556
+MQ-LGBM routed, raw [tuned]                              0.822    0.965    1.539
+MQ avg routed, raw [tuned]                               0.750    0.892    1.526
+MQ-XGB routed + CQR [tuned]                              0.713    0.848    1.556
+MQ avg routed + CQR [tuned]                              0.750    0.892    1.526
+MQ-XGB routed, raw [tuned, win+path]                     0.707    0.851    1.512
+MQ-XGB routed + CQR [tuned, win+path]                    0.707    0.851    1.512
+MQ-XGB routed, raw [retuned, win+path]                   0.717    0.849    1.521
+MQ-XGB routed + CQR [retuned, win+path]                  0.717    0.849    1.521
+MQ-XGB routed + CQR [tuned], contains point              0.713    0.848    1.556
+MQ-XGB routed + CQR [tuned, win+path], contains point    0.707    0.851    1.512
 --- sWinkler7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    3.030    3.665    6.646
-MQ-XGB routed, raw                      3.049    3.612    7.168
-MQ-LGBM routed, raw                     3.437    4.100    7.033
-MQ avg routed, raw                      3.125    3.738    6.913
-MQ-XGB routed + CQR                     3.005    3.724    7.243
-MQ avg routed + CQR                     3.088    3.823    7.052
-MQ avg (no routing), raw                3.178    3.791    6.973
-MQ-XGB routed, raw [tuned]              2.909    3.594    7.241
-MQ-LGBM routed, raw [tuned]             3.365    4.077    7.183
-MQ avg routed, raw [tuned]              3.036    3.748    7.077
-MQ-XGB routed + CQR [tuned]             2.980    3.636    7.050
-MQ avg routed + CQR [tuned]             3.125    3.780    6.834
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     3.030    3.665    6.646
+MQ-XGB routed, raw                                       3.049    3.612    7.168
+MQ-LGBM routed, raw                                      3.437    4.100    7.033
+MQ avg routed, raw                                       3.125    3.738    6.913
+MQ-XGB routed + CQR                                      3.005    3.724    7.243
+MQ avg routed + CQR                                      3.088    3.823    7.052
+MQ avg (no routing), raw                                 3.178    3.791    6.973
+MQ-XGB routed, raw [tuned]                               2.909    3.594    7.241
+MQ-LGBM routed, raw [tuned]                              3.365    4.077    7.183
+MQ avg routed, raw [tuned]                               3.036    3.748    7.077
+MQ-XGB routed + CQR [tuned]                              2.980    3.636    7.050
+MQ avg routed + CQR [tuned]                              3.125    3.780    6.834
+MQ-XGB routed, raw [tuned, win+path]                     2.916    3.575    7.101
+MQ-XGB routed + CQR [tuned, win+path]                    2.965    3.627    6.944
+MQ-XGB routed, raw [retuned, win+path]                   2.948    3.608    7.215
+MQ-XGB routed + CQR [retuned, win+path]                  3.020    3.635    6.796
+MQ-XGB routed + CQR [tuned], contains point              2.977    3.634    7.018
+MQ-XGB routed + CQR [tuned, win+path], contains point    2.963    3.627    6.916
 --- coverage % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   65.097   63.984   65.807
-MQ-XGB routed, raw                     78.585   70.645   48.917
-MQ-LGBM routed, raw                    75.194   65.215   48.071
-MQ avg routed, raw                     78.430   69.199   49.902
-MQ-XGB routed + CQR                    68.488   68.242   67.382
-MQ avg routed + CQR                    67.539   67.773   66.949
-MQ avg (no routing), raw               77.926   68.867   49.488
-MQ-XGB routed, raw [tuned]             67.694   57.090   36.713
-MQ-LGBM routed, raw [tuned]            67.442   55.801   39.114
-MQ avg routed, raw [tuned]             68.740   56.816   38.917
-MQ-XGB routed + CQR [tuned]            68.488   66.660   64.587
-MQ avg routed + CQR [tuned]            68.411   66.113   64.193
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    65.097   63.984   65.807
+MQ-XGB routed, raw                                      78.585   70.645   48.917
+MQ-LGBM routed, raw                                     75.194   65.215   48.071
+MQ avg routed, raw                                      78.430   69.199   49.902
+MQ-XGB routed + CQR                                     68.488   68.242   67.382
+MQ avg routed + CQR                                     67.539   67.773   66.949
+MQ avg (no routing), raw                                77.926   68.867   49.488
+MQ-XGB routed, raw [tuned]                              67.694   57.090   36.713
+MQ-LGBM routed, raw [tuned]                             67.442   55.801   39.114
+MQ avg routed, raw [tuned]                              68.740   56.816   38.917
+MQ-XGB routed + CQR [tuned]                             68.488   66.660   64.587
+MQ avg routed + CQR [tuned]                             68.411   66.113   64.193
+MQ-XGB routed, raw [tuned, win+path]                    69.302   58.457   37.913
+MQ-XGB routed + CQR [tuned, win+path]                   68.178   67.578   66.024
+MQ-XGB routed, raw [retuned, win+path]                  66.550   56.797   36.535
+MQ-XGB routed + CQR [retuned, win+path]                 67.868   66.582   65.433
+MQ-XGB routed + CQR [tuned], contains point             68.527   66.680   64.724
+MQ-XGB routed + CQR [tuned, win+path], contains point   68.198   67.578   66.083
 --- below % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   16.182   21.582   25.098
-MQ-XGB routed, raw                      8.682   17.852   41.004
-MQ-LGBM routed, raw                    11.783   23.184   40.886
-MQ avg routed, raw                      9.903   19.746   40.374
-MQ-XGB routed + CQR                    14.128   19.512   24.843
-MQ avg routed + CQR                    15.368   19.648   25.768
-MQ avg (no routing), raw                9.942   19.785   40.394
-MQ-XGB routed, raw [tuned]             13.740   27.539   48.465
-MQ-LGBM routed, raw [tuned]            15.736   28.730   45.354
-MQ avg routed, raw [tuned]             14.341   28.262   46.752
-MQ-XGB routed + CQR [tuned]            14.186   21.016   27.559
-MQ avg routed + CQR [tuned]            14.884   21.035   27.756
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    16.182   21.582   25.098
+MQ-XGB routed, raw                                       8.682   17.852   41.004
+MQ-LGBM routed, raw                                     11.783   23.184   40.886
+MQ avg routed, raw                                       9.903   19.746   40.374
+MQ-XGB routed + CQR                                     14.128   19.512   24.843
+MQ avg routed + CQR                                     15.368   19.648   25.768
+MQ avg (no routing), raw                                 9.942   19.785   40.394
+MQ-XGB routed, raw [tuned]                              13.740   27.539   48.465
+MQ-LGBM routed, raw [tuned]                             15.736   28.730   45.354
+MQ avg routed, raw [tuned]                              14.341   28.262   46.752
+MQ-XGB routed + CQR [tuned]                             14.186   21.016   27.559
+MQ avg routed + CQR [tuned]                             14.884   21.035   27.756
+MQ-XGB routed, raw [tuned, win+path]                    13.508   26.582   47.362
+MQ-XGB routed + CQR [tuned, win+path]                   14.516   20.508   26.457
+MQ-XGB routed, raw [retuned, win+path]                  14.709   27.559   48.524
+MQ-XGB routed + CQR [retuned, win+path]                 14.419   20.820   26.161
+MQ-XGB routed + CQR [tuned], contains point             14.186   21.016   27.421
+MQ-XGB routed + CQR [tuned, win+path], contains point   14.516   20.508   26.398
 --- above % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   18.721   14.434    9.094
-MQ-XGB routed, raw                     12.733   11.504   10.079
-MQ-LGBM routed, raw                    13.023   11.602   11.043
-MQ avg routed, raw                     11.667   11.055    9.724
-MQ-XGB routed + CQR                    17.384   12.246    7.776
-MQ avg routed + CQR                    17.093   12.578    7.283
-MQ avg (no routing), raw               12.132   11.348   10.118
-MQ-XGB routed, raw [tuned]             18.566   15.371   14.823
-MQ-LGBM routed, raw [tuned]            16.822   15.469   15.531
-MQ avg routed, raw [tuned]             16.919   14.922   14.331
-MQ-XGB routed + CQR [tuned]            17.326   12.324    7.854
-MQ avg routed + CQR [tuned]            16.705   12.852    8.051
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    18.721   14.434    9.094
+MQ-XGB routed, raw                                      12.733   11.504   10.079
+MQ-LGBM routed, raw                                     13.023   11.602   11.043
+MQ avg routed, raw                                      11.667   11.055    9.724
+MQ-XGB routed + CQR                                     17.384   12.246    7.776
+MQ avg routed + CQR                                     17.093   12.578    7.283
+MQ avg (no routing), raw                                12.132   11.348   10.118
+MQ-XGB routed, raw [tuned]                              18.566   15.371   14.823
+MQ-LGBM routed, raw [tuned]                             16.822   15.469   15.531
+MQ avg routed, raw [tuned]                              16.919   14.922   14.331
+MQ-XGB routed + CQR [tuned]                             17.326   12.324    7.854
+MQ avg routed + CQR [tuned]                             16.705   12.852    8.051
+MQ-XGB routed, raw [tuned, win+path]                    17.190   14.961   14.724
+MQ-XGB routed + CQR [tuned, win+path]                   17.306   11.914    7.520
+MQ-XGB routed, raw [retuned, win+path]                  18.740   15.645   14.941
+MQ-XGB routed + CQR [retuned, win+path]                 17.713   12.598    8.406
+MQ-XGB routed + CQR [tuned], contains point             17.287   12.305    7.854
+MQ-XGB routed + CQR [tuned, win+path], contains point   17.287   11.914    7.520
 --- rel. width % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   26.671   36.188   69.554
-MQ-XGB routed, raw                     39.351   42.824   55.671
-MQ-LGBM routed, raw                    42.059   43.389   50.789
-MQ avg routed, raw                     40.705   43.106   53.230
-MQ-XGB routed + CQR                    31.753   42.888   84.385
-MQ avg routed + CQR                    32.620   43.229   80.039
-MQ avg (no routing), raw               40.640   43.054   53.195
-MQ-XGB routed, raw [tuned]             28.581   29.885   37.045
-MQ-LGBM routed, raw [tuned]            32.936   32.881   37.229
-MQ avg routed, raw [tuned]             30.759   31.383   37.137
-MQ-XGB routed + CQR [tuned]            29.413   38.563   77.059
-MQ avg routed + CQR [tuned]            31.044   39.388   72.013
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    26.671   36.188   69.554
+MQ-XGB routed, raw                                      39.351   42.824   55.671
+MQ-LGBM routed, raw                                     42.059   43.389   50.789
+MQ avg routed, raw                                      40.705   43.106   53.230
+MQ-XGB routed + CQR                                     31.753   42.888   84.385
+MQ avg routed + CQR                                     32.620   43.229   80.039
+MQ avg (no routing), raw                                40.640   43.054   53.195
+MQ-XGB routed, raw [tuned]                              28.581   29.885   37.045
+MQ-LGBM routed, raw [tuned]                             32.936   32.881   37.229
+MQ avg routed, raw [tuned]                              30.759   31.383   37.137
+MQ-XGB routed + CQR [tuned]                             29.413   38.563   77.059
+MQ avg routed + CQR [tuned]                             31.044   39.388   72.013
+MQ-XGB routed, raw [tuned, win+path]                    29.623   30.391   37.130
+MQ-XGB routed + CQR [tuned, win+path]                   29.507   38.579   77.784
+MQ-XGB routed, raw [retuned, win+path]                  28.512   29.295   35.902
+MQ-XGB routed + CQR [retuned, win+path]                 29.906   37.674   74.324
+MQ-XGB routed + CQR [tuned], contains point             29.424   38.578   77.196
+MQ-XGB routed + CQR [tuned, win+path], contains point   29.514   38.581   77.871
 
 ===== Dec-Apr, ordinary =====
 --- MASE7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    0.628    0.818    1.486
-MQ-XGB routed, raw                      0.658    0.809    1.581
-MQ-LGBM routed, raw                     0.728    0.945    1.569
-MQ avg routed, raw                      0.670    0.851    1.546
-MQ-XGB routed + CQR                     0.658    0.809    1.581
-MQ avg routed + CQR                     0.670    0.851    1.546
-MQ avg (no routing), raw                0.683    0.861    1.557
-MQ-XGB routed, raw [tuned]              0.659    0.820    1.537
-MQ-LGBM routed, raw [tuned]             0.739    0.933    1.498
-MQ avg routed, raw [tuned]              0.684    0.864    1.500
-MQ-XGB routed + CQR [tuned]             0.659    0.820    1.537
-MQ avg routed + CQR [tuned]             0.684    0.864    1.500
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     0.628    0.818    1.486
+MQ-XGB routed, raw                                       0.658    0.809    1.581
+MQ-LGBM routed, raw                                      0.728    0.945    1.569
+MQ avg routed, raw                                       0.670    0.851    1.546
+MQ-XGB routed + CQR                                      0.658    0.809    1.581
+MQ avg routed + CQR                                      0.670    0.851    1.546
+MQ avg (no routing), raw                                 0.683    0.861    1.557
+MQ-XGB routed, raw [tuned]                               0.659    0.820    1.537
+MQ-LGBM routed, raw [tuned]                              0.739    0.933    1.498
+MQ avg routed, raw [tuned]                               0.684    0.864    1.500
+MQ-XGB routed + CQR [tuned]                              0.659    0.820    1.537
+MQ avg routed + CQR [tuned]                              0.684    0.864    1.500
+MQ-XGB routed, raw [tuned, win+path]                     0.652    0.824    1.494
+MQ-XGB routed + CQR [tuned, win+path]                    0.652    0.824    1.494
+MQ-XGB routed, raw [retuned, win+path]                   0.662    0.825    1.499
+MQ-XGB routed + CQR [retuned, win+path]                  0.662    0.825    1.499
+MQ-XGB routed + CQR [tuned], contains point              0.659    0.820    1.537
+MQ-XGB routed + CQR [tuned, win+path], contains point    0.652    0.824    1.494
 --- sWinkler7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    2.731    3.533    6.574
-MQ-XGB routed, raw                      2.807    3.506    7.065
-MQ-LGBM routed, raw                     3.126    3.942    6.980
-MQ avg routed, raw                      2.864    3.623    6.863
-MQ-XGB routed + CQR                     2.745    3.611    7.079
-MQ avg routed + CQR                     2.809    3.702    6.930
-MQ avg (no routing), raw                2.920    3.676    6.923
-MQ-XGB routed, raw [tuned]              2.635    3.459    7.217
-MQ-LGBM routed, raw [tuned]             2.994    3.936    7.056
-MQ avg routed, raw [tuned]              2.721    3.619    7.032
-MQ-XGB routed + CQR [tuned]             2.689    3.488    6.963
-MQ avg routed + CQR [tuned]             2.801    3.646    6.754
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     2.731    3.533    6.574
+MQ-XGB routed, raw                                       2.807    3.506    7.065
+MQ-LGBM routed, raw                                      3.126    3.942    6.980
+MQ avg routed, raw                                       2.864    3.623    6.863
+MQ-XGB routed + CQR                                      2.745    3.611    7.079
+MQ avg routed + CQR                                      2.809    3.702    6.930
+MQ avg (no routing), raw                                 2.920    3.676    6.923
+MQ-XGB routed, raw [tuned]                               2.635    3.459    7.217
+MQ-LGBM routed, raw [tuned]                              2.994    3.936    7.056
+MQ avg routed, raw [tuned]                               2.721    3.619    7.032
+MQ-XGB routed + CQR [tuned]                              2.689    3.488    6.963
+MQ avg routed + CQR [tuned]                              2.801    3.646    6.754
+MQ-XGB routed, raw [tuned, win+path]                     2.623    3.445    7.059
+MQ-XGB routed + CQR [tuned, win+path]                    2.656    3.490    6.834
+MQ-XGB routed, raw [retuned, win+path]                   2.651    3.485    7.145
+MQ-XGB routed + CQR [retuned, win+path]                  2.705    3.500    6.669
+MQ-XGB routed + CQR [tuned], contains point              2.686    3.488    6.930
+MQ-XGB routed + CQR [tuned, win+path], contains point    2.655    3.490    6.807
 --- coverage % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   68.192   65.174   66.696
-MQ-XGB routed, raw                     80.112   70.565   48.150
-MQ-LGBM routed, raw                    77.254   65.326   46.960
-MQ avg routed, raw                     80.268   69.239   48.678
-MQ-XGB routed + CQR                    69.799   68.196   67.026
-MQ avg routed + CQR                    69.241   67.891   66.520
-MQ avg (no routing), raw               79.688   68.870   48.216
-MQ-XGB routed, raw [tuned]             69.888   56.957   35.639
-MQ-LGBM routed, raw [tuned]            69.576   55.630   38.855
-MQ avg routed, raw [tuned]             70.982   56.457   38.106
-MQ-XGB routed + CQR [tuned]            70.759   67.000   64.824
-MQ avg routed + CQR [tuned]            70.647   66.435   64.339
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    68.192   65.174   66.696
+MQ-XGB routed, raw                                      80.112   70.565   48.150
+MQ-LGBM routed, raw                                     77.254   65.326   46.960
+MQ avg routed, raw                                      80.268   69.239   48.678
+MQ-XGB routed + CQR                                     69.799   68.196   67.026
+MQ avg routed + CQR                                     69.241   67.891   66.520
+MQ avg (no routing), raw                                79.688   68.870   48.216
+MQ-XGB routed, raw [tuned]                              69.888   56.957   35.639
+MQ-LGBM routed, raw [tuned]                             69.576   55.630   38.855
+MQ avg routed, raw [tuned]                              70.982   56.457   38.106
+MQ-XGB routed + CQR [tuned]                             70.759   67.000   64.824
+MQ avg routed + CQR [tuned]                             70.647   66.435   64.339
+MQ-XGB routed, raw [tuned, win+path]                    71.116   58.304   36.828
+MQ-XGB routed + CQR [tuned, win+path]                   70.290   67.804   65.881
+MQ-XGB routed, raw [retuned, win+path]                  68.661   56.587   35.529
+MQ-XGB routed + CQR [retuned, win+path]                 70.179   66.891   65.573
+MQ-XGB routed + CQR [tuned], contains point             70.804   67.000   64.912
+MQ-XGB routed + CQR [tuned, win+path], contains point   70.312   67.804   65.947
 --- below % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   13.616   20.957   24.604
-MQ-XGB routed, raw                      7.411   18.196   41.740
-MQ-LGBM routed, raw                    10.469   23.196   42.313
-MQ avg routed, raw                      8.504   19.783   41.608
-MQ-XGB routed + CQR                    12.946   19.717   25.110
-MQ avg routed + CQR                    14.062   19.478   26.013
-MQ avg (no routing), raw                8.549   19.826   41.630
-MQ-XGB routed, raw [tuned]             11.808   27.848   49.802
-MQ-LGBM routed, raw [tuned]            14.152   29.239   46.652
-MQ avg routed, raw [tuned]             12.545   28.717   48.062
-MQ-XGB routed + CQR [tuned]            12.098   20.848   27.445
-MQ avg routed + CQR [tuned]            13.013   20.783   27.885
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    13.616   20.957   24.604
+MQ-XGB routed, raw                                       7.411   18.196   41.740
+MQ-LGBM routed, raw                                     10.469   23.196   42.313
+MQ avg routed, raw                                       8.504   19.783   41.608
+MQ-XGB routed + CQR                                     12.946   19.717   25.110
+MQ avg routed + CQR                                     14.062   19.478   26.013
+MQ avg (no routing), raw                                 8.549   19.826   41.630
+MQ-XGB routed, raw [tuned]                              11.808   27.848   49.802
+MQ-LGBM routed, raw [tuned]                             14.152   29.239   46.652
+MQ avg routed, raw [tuned]                              12.545   28.717   48.062
+MQ-XGB routed + CQR [tuned]                             12.098   20.848   27.445
+MQ avg routed + CQR [tuned]                             13.013   20.783   27.885
+MQ-XGB routed, raw [tuned, win+path]                    11.719   26.957   48.590
+MQ-XGB routed + CQR [tuned, win+path]                   12.522   20.370   26.630
+MQ-XGB routed, raw [retuned, win+path]                  12.768   27.870   49.604
+MQ-XGB routed + CQR [retuned, win+path]                 12.344   20.543   26.057
+MQ-XGB routed + CQR [tuned], contains point             12.098   20.848   27.357
+MQ-XGB routed + CQR [tuned, win+path], contains point   12.522   20.370   26.564
 --- above % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   18.192   13.870    8.700
-MQ-XGB routed, raw                     12.478   11.239   10.110
-MQ-LGBM routed, raw                    12.277   11.478   10.727
-MQ avg routed, raw                     11.228   10.978    9.714
-MQ-XGB routed + CQR                    17.254   12.087    7.863
-MQ avg routed + CQR                    16.696   12.630    7.467
-MQ avg (no routing), raw               11.763   11.304   10.154
-MQ-XGB routed, raw [tuned]             18.304   15.196   14.559
-MQ-LGBM routed, raw [tuned]            16.272   15.130   14.493
-MQ avg routed, raw [tuned]             16.473   14.826   13.833
-MQ-XGB routed + CQR [tuned]            17.143   12.152    7.731
-MQ avg routed + CQR [tuned]            16.339   12.783    7.775
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    18.192   13.870    8.700
+MQ-XGB routed, raw                                      12.478   11.239   10.110
+MQ-LGBM routed, raw                                     12.277   11.478   10.727
+MQ avg routed, raw                                      11.228   10.978    9.714
+MQ-XGB routed + CQR                                     17.254   12.087    7.863
+MQ avg routed + CQR                                     16.696   12.630    7.467
+MQ avg (no routing), raw                                11.763   11.304   10.154
+MQ-XGB routed, raw [tuned]                              18.304   15.196   14.559
+MQ-LGBM routed, raw [tuned]                             16.272   15.130   14.493
+MQ avg routed, raw [tuned]                              16.473   14.826   13.833
+MQ-XGB routed + CQR [tuned]                             17.143   12.152    7.731
+MQ avg routed + CQR [tuned]                             16.339   12.783    7.775
+MQ-XGB routed, raw [tuned, win+path]                    17.165   14.739   14.581
+MQ-XGB routed + CQR [tuned, win+path]                   17.188   11.826    7.489
+MQ-XGB routed, raw [retuned, win+path]                  18.571   15.543   14.868
+MQ-XGB routed + CQR [retuned, win+path]                 17.478   12.565    8.370
+MQ-XGB routed + CQR [tuned], contains point             17.098   12.152    7.731
+MQ-XGB routed + CQR [tuned, win+path], contains point   17.165   11.826    7.489
 --- rel. width % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   26.635   36.527   70.656
-MQ-XGB routed, raw                     35.429   40.070   54.040
-MQ-LGBM routed, raw                    38.083   39.897   49.198
-MQ avg routed, raw                     36.756   39.984   51.619
-MQ-XGB routed + CQR                    28.044   40.148   83.344
-MQ avg routed + CQR                    28.930   40.107   78.785
-MQ avg (no routing), raw               36.679   39.924   51.578
-MQ-XGB routed, raw [tuned]             26.122   27.977   35.962
-MQ-LGBM routed, raw [tuned]            29.666   30.721   36.477
-MQ avg routed, raw [tuned]             27.894   29.349   36.219
-MQ-XGB routed + CQR [tuned]            27.065   36.685   76.778
-MQ avg routed + CQR [tuned]            28.337   37.469   71.814
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    26.635   36.527   70.656
+MQ-XGB routed, raw                                      35.429   40.070   54.040
+MQ-LGBM routed, raw                                     38.083   39.897   49.198
+MQ avg routed, raw                                      36.756   39.984   51.619
+MQ-XGB routed + CQR                                     28.044   40.148   83.344
+MQ avg routed + CQR                                     28.930   40.107   78.785
+MQ avg (no routing), raw                                36.679   39.924   51.578
+MQ-XGB routed, raw [tuned]                              26.122   27.977   35.962
+MQ-LGBM routed, raw [tuned]                             29.666   30.721   36.477
+MQ avg routed, raw [tuned]                              27.894   29.349   36.219
+MQ-XGB routed + CQR [tuned]                             27.065   36.685   76.778
+MQ avg routed + CQR [tuned]                             28.337   37.469   71.814
+MQ-XGB routed, raw [tuned, win+path]                    26.938   28.331   35.761
+MQ-XGB routed + CQR [tuned, win+path]                   26.913   36.497   77.072
+MQ-XGB routed, raw [retuned, win+path]                  26.029   27.352   34.645
+MQ-XGB routed + CQR [retuned, win+path]                 27.543   35.736   73.831
+MQ-XGB routed + CQR [tuned], contains point             27.077   36.685   76.912
+MQ-XGB routed + CQR [tuned, win+path], contains point   26.920   36.499   77.161
 
 ===== Dec-Apr, holiday =====
 --- MASE7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    1.140    0.988    1.942
-MQ-XGB routed, raw                      1.198    1.037    2.026
-MQ-LGBM routed, raw                     1.429    1.282    1.915
-MQ avg routed, raw                      1.284    1.074    1.822
-MQ-XGB routed + CQR                     1.198    1.037    2.026
-MQ avg routed + CQR                     1.284    1.074    1.822
-MQ avg (no routing), raw                1.284    1.074    1.822
-MQ-XGB routed, raw [tuned]              1.217    1.006    1.971
-MQ-LGBM routed, raw [tuned]             1.475    1.195    1.975
-MQ avg routed, raw [tuned]              1.320    1.068    1.929
-MQ-XGB routed + CQR [tuned]             1.217    1.006    1.971
-MQ avg routed + CQR [tuned]             1.320    1.068    1.929
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     1.140    0.988    1.942
+MQ-XGB routed, raw                                       1.198    1.037    2.026
+MQ-LGBM routed, raw                                      1.429    1.282    1.915
+MQ avg routed, raw                                       1.284    1.074    1.822
+MQ-XGB routed + CQR                                      1.198    1.037    2.026
+MQ avg routed + CQR                                      1.284    1.074    1.822
+MQ avg (no routing), raw                                 1.284    1.074    1.822
+MQ-XGB routed, raw [tuned]                               1.217    1.006    1.971
+MQ-LGBM routed, raw [tuned]                              1.475    1.195    1.975
+MQ avg routed, raw [tuned]                               1.320    1.068    1.929
+MQ-XGB routed + CQR [tuned]                              1.217    1.006    1.971
+MQ avg routed + CQR [tuned]                              1.320    1.068    1.929
+MQ-XGB routed, raw [tuned, win+path]                     1.220    1.014    1.845
+MQ-XGB routed + CQR [tuned, win+path]                    1.220    1.014    1.845
+MQ-XGB routed, raw [retuned, win+path]                   1.225    1.021    1.903
+MQ-XGB routed + CQR [retuned, win+path]                  1.225    1.021    1.903
+MQ-XGB routed + CQR [tuned], contains point              1.217    1.006    1.971
+MQ-XGB routed + CQR [tuned, win+path], contains point    1.220    1.014    1.845
 --- sWinkler7 ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical    5.588    4.457    9.009
-MQ-XGB routed, raw                      5.022    4.529    9.197
-MQ-LGBM routed, raw                     5.848    5.474    8.129
-MQ avg routed, raw                      5.269    4.749    8.290
-MQ-XGB routed + CQR                     5.284    4.640    9.643
-MQ avg routed + CQR                     5.543    4.882    9.073
-MQ avg (no routing), raw                5.269    4.749    8.290
-MQ-XGB routed, raw [tuned]              5.246    4.370    8.882
-MQ-LGBM routed, raw [tuned]             6.264    4.974    8.709
-MQ avg routed, raw [tuned]              5.634    4.540    8.429
-MQ-XGB routed + CQR [tuned]             5.528    4.592    9.286
-MQ avg routed + CQR [tuned]             5.918    4.721    8.733
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                     5.588    4.457    9.009
+MQ-XGB routed, raw                                       5.022    4.529    9.197
+MQ-LGBM routed, raw                                      5.848    5.474    8.129
+MQ avg routed, raw                                       5.269    4.749    8.290
+MQ-XGB routed + CQR                                      5.284    4.640    9.643
+MQ avg routed + CQR                                      5.543    4.882    9.073
+MQ avg (no routing), raw                                 5.269    4.749    8.290
+MQ-XGB routed, raw [tuned]                               5.246    4.370    8.882
+MQ-LGBM routed, raw [tuned]                              6.264    4.974    8.709
+MQ avg routed, raw [tuned]                               5.634    4.540    8.429
+MQ-XGB routed + CQR [tuned]                              5.528    4.592    9.286
+MQ avg routed + CQR [tuned]                              5.918    4.721    8.733
+MQ-XGB routed, raw [tuned, win+path]                     5.315    4.331    8.631
+MQ-XGB routed + CQR [tuned, win+path]                    5.545    4.446    9.066
+MQ-XGB routed, raw [retuned, win+path]                   5.382    4.393    8.922
+MQ-XGB routed + CQR [retuned, win+path]                  5.659    4.534    9.084
+MQ-XGB routed + CQR [tuned], contains point              5.522    4.577    9.240
+MQ-XGB routed + CQR [tuned, win+path], contains point    5.542    4.446    9.045
 --- coverage % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   44.706   53.462   58.333
-MQ-XGB routed, raw                     68.529   71.346   55.370
-MQ-LGBM routed, raw                    61.618   64.231   57.407
-MQ avg routed, raw                     66.324   68.846   60.185
-MQ-XGB routed + CQR                    59.853   68.654   70.370
-MQ avg routed + CQR                    56.324   66.731   70.556
-MQ avg (no routing), raw               66.324   68.846   60.185
-MQ-XGB routed, raw [tuned]             53.235   58.269   45.741
-MQ-LGBM routed, raw [tuned]            53.382   57.308   41.296
-MQ avg routed, raw [tuned]             53.971   60.000   45.741
-MQ-XGB routed + CQR [tuned]            53.529   63.654   62.593
-MQ avg routed + CQR [tuned]            53.676   63.269   62.963
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    44.706   53.462   58.333
+MQ-XGB routed, raw                                      68.529   71.346   55.370
+MQ-LGBM routed, raw                                     61.618   64.231   57.407
+MQ avg routed, raw                                      66.324   68.846   60.185
+MQ-XGB routed + CQR                                     59.853   68.654   70.370
+MQ avg routed + CQR                                     56.324   66.731   70.556
+MQ avg (no routing), raw                                66.324   68.846   60.185
+MQ-XGB routed, raw [tuned]                              53.235   58.269   45.741
+MQ-LGBM routed, raw [tuned]                             53.382   57.308   41.296
+MQ avg routed, raw [tuned]                              53.971   60.000   45.741
+MQ-XGB routed + CQR [tuned]                             53.529   63.654   62.593
+MQ avg routed + CQR [tuned]                             53.676   63.269   62.963
+MQ-XGB routed, raw [tuned, win+path]                    57.353   59.808   47.037
+MQ-XGB routed + CQR [tuned, win+path]                   54.265   65.577   67.222
+MQ-XGB routed, raw [retuned, win+path]                  52.647   58.654   45.000
+MQ-XGB routed + CQR [retuned, win+path]                 52.647   63.846   64.259
+MQ-XGB routed + CQR [tuned], contains point             53.529   63.846   63.148
+MQ-XGB routed + CQR [tuned, win+path], contains point   54.265   65.577   67.222
 --- below % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   33.088   27.115   29.259
-MQ-XGB routed, raw                     17.059   14.808   34.815
-MQ-LGBM routed, raw                    20.441   23.077   28.889
-MQ avg routed, raw                     19.118   19.423   30.000
-MQ-XGB routed + CQR                    21.912   17.692   22.593
-MQ avg routed + CQR                    23.971   21.154   23.704
-MQ avg (no routing), raw               19.118   19.423   30.000
-MQ-XGB routed, raw [tuned]             26.471   24.808   37.222
-MQ-LGBM routed, raw [tuned]            26.176   24.231   34.444
-MQ avg routed, raw [tuned]             26.176   24.231   35.741
-MQ-XGB routed + CQR [tuned]            27.941   22.500   28.519
-MQ avg routed + CQR [tuned]            27.206   23.269   26.667
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    33.088   27.115   29.259
+MQ-XGB routed, raw                                      17.059   14.808   34.815
+MQ-LGBM routed, raw                                     20.441   23.077   28.889
+MQ avg routed, raw                                      19.118   19.423   30.000
+MQ-XGB routed + CQR                                     21.912   17.692   22.593
+MQ avg routed + CQR                                     23.971   21.154   23.704
+MQ avg (no routing), raw                                19.118   19.423   30.000
+MQ-XGB routed, raw [tuned]                              26.471   24.808   37.222
+MQ-LGBM routed, raw [tuned]                             26.176   24.231   34.444
+MQ avg routed, raw [tuned]                              26.176   24.231   35.741
+MQ-XGB routed + CQR [tuned]                             27.941   22.500   28.519
+MQ avg routed + CQR [tuned]                             27.206   23.269   26.667
+MQ-XGB routed, raw [tuned, win+path]                    25.294   23.269   37.037
+MQ-XGB routed + CQR [tuned, win+path]                   27.647   21.731   25.000
+MQ-XGB routed, raw [retuned, win+path]                  27.500   24.808   39.444
+MQ-XGB routed + CQR [retuned, win+path]                 28.088   23.269   27.037
+MQ-XGB routed + CQR [tuned], contains point             27.941   22.500   27.963
+MQ-XGB routed + CQR [tuned, win+path], contains point   27.647   21.731   25.000
 --- above % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   22.206   19.423   12.407
-MQ-XGB routed, raw                     14.412   13.846    9.815
-MQ-LGBM routed, raw                    17.941   12.692   13.704
-MQ avg routed, raw                     14.559   11.731    9.815
-MQ-XGB routed + CQR                    18.235   13.654    7.037
-MQ avg routed + CQR                    19.706   12.115    5.741
-MQ avg (no routing), raw               14.559   11.731    9.815
-MQ-XGB routed, raw [tuned]             20.294   16.923   17.037
-MQ-LGBM routed, raw [tuned]            20.441   18.462   24.259
-MQ avg routed, raw [tuned]             19.853   15.769   18.519
-MQ-XGB routed + CQR [tuned]            18.529   13.846    8.889
-MQ avg routed + CQR [tuned]            19.118   13.462   10.370
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    22.206   19.423   12.407
+MQ-XGB routed, raw                                      14.412   13.846    9.815
+MQ-LGBM routed, raw                                     17.941   12.692   13.704
+MQ avg routed, raw                                      14.559   11.731    9.815
+MQ-XGB routed + CQR                                     18.235   13.654    7.037
+MQ avg routed + CQR                                     19.706   12.115    5.741
+MQ avg (no routing), raw                                14.559   11.731    9.815
+MQ-XGB routed, raw [tuned]                              20.294   16.923   17.037
+MQ-LGBM routed, raw [tuned]                             20.441   18.462   24.259
+MQ avg routed, raw [tuned]                              19.853   15.769   18.519
+MQ-XGB routed + CQR [tuned]                             18.529   13.846    8.889
+MQ avg routed + CQR [tuned]                             19.118   13.462   10.370
+MQ-XGB routed, raw [tuned, win+path]                    17.353   16.923   15.926
+MQ-XGB routed + CQR [tuned, win+path]                   18.088   12.692    7.778
+MQ-XGB routed, raw [retuned, win+path]                  19.853   16.538   15.556
+MQ-XGB routed + CQR [retuned, win+path]                 19.265   12.885    8.704
+MQ-XGB routed + CQR [tuned], contains point             18.529   13.654    8.889
+MQ-XGB routed + CQR [tuned, win+path], contains point   18.088   12.692    7.778
 --- rel. width % ---
-season                                2025-26  2024-25  2023-24
-run                                                            
-Current pipeline (point) + empirical   26.868   33.851   63.183
-MQ-XGB routed, raw                     60.911   61.764   65.096
-MQ-LGBM routed, raw                    63.912   67.398   59.983
-MQ avg routed, raw                     62.412   64.581   62.540
-MQ-XGB routed + CQR                    52.137   61.728   90.402
-MQ avg routed + CQR                    52.904   64.702   87.290
-MQ avg (no routing), raw               62.412   64.581   62.540
-MQ-XGB routed, raw [tuned]             42.100   43.008   43.300
-MQ-LGBM routed, raw [tuned]            50.911   47.731   41.574
-MQ avg routed, raw [tuned]             46.505   45.369   42.437
-MQ-XGB routed + CQR [tuned]            42.316   51.477   78.683
-MQ avg routed + CQR [tuned]            45.925   52.589   73.162
+season                                                 2025-26  2024-25  2023-24
+run                                                                             
+Current pipeline (point) + empirical                    26.868   33.851   63.183
+MQ-XGB routed, raw                                      60.911   61.764   65.096
+MQ-LGBM routed, raw                                     63.912   67.398   59.983
+MQ avg routed, raw                                      62.412   64.581   62.540
+MQ-XGB routed + CQR                                     52.137   61.728   90.402
+MQ avg routed + CQR                                     52.904   64.702   87.290
+MQ avg (no routing), raw                                62.412   64.581   62.540
+MQ-XGB routed, raw [tuned]                              42.100   43.008   43.300
+MQ-LGBM routed, raw [tuned]                             50.911   47.731   41.574
+MQ avg routed, raw [tuned]                              46.505   45.369   42.437
+MQ-XGB routed + CQR [tuned]                             42.316   51.477   78.683
+MQ avg routed + CQR [tuned]                             45.925   52.589   73.162
+MQ-XGB routed, raw [tuned, win+path]                    44.382   44.554   45.041
+MQ-XGB routed + CQR [tuned, win+path]                   43.766   52.896   81.896
+MQ-XGB routed, raw [retuned, win+path]                  42.161   42.657   43.166
+MQ-XGB routed + CQR [retuned, win+path]                 42.897   50.999   77.174
+MQ-XGB routed + CQR [tuned], contains point             42.328   51.595   78.837
+MQ-XGB routed + CQR [tuned, win+path], contains point   43.771   52.896   81.974
 
 ===== 2025-26, Dec-Apr, by horizon =====
    Current pipeline (point) + empirical                      MQ avg routed, raw                      MQ avg routed + CQR                      MQ avg routed, raw [tuned]                      MQ avg routed + CQR [tuned]                     
@@ -441,13 +589,25 @@ Shenzhen Bay | Other                                                     0.738  
 2025-26  MQ avg routed + CQR                      2025-12-13
 2025-26  MQ-XGB routed + CQR [tuned]              2025-12-13
 2025-26  MQ avg routed + CQR [tuned]              2025-12-13
+2025-26  MQ-XGB routed + CQR [tuned, win+path]    2025-12-13
+2025-26  MQ-XGB routed + CQR [retuned, win+path]  2025-12-13
+2025-26  MQ-XGB routed + CQR [tuned], contains point 2025-12-13
+2025-26  MQ-XGB routed + CQR [tuned, win+path], contains point 2025-12-13
 2024-25  Current pipeline (point) + empirical     2024-12-14
 2024-25  MQ-XGB routed + CQR                      2024-12-14
 2024-25  MQ avg routed + CQR                      2024-12-14
 2024-25  MQ-XGB routed + CQR [tuned]              2024-12-14
 2024-25  MQ avg routed + CQR [tuned]              2024-12-14
+2024-25  MQ-XGB routed + CQR [tuned, win+path]    2024-12-14
+2024-25  MQ-XGB routed + CQR [retuned, win+path]  2024-12-14
+2024-25  MQ-XGB routed + CQR [tuned], contains point 2024-12-14
+2024-25  MQ-XGB routed + CQR [tuned, win+path], contains point 2024-12-14
 2023-24  Current pipeline (point) + empirical     2023-12-16
 2023-24  MQ-XGB routed + CQR                      2023-12-16
 2023-24  MQ avg routed + CQR                      2023-12-16
 2023-24  MQ-XGB routed + CQR [tuned]              2023-12-16
 2023-24  MQ avg routed + CQR [tuned]              2023-12-16
+2023-24  MQ-XGB routed + CQR [tuned, win+path]    2023-12-16
+2023-24  MQ-XGB routed + CQR [retuned, win+path]  2023-12-16
+2023-24  MQ-XGB routed + CQR [tuned], contains point 2023-12-16
+2023-24  MQ-XGB routed + CQR [tuned, win+path], contains point 2023-12-16

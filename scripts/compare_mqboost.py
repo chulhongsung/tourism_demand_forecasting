@@ -12,6 +12,9 @@ Interval forecasts, central 70% interval (alpha = 0.3; tfc.metrics):
   lower and upper ends are shifted on the log scale by the empirical 85% quantile of
   log1p(q15) - log1p(y) and log1p(y) - log1p(q85) over earlier scored rows of the same horizon
   whose target day is <= T (so known at T). No shift while fewer than MIN_CAL rows exist.
+- '..., contains point': the CQR interval widened where needed to contain the current pipeline's
+  point forecast, as in scripts/forecast.py. '[tuned, win+path]' is the forecast.py setting: MQ-XGB
+  with the earlier tuned hyperparameters and the ordered calendar features on the plain model.
 - 'Point + empirical': reference interval around the current pipeline's point forecast, from the
   15% / 85% quantiles of past log errors log1p(y) - log1p(point), same horizon, same rolling rule.
 
@@ -110,6 +113,14 @@ def empirical(p: pd.DataFrame) -> pd.DataFrame:
     return p
 
 
+def contain_point(p: pd.DataFrame, point: pd.DataFrame) -> pd.DataFrame:
+    """Widen [q15, q85] where needed so it contains the point forecast (point['xgb'])."""
+    p = p.copy()
+    pt = point["xgb"].reindex(p.index)
+    p["q15"], p["q85"] = np.minimum(p["q15"], pt), np.maximum(p["q85"], pt)
+    return p
+
+
 def season_runs(prefix):
     get = lambda tag: load(prefix + tag if tag else prefix.rstrip("_"))
     # current pipeline: tuned hyperparameters, ordered calendar features on the plain models
@@ -140,6 +151,20 @@ def season_runs(prefix):
             runs["MQ avg (no routing), raw"] = average(get("mq_xgb"), get("mq_lgbm"), Q).reindex(idx)
         point_all.update({f"MQ avg routed (q50){label}": mq, f"MQ-XGB routed (q50){label}": mq_x,
                           f"MQ-LGBM routed (q50){label}": mq_l})
+    # MQ-XGB with the ordered calendar features on the plain model (validate_mqboost --cal-window 3
+    # --cal-path): earlier tuned hyperparameters ('tuned') or re-tuned with the features ('retuned')
+    for v, label in [("_winpath_prevhp", " [tuned, win+path]"), ("_winpath_tuned", " [retuned, win+path]")]:
+        if not Path(f"reports/validation_predictions_{prefix}mq_xgb{v}.csv").exists():
+            continue
+        mq_x = route(get(f"mq_xgb{v}"), get("mq_xgb_canton_other_tuned"), Q)
+        runs[f"MQ-XGB routed, raw{label}"] = mq_x.reindex(idx)
+        runs[f"MQ-XGB routed + CQR{label}"] = conformalise(mq_x).reindex(idx)
+        point_all[f"MQ-XGB routed (q50){label}"] = mq_x
+    # forecast.py: the interval is widened where needed to contain the point forecast
+    for label in [" [tuned]", " [tuned, win+path]"]:
+        if f"MQ-XGB routed + CQR{label}" in runs:
+            runs[f"MQ-XGB routed + CQR{label}, contains point"] = contain_point(
+                runs[f"MQ-XGB routed + CQR{label}"], cur)
     point_all["Current pipeline (point)"] = cur.reindex(idx)
     point_all["Previous pipeline, untuned (point)"] = old.reindex(idx)
     runs = {"Current pipeline (point) + empirical": empirical(cur.reindex(idx)), **runs}
