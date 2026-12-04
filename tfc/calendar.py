@@ -1,5 +1,6 @@
 """Calendar features for Hong Kong inbound arrivals: Mainland China and Hong Kong holidays."""
 import datetime as dt
+from pathlib import Path
 
 import chinese_calendar as cc
 import holidays
@@ -216,4 +217,26 @@ def yearend_calendar(start, end) -> pd.DataFrame:
     rel[(rel < -7) | (rel > 15)] = np.nan
     cal["ye_day"] = rel
     cal["ye_week"] = ((rel >= 0) & (rel <= 8)).astype(int)
+    return cal
+
+
+# Recurring Hong Kong events (marathon, Sevens, International Races) and large concerts, from the
+# event survey shared on 2026-12-03 (source column = its event id). One feature per type: days
+# since the first event day, from -EV_PRE to (last day - first day) + EV_POST, else NaN.
+EVENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "external" / "events_recurring.csv"
+EVENT_TYPES = ["marathon", "sevens", "hkir", "concert"]
+EVENT_COLS = [f"ev_{t}_rel" for t in EVENT_TYPES]
+EV_PRE, EV_POST = 3, 2
+
+
+def event_calendar(start, end, path=EVENTS_PATH) -> pd.DataFrame:
+    idx = pd.date_range(pd.Timestamp(start), pd.Timestamp(end), freq="D")
+    ev = pd.read_csv(path, parse_dates=["start", "end"])
+    cal = pd.DataFrame(np.nan, index=idx, columns=EVENT_COLS)
+    for t in EVENT_TYPES:
+        col = f"ev_{t}_rel"
+        for _, e in ev[ev["type"] == t].iterrows():
+            lo, hi = e["start"] - pd.Timedelta(days=EV_PRE), e["end"] + pd.Timedelta(days=EV_POST)
+            days = (idx >= lo) & (idx <= hi)
+            cal.loc[days, col] = (idx[days] - e["start"]).days
     return cal

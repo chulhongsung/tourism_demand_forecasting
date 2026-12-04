@@ -19,7 +19,7 @@ import lightgbm as lgb
 import xgboost as xgb
 
 from tfc.data import load_wide
-from tfc.calendar import CANTON_COLS, CF_CAP, HK_BLOCK_COLS, YEAREND_COLS
+from tfc.calendar import CANTON_COLS, CF_CAP, EVENT_COLS, HK_BLOCK_COLS, YEAREND_COLS
 from tfc.features import ANALOG_FEATURES, FEATURES, build_panel, fourier_columns
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -75,11 +75,11 @@ def canton_other_only(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def feature_list(analog=False, analog_set="all", canton=False, fourier=0, yearend=False,
-                 hk_block=False) -> list:
+                 hk_block=False, events=False) -> list:
     analog_cols = ANALOG_FEATURES if analog_set == "all" else ["hol_key", "hol_uplift_mean"]
     return FEATURES + (analog_cols if analog else []) + (CANTON_COLS if canton else []) \
         + fourier_columns(fourier) + (YEAREND_COLS if yearend else []) \
-        + (HK_BLOCK_COLS if hk_block else [])
+        + (HK_BLOCK_COLS if hk_block else []) + (EVENT_COLS if events else [])
 
 
 def naive_scales(wide: pd.DataFrame, origin: pd.Timestamp) -> pd.DataFrame:
@@ -110,6 +110,9 @@ def main():
     ap.add_argument("--hk-block", action="store_true",
                     help="add Hong Kong long-block position / length and Mainland-overlap features "
                          "of the target day (tfc.calendar.HK_BLOCK_COLS)")
+    ap.add_argument("--events", action="store_true",
+                    help="add recurring event features of the target day (marathon, Sevens, HKIR, large "
+                         "concerts; tfc.calendar.event_calendar, data/external/events_recurring.csv)")
     ap.add_argument("--canton", action="store_true",
                     help="add Canton Fair calendar features of the target day (tfc.calendar.canton_calendar)")
     ap.add_argument("--canton-scope", default="all", choices=["all", "other"],
@@ -131,12 +134,12 @@ def main():
     wide = load_wide()
     panel = build_panel(wide, analog=args.analog, canton=args.canton, fourier=args.fourier,
                         yearend=args.yearend, hk_general=args.hk_general,
-                        hk_block=args.hk_block)
+                        hk_block=args.hk_block, events=args.events)
     if args.canton and args.canton_scope == "other":
         panel = canton_other_only(panel)
     global CAT_LEVELS, FEATURE_LIST
     FEATURE_LIST = feature_list(args.analog, args.analog_set, args.canton, args.fourier, args.yearend,
-                                args.hk_block)
+                                args.hk_block, args.events)
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 

@@ -1,0 +1,25 @@
+type,name,start,end,days,source
+marathon,Hong Kong Marathon,2023-02-12,2023-02-12,,E003
+marathon,Hong Kong Marathon,2024-01-21,2024-01-21,,E028
+marathon,Hong Kong Marathon,2025-02-09,2025-02-09,,E043
+marathon,Hong Kong Marathon,2026-01-18,2026-01-18,,E062
+marathon,Hong Kong Marathon,2027-01-17,2027-01-17,,E104
+sevens,Hong Kong Sevens,2023-03-31,2023-04-02,,E007
+sevens,Hong Kong Sevens,2024-04-05,2024-04-07,,E035
+sevens,Hong Kong Sevens,2025-03-28,2025-03-30,,E045
+sevens,Hong Kong Sevens,2026-04-17,2026-04-19,,E069
+sevens,Hong Kong Sevens,2027-04-09,2027-04-11,,E110
+hkir,Hong Kong International Races,2023-12-10,2023-12-10,,E023
+hkir,Hong Kong International Races,2024-12-08,2024-12-08,,E041
+hkir,Hong Kong International Races,2025-12-14,2025-12-14,,E058
+hkir,Hong Kong International Races,2026-12-13,2026-12-13,,E079
+concert,BLACKPINK BORN PINK (AsiaWorld-Arena),2023-01-13,2023-01-15,,E001
+concert,ONE OK ROCK Luxury Disease (AsiaWorld-Arena),2023-12-07,2023-12-08,,E022
+concert,KCON Hong Kong (AsiaWorld-Expo),2024-03-30,2024-03-31,,E034
+concert,Stray Kids dominATE (AsiaWorld-Expo),2025-01-18,2025-01-19,,E042
+concert,Coldplay Music Of The Spheres (Kai Tak Stadium),2025-04-08,2025-04-12,2025-04-08;2025-04-09;2025-04-11;2025-04-12,E046
+concert,SEVENTEEN NEW_ (Kai Tak Stadium),2025-09-27,2025-09-28,,E049
+concert,MAMA AWARDS (Kai Tak Stadium),2025-11-28,2025-11-29,,E055
+concert,BLACKPINK DEADLINE (Kai Tak Stadium),2026-01-24,2026-01-26,,E063
+concert,Aaron Kwok ICONIC MOMENT (Kai Tak Stadium),2026-12-31,2027-01-01,,E093
+concert,BTS ARIRANG (Kai Tak Stadium),2027-03-04,2027-03-07,2027-03-04;2027-03-06;2027-03-07,E095
