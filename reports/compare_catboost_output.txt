@@ -1,84 +1,124 @@
 === MASE (naive-7), Dec-Apr ===
-                    2025-26  2024-25  2023-24   mean
-Final: XGB+LGBM       0.663    0.813    1.495  0.990
-XGB, routed           0.681    0.823    1.526  1.010
-LGBM, routed          0.664    0.824    1.497  0.995
-CatBoost, routed      0.742    0.871    1.667  1.093
-CatBoost, unrouted    0.763    0.885    1.681  1.110
-XGB+CatBoost          0.692    0.827    1.556  1.025
-LGBM+CatBoost         0.687    0.828    1.539  1.018
-XGB+LGBM+CatBoost     0.675    0.817    1.518  1.003
+                     2025-26  2024-25  2023-24   mean
+Final: XGB+LGBM        0.663    0.813    1.495  0.990
+XGB, routed            0.681    0.823    1.526  1.010
+LGBM, routed           0.664    0.824    1.497  0.995
+Cat, routed            0.742    0.871    1.667  1.093
+Cat, unrouted          0.763    0.885    1.681  1.110
+XGB+Cat                0.692    0.827    1.556  1.025
+LGBM+Cat               0.687    0.828    1.539  1.018
+XGB+LGBM+Cat           0.675    0.817    1.518  1.003
+Cat tuned, routed      0.730    0.825    1.616  1.057
+Cat tuned, unrouted    0.748    0.838    1.635  1.074
+XGB+Cat tuned          0.688    0.807    1.538  1.011
+LGBM+Cat tuned         0.683    0.811    1.523  1.005
+XGB+LGBM+Cat tuned     0.673    0.806    1.510  0.996
 --- % vs final ---
-                    2025-26  2024-25  2023-24
-Final: XGB+LGBM         0.0      0.0      0.0
-XGB, routed             2.7      1.2      2.1
-LGBM, routed            0.1      1.4      0.1
-CatBoost, routed       11.9      7.1     11.5
-CatBoost, unrouted     15.1      8.8     12.5
-XGB+CatBoost            4.4      1.6      4.1
-LGBM+CatBoost           3.6      1.8      2.9
-XGB+LGBM+CatBoost       1.8      0.4      1.5
+                     2025-26  2024-25  2023-24
+Final: XGB+LGBM          0.0      0.0      0.0
+XGB, routed              2.7      1.2      2.1
+LGBM, routed             0.1      1.4      0.1
+Cat, routed             11.9      7.1     11.5
+Cat, unrouted           15.1      8.8     12.5
+XGB+Cat                  4.4      1.6      4.1
+LGBM+Cat                 3.6      1.8      2.9
+XGB+LGBM+Cat             1.8      0.4      1.5
+Cat tuned, routed       10.2      1.5      8.1
+Cat tuned, unrouted     12.9      3.1      9.3
+XGB+Cat tuned            3.8     -0.8      2.9
+LGBM+Cat tuned           3.0     -0.3      1.8
+XGB+LGBM+Cat tuned       1.6     -0.9      1.0
 
 === MASE (naive-7), Dec-Apr ordinary ===
-                    2025-26  2024-25  2023-24   mean
-Final: XGB+LGBM       0.618    0.792    1.469  0.960
-XGB, routed           0.635    0.808    1.502  0.981
-LGBM, routed          0.621    0.795    1.467  0.961
-CatBoost, routed      0.673    0.839    1.654  1.055
-CatBoost, unrouted    0.694    0.853    1.668  1.072
-XGB+CatBoost          0.635    0.804    1.541  0.993
-LGBM+CatBoost         0.632    0.799    1.526  0.986
-XGB+LGBM+CatBoost     0.623    0.794    1.502  0.973
+                     2025-26  2024-25  2023-24   mean
+Final: XGB+LGBM        0.618    0.792    1.469  0.960
+XGB, routed            0.635    0.808    1.502  0.981
+LGBM, routed           0.621    0.795    1.467  0.961
+Cat, routed            0.673    0.839    1.654  1.055
+Cat, unrouted          0.694    0.853    1.668  1.072
+XGB+Cat                0.635    0.804    1.541  0.993
+LGBM+Cat               0.632    0.799    1.526  0.986
+XGB+LGBM+Cat           0.623    0.794    1.502  0.973
+Cat tuned, routed      0.664    0.787    1.594  1.015
+Cat tuned, unrouted    0.682    0.800    1.613  1.032
+XGB+Cat tuned          0.632    0.782    1.520  0.978
+LGBM+Cat tuned         0.629    0.778    1.505  0.971
+XGB+LGBM+Cat tuned     0.622    0.780    1.491  0.965
 --- % vs final ---
-                    2025-26  2024-25  2023-24
-Final: XGB+LGBM         0.0      0.0      0.0
-XGB, routed             2.7      1.9      2.2
-LGBM, routed            0.5      0.3     -0.1
-CatBoost, routed        8.8      5.9     12.6
-CatBoost, unrouted     12.3      7.7     13.6
-XGB+CatBoost            2.8      1.5      4.9
-LGBM+CatBoost           2.2      0.8      3.9
-XGB+LGBM+CatBoost       0.8      0.1      2.3
+                     2025-26  2024-25  2023-24
+Final: XGB+LGBM          0.0      0.0      0.0
+XGB, routed              2.7      1.9      2.2
+LGBM, routed             0.5      0.3     -0.1
+Cat, routed              8.8      5.9     12.6
+Cat, unrouted           12.3      7.7     13.6
+XGB+Cat                  2.8      1.5      4.9
+LGBM+Cat                 2.2      0.8      3.9
+XGB+LGBM+Cat             0.8      0.1      2.3
+Cat tuned, routed        7.4     -0.7      8.5
+Cat tuned, unrouted     10.4      0.9      9.8
+XGB+Cat tuned            2.3     -1.3      3.5
+LGBM+Cat tuned           1.7     -1.8      2.4
+XGB+LGBM+Cat tuned       0.7     -1.5      1.5
 
 === MASE (naive-7), Dec-Apr holiday ===
-                    2025-26  2024-25  2023-24   mean
-Final: XGB+LGBM       1.088    0.957    1.943  1.329
-XGB, routed           1.108    0.939    1.952  1.333
-LGBM, routed          1.089    1.019    1.978  1.362
-CatBoost, routed      1.340    1.128    1.772  1.413
-CatBoost, unrouted    1.340    1.128    1.772  1.413
-XGB+CatBoost          1.195    1.004    1.771  1.323
-LGBM+CatBoost         1.192    1.038    1.751  1.327
-XGB+LGBM+CatBoost     1.148    0.988    1.792  1.309
+                     2025-26  2024-25  2023-24   mean
+Final: XGB+LGBM        1.088    0.957    1.943  1.329
+XGB, routed            1.108    0.939    1.952  1.333
+LGBM, routed           1.089    1.019    1.978  1.362
+Cat, routed            1.340    1.128    1.772  1.413
+Cat, unrouted          1.340    1.128    1.772  1.413
+XGB+Cat                1.195    1.004    1.771  1.323
+LGBM+Cat               1.192    1.038    1.751  1.327
+XGB+LGBM+Cat           1.148    0.988    1.792  1.309
+Cat tuned, routed      1.351    1.119    1.857  1.442
+Cat tuned, unrouted    1.351    1.119    1.857  1.442
+XGB+Cat tuned          1.205    0.995    1.817  1.339
+LGBM+Cat tuned         1.202    1.037    1.816  1.352
+XGB+LGBM+Cat tuned     1.160    0.987    1.835  1.327
 --- % vs final ---
-                    2025-26  2024-25  2023-24
-Final: XGB+LGBM         0.0      0.0      0.0
-XGB, routed             1.8     -1.9      0.4
-LGBM, routed            0.1      6.4      1.8
-CatBoost, routed       23.1     17.9     -8.8
-CatBoost, unrouted     23.1     17.9     -8.8
-XGB+CatBoost            9.9      4.9     -8.9
-LGBM+CatBoost           9.6      8.5     -9.9
-XGB+LGBM+CatBoost       5.6      3.2     -7.8
+                     2025-26  2024-25  2023-24
+Final: XGB+LGBM          0.0      0.0      0.0
+XGB, routed              1.8     -1.9      0.4
+LGBM, routed             0.1      6.4      1.8
+Cat, routed             23.1     17.9     -8.8
+Cat, unrouted           23.1     17.9     -8.8
+XGB+Cat                  9.9      4.9     -8.9
+LGBM+Cat                 9.6      8.5     -9.9
+XGB+LGBM+Cat             5.6      3.2     -7.8
+Cat tuned, routed       24.2     16.9     -4.4
+Cat tuned, unrouted     24.2     16.9     -4.4
+XGB+Cat tuned           10.8      4.0     -6.5
+LGBM+Cat tuned          10.5      8.4     -6.6
+XGB+LGBM+Cat tuned       6.6      3.1     -5.6
 
 === MASE (naive-7), all days ===
-                    2025-26  2024-25  2023-24   mean
-Final: XGB+LGBM       0.657    0.836    1.517  1.003
-XGB, routed           0.668    0.844    1.548  1.020
-LGBM, routed          0.661    0.849    1.521  1.010
-CatBoost, routed      0.703    0.899    1.664  1.089
-CatBoost, unrouted    0.718    0.913    1.680  1.104
-XGB+CatBoost          0.668    0.851    1.565  1.028
-LGBM+CatBoost         0.666    0.854    1.548  1.023
-XGB+LGBM+CatBoost     0.659    0.841    1.532  1.011
+                     2025-26  2024-25  2023-24   mean
+Final: XGB+LGBM        0.657    0.836    1.517  1.003
+XGB, routed            0.668    0.844    1.548  1.020
+LGBM, routed           0.661    0.849    1.521  1.010
+Cat, routed            0.703    0.899    1.664  1.089
+Cat, unrouted          0.718    0.913    1.680  1.104
+XGB+Cat                0.668    0.851    1.565  1.028
+LGBM+Cat               0.666    0.854    1.548  1.023
+XGB+LGBM+Cat           0.659    0.841    1.532  1.011
+Cat tuned, routed      0.685    0.856    1.631  1.057
+Cat tuned, unrouted    0.697    0.868    1.649  1.071
+XGB+Cat tuned          0.660    0.832    1.556  1.016
+LGBM+Cat tuned         0.660    0.838    1.541  1.013
+XGB+LGBM+Cat tuned     0.655    0.831    1.529  1.005
 --- % vs final ---
-                    2025-26  2024-25  2023-24
-Final: XGB+LGBM         0.0      0.0      0.0
-XGB, routed             1.7      0.9      2.0
-LGBM, routed            0.7      1.6      0.2
-CatBoost, routed        7.1      7.5      9.6
-CatBoost, unrouted      9.3      9.2     10.7
-XGB+CatBoost            1.7      1.8      3.2
-LGBM+CatBoost           1.5      2.1      2.0
-XGB+LGBM+CatBoost       0.3      0.6      1.0
+                     2025-26  2024-25  2023-24
+Final: XGB+LGBM          0.0      0.0      0.0
+XGB, routed              1.7      0.9      2.0
+LGBM, routed             0.7      1.6      0.2
+Cat, routed              7.1      7.5      9.6
+Cat, unrouted            9.3      9.2     10.7
+XGB+Cat                  1.7      1.8      3.2
+LGBM+Cat                 1.5      2.1      2.0
+XGB+LGBM+Cat             0.3      0.6      1.0
+Cat tuned, routed        4.4      2.4      7.5
+Cat tuned, unrouted      6.1      3.8      8.6
+XGB+Cat tuned            0.5     -0.4      2.5
+LGBM+Cat tuned           0.4      0.3      1.6
+XGB+LGBM+Cat tuned      -0.3     -0.6      0.8
 
