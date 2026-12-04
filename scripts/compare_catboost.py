@@ -1,6 +1,6 @@
 """CatBoost in the final point pipeline: three seasons, from the saved validation predictions.
 
-The CatBoost runs use the final feature set (--cal-window 3 --cal-path):
+The CatBoost runs (hand-set and tuned with --params reports/tuning/cat_best_params.json) use the final feature set (--cal-window 3 --cal-path):
     python -m scripts.validate_xgb --model cat --cal-window 3 --cal-path --tag cat_winpath
     (and --last-origin 2025-04-26 / 2024-04-27 --folds 23 with the s2425_ / s2324_ prefixes)
 No CatBoost Canton model was trained (one fit takes ~6 min on 4 cores). On XRL / Shenzhen Bay
@@ -9,6 +9,8 @@ LightGBM Canton models, so every combination below routes those rows the same wa
 
 Run from the repository root:  python -m scripts.compare_catboost
 """
+from pathlib import Path
+
 import pandas as pd
 
 from tfc.calendar import canton_calendar
@@ -16,6 +18,8 @@ from tfc.calendar import canton_calendar
 SEASONS = {"2025-26": "", "2024-25": "s2425_", "2023-24": "s2324_"}
 ROUTED = ["Express Rail Link West Kowloon | Other", "Shenzhen Bay | Other"]
 KEY = ["origin", "target_date", "series"]
+# CatBoost runs: hand-set parameters, and the Optuna setting (reports/tuning/cat_best_params.json)
+CAT_RUNS = {"Cat": "cat_winpath", "Cat tuned": "cat_tuned_winpath"}
 
 
 def load(tag):
@@ -28,7 +32,7 @@ def season_preds(prefix):
     xgb = load(prefix + "tuned_winpath")
     idx = xgb.index
     get = lambda t: load(prefix + t)["xgb"].reindex(idx)
-    lgb, cat = get("lgbm_tuned_winpath"), get("cat_winpath")
+    lgb = get("lgbm_tuned_winpath")
     xgb_c, lgb_c = get("canton_other_tuned"), get("lgbm_canton_other_tuned")
     dates = idx.get_level_values("target_date")
     cf = canton_calendar(dates.min(), dates.max())
@@ -36,18 +40,20 @@ def season_preds(prefix):
         & idx.get_level_values("series").isin(ROUTED)
     X = xgb["xgb"].where(~routed, xgb_c)
     L = lgb.where(~routed, lgb_c)
-    C = cat.where(~routed, (xgb_c + lgb_c) / 2)
-    preds = pd.DataFrame({
-        "Final: XGB+LGBM": (X + L) / 2,
-        "XGB, routed": X,
-        "LGBM, routed": L,
-        "CatBoost, routed": C,
-        "CatBoost, unrouted": cat,
-        "XGB+CatBoost": (X + C) / 2,
-        "LGBM+CatBoost": (L + C) / 2,
-        "XGB+LGBM+CatBoost": (X + L + C) / 3,
-    }, index=idx)
-    return xgb, preds
+    cols = {"Final: XGB+LGBM": (X + L) / 2, "XGB, routed": X, "LGBM, routed": L}
+    for name, tag in CAT_RUNS.items():
+        if not Path(f"reports/validation_predictions_{prefix}{tag}.csv").exists():
+            continue
+        cat = get(tag)
+        C = cat.where(~routed, (xgb_c + lgb_c) / 2)
+        cols.update({
+            f"{name}, routed": C,
+            f"{name}, unrouted": cat,
+            f"XGB+{name}": (X + C) / 2,
+            f"LGBM+{name}": (L + C) / 2,
+            f"XGB+LGBM+{name}": (X + L + C) / 3,
+        })
+    return xgb, pd.DataFrame(cols, index=idx)
 
 
 def mase(base, preds, mask):
