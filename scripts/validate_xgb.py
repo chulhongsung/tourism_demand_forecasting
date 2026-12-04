@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import lightgbm as lgb
+from catboost import CatBoostRegressor
 import xgboost as xgb
 
 from tfc.data import load_wide
@@ -41,6 +42,12 @@ LGB_PARAMS = dict(
     colsample_bytree=0.7775931252049442, reg_lambda=0.019248989226851903, reg_alpha=2.040941288587876,
     n_jobs=4, random_state=0, verbose=-1,
 )
+# CatBoost: not tuned. Absolute-error loss like the other two; depth / learning rate set by hand.
+CAT_PARAMS = dict(
+    loss_function="MAE", iterations=2000, learning_rate=0.08, depth=8, l2_leaf_reg=3.0,
+    bootstrap_type="Bernoulli", subsample=0.7, rsm=1.0, border_count=254,
+    thread_count=4, random_seed=0, verbose=0, allow_writing_files=False,
+)
 MODEL = "xgb"
 CATEGORICAL = ["series_id", "cn_holiday_code", "dow"]
 FEATURE_LIST = list(FEATURES)
@@ -49,6 +56,10 @@ SCORED = range(2, 16)
 
 def design(frame: pd.DataFrame) -> pd.DataFrame:
     x = frame[FEATURE_LIST].copy()
+    if MODEL == "cat":  # CatBoost wants plain string categories
+        for c in CATEGORICAL:
+            x[c] = x[c].astype(str)
+        return x
     for c in CATEGORICAL:
         x[c] = pd.Categorical(x[c], categories=CAT_LEVELS[c])
     return x
@@ -62,8 +73,12 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
     # from the calendar, so keep it out of training. It stays in the evaluation.
     closure = (train["y"] == 0) & (np.expm1(train["level"]) > 20)
     train = train[~closure]
-    model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
     weight = np.where((train["cn_long_block"] == 1) | (train["hk_holiday"] == 1), holiday_weight, 1.0)
+    if MODEL == "cat":
+        model = CatBoostRegressor(**CAT_PARAMS, cat_features=CATEGORICAL)
+        model.fit(design(train), train["resid"], sample_weight=weight)
+        return model
+    model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
     model.fit(design(train), train["resid"], sample_weight=weight)
     return model
 
@@ -106,7 +121,8 @@ def main():
     ap.add_argument("--analog", action="store_true",
                     help="add last year's uplift on the matching holiday day (tfc.features.holiday_analogs)")
     ap.add_argument("--seed", type=int, default=0, help="random_state (row / column subsampling)")
-    ap.add_argument("--model", default="xgb", choices=["xgb", "lgbm"], help="XGBoost or LightGBM")
+    ap.add_argument("--model", default="xgb", choices=["xgb", "lgbm", "cat"],
+                    help="XGBoost, LightGBM or CatBoost")
     ap.add_argument("--fourier", type=int, default=0,
                     help="number of annual and weekly Fourier harmonics of the target day (0 = none)")
     ap.add_argument("--yearend", action="store_true",
@@ -134,11 +150,11 @@ def main():
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
     if args.params:
-        target = PARAMS if args.model == "xgb" else LGB_PARAMS
+        target = {"xgb": PARAMS, "lgbm": LGB_PARAMS, "cat": CAT_PARAMS}[args.model]
         target.clear()
         target.update(json.loads(Path(args.params).read_text()))
     set_seed(args.seed)
-    PARAMS["random_state"] = LGB_PARAMS["random_state"] = args.seed
+    PARAMS["random_state"] = LGB_PARAMS["random_state"] = CAT_PARAMS["random_seed"] = args.seed
     global MODEL
     MODEL = args.model
     suffix = f"_{args.tag}" if args.tag else ""
