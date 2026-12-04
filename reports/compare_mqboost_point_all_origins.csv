@@ -1,22 +1,26 @@
 season,subset,run,MASE7
-2025-26,all days,Current pipeline (point),0.6568116987507293
-2025-26,Dec-Apr,Current pipeline (point),0.6628613142149906
+2025-26,all days,Current pipeline (point),0.6568116987507292
+2025-26,Dec-Apr,Current pipeline (point),0.6628613142149905
 2025-26,all days,MQ avg routed (q50),0.6875613067796258
 2025-26,Dec-Apr,MQ avg routed (q50),0.7060529735070206
-2025-26,all days,MQ-XGB routed (q50),0.6655721641304961
+2025-26,all days,MQ-XGB routed (q50),0.6655721641304962
 2025-26,Dec-Apr,MQ-XGB routed (q50),0.6814395105598702
 2025-26,all days,MQ-LGBM routed (q50),0.7465569617362832
 2025-26,Dec-Apr,MQ-LGBM routed (q50),0.7775097950638894
 2025-26,all days,MQ avg routed (q50) [tuned],0.6973906349326303
 2025-26,Dec-Apr,MQ avg routed (q50) [tuned],0.723099683685551
 2025-26,all days,MQ-XGB routed (q50) [tuned],0.6705471435236855
-2025-26,Dec-Apr,MQ-XGB routed (q50) [tuned],0.6904555298715627
+2025-26,Dec-Apr,MQ-XGB routed (q50) [tuned],0.6904555298715628
 2025-26,all days,MQ-LGBM routed (q50) [tuned],0.752275300806416
 2025-26,Dec-Apr,MQ-LGBM routed (q50) [tuned],0.790004074495674
+2025-26,all days,"MQ-XGB routed (q50) [tuned, win+path]",0.6644356043811297
+2025-26,Dec-Apr,"MQ-XGB routed (q50) [tuned, win+path]",0.6860614432762173
+2025-26,all days,"MQ-XGB routed (q50) [retuned, win+path]",0.6691374923895643
+2025-26,Dec-Apr,"MQ-XGB routed (q50) [retuned, win+path]",0.6940668614642762
 2025-26,all days,"Previous pipeline, untuned (point)",0.6789672088441033
 2025-26,Dec-Apr,"Previous pipeline, untuned (point)",0.6934872028778175
 2024-25,all days,Current pipeline (point),0.8360510166807632
-2024-25,Dec-Apr,Current pipeline (point),0.8133791636400186
+2024-25,Dec-Apr,Current pipeline (point),0.8133791636400187
 2024-25,all days,MQ avg routed (q50),0.8688425107981703
 2024-25,Dec-Apr,MQ avg routed (q50),0.8391863907041973
 2024-25,all days,MQ-XGB routed (q50),0.8331371212660151
@@ -24,19 +28,23 @@ season,subset,run,MASE7
 2024-25,all days,MQ-LGBM routed (q50),0.9641395745965814
 2024-25,Dec-Apr,MQ-LGBM routed (q50),0.934536356902837
 2024-25,all days,MQ avg routed (q50) [tuned],0.8840685895112497
-2024-25,Dec-Apr,MQ avg routed (q50) [tuned],0.8535435691119023
+2024-25,Dec-Apr,MQ avg routed (q50) [tuned],0.8535435691119022
 2024-25,all days,MQ-XGB routed (q50) [tuned],0.8418499872435766
 2024-25,Dec-Apr,MQ-XGB routed (q50) [tuned],0.8156568715169771
-2024-25,all days,MQ-LGBM routed (q50) [tuned],0.9543243354409999
+2024-25,all days,MQ-LGBM routed (q50) [tuned],0.954324335441
 2024-25,Dec-Apr,MQ-LGBM routed (q50) [tuned],0.919862297765457
+2024-25,all days,"MQ-XGB routed (q50) [tuned, win+path]",0.8475674599532622
+2024-25,Dec-Apr,"MQ-XGB routed (q50) [tuned, win+path]",0.8190590028770363
+2024-25,all days,"MQ-XGB routed (q50) [retuned, win+path]",0.8460982443422634
+2024-25,Dec-Apr,"MQ-XGB routed (q50) [retuned, win+path]",0.8169853336202813
 2024-25,all days,"Previous pipeline, untuned (point)",0.8389746501757515
-2024-25,Dec-Apr,"Previous pipeline, untuned (point)",0.8172037575739647
+2024-25,Dec-Apr,"Previous pipeline, untuned (point)",0.8172037575739648
 2023-24,all days,Current pipeline (point),1.5174667083579405
 2023-24,Dec-Apr,Current pipeline (point),1.4949814068646263
 2023-24,all days,MQ avg routed (q50),1.5490488549744008
 2023-24,Dec-Apr,MQ avg routed (q50),1.53624360552727
 2023-24,all days,MQ-XGB routed (q50),1.6118712086923146
-2023-24,Dec-Apr,MQ-XGB routed (q50),1.5960936624801638
+2023-24,Dec-Apr,MQ-XGB routed (q50),1.5960936624801636
 2023-24,all days,MQ-LGBM routed (q50),1.576993681007867
 2023-24,Dec-Apr,MQ-LGBM routed (q50),1.568295089636286
 2023-24,all days,MQ avg routed (q50) [tuned],1.5147066702179814
@@ -45,5 +53,9 @@ season,subset,run,MASE7
 2023-24,Dec-Apr,MQ-XGB routed (q50) [tuned],1.5334200669816092
 2023-24,all days,MQ-LGBM routed (q50) [tuned],1.5271889856807028
 2023-24,Dec-Apr,MQ-LGBM routed (q50) [tuned],1.5102064030282516
+2023-24,all days,"MQ-XGB routed (q50) [tuned, win+path]",1.5096274586459113
+2023-24,Dec-Apr,"MQ-XGB routed (q50) [tuned, win+path]",1.4952440875086244
+2023-24,all days,"MQ-XGB routed (q50) [retuned, win+path]",1.512372760583011
+2023-24,Dec-Apr,"MQ-XGB routed (q50) [retuned, win+path]",1.4944920334029081
 2023-24,all days,"Previous pipeline, untuned (point)",1.5173329558270616
 2023-24,Dec-Apr,"Previous pipeline, untuned (point)",1.4971638538103162
