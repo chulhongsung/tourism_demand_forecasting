@@ -1,4 +1,4 @@
-"""Optuna hyperparameter search for the global XGBoost / LightGBM models of scripts/validate_xgb.py.
+"""Optuna hyperparameter search for the global XGBoost / LightGBM / CatBoost models of scripts/validate_xgb.py.
 
 Objective: mean MASE (naive-7 scale, days 2-15) over weekly tuning origins, on the validation
 protocol (refit every 4 origins, one model per refit). The tuning origins are chosen so that no
@@ -14,6 +14,7 @@ The study is stored in reports/tuning/optuna_<model>.db and can be resumed by ru
 Run from the repository root:
     python -m scripts.tune_gbdt --model xgb --trials 40
     python -m scripts.tune_gbdt --model lgbm --trials 40
+    python -m scripts.tune_gbdt --model cat --trials 30
 Writes reports/tuning/<model>_trials.csv and reports/tuning/<model>_best_params.json (the full
 parameter dict, usable with validate_xgb --params).
 """
@@ -36,9 +37,29 @@ BLOCKS = [("2024-05-04", "2024-11-09"), ("2025-05-03", "2025-11-08")]
 RETRAIN_EVERY = 4
 FIXED_XGB = dict(objective="reg:absoluteerror", tree_method="hist", enable_categorical=True, n_jobs=4)
 FIXED_LGB = dict(objective="l1", subsample_freq=1, min_child_weight=5, n_jobs=4, verbose=-1)
+FIXED_CAT = dict(loss_function="MAE", bootstrap_type="Bernoulli", thread_count=4, verbose=0,
+                 allow_writing_files=False)
+
+
+def suggest_cat(trial):
+    # one_hot_max_size 2 = CatBoost's CPU default (target statistics / CTRs for the three categorical
+    # columns); 32 one-hot encodes all of them, about 3x faster per fit.
+    p = dict(
+        iterations=trial.suggest_int("iterations", 300, 2000, step=100),
+        learning_rate=trial.suggest_float("learning_rate", 0.02, 0.3, log=True),
+        depth=trial.suggest_int("depth", 4, 10),
+        l2_leaf_reg=trial.suggest_float("l2_leaf_reg", 0.1, 30.0, log=True),
+        subsample=trial.suggest_float("subsample", 0.5, 1.0),
+        rsm=trial.suggest_float("rsm", 0.4, 1.0),
+        random_strength=trial.suggest_float("random_strength", 0.1, 10.0, log=True),
+        one_hot_max_size=trial.suggest_categorical("one_hot_max_size", [2, 32]),
+    )
+    return {**FIXED_CAT, **p}
 
 
 def suggest(trial, model):
+    if model == "cat":
+        return suggest_cat(trial)
     p = dict(
         n_estimators=trial.suggest_int("n_estimators", 200, 1500, step=100),
         learning_rate=trial.suggest_float("learning_rate", 0.01, 0.2, log=True),
@@ -59,6 +80,9 @@ def suggest(trial, model):
 
 def current(model):
     """The current setting as a trial dict (search-space keys only; reg terms at library defaults)."""
+    if model == "cat":  # the hand-set validate_xgb.CAT_PARAMS
+        return dict(iterations=2000, learning_rate=0.08, depth=8, l2_leaf_reg=3.0, subsample=0.7, rsm=1.0,
+                    random_strength=1.0, one_hot_max_size=2)
     src = vx.PARAMS if model == "xgb" else vx.LGB_PARAMS
     keys = ["n_estimators", "learning_rate", "subsample", "colsample_bytree", "max_depth"]
     keys += ["min_child_weight"] if model == "xgb" else ["num_leaves", "min_child_samples"]
@@ -92,6 +116,8 @@ class Problem:
     def evaluate(self, params, trial=None):
         if self.model == "xgb":
             vx.PARAMS.clear(); vx.PARAMS.update(params, random_state=self.model_seed)
+        elif self.model == "cat":
+            vx.CAT_PARAMS.clear(); vx.CAT_PARAMS.update(params, random_seed=self.model_seed)
         else:
             vx.LGB_PARAMS.clear(); vx.LGB_PARAMS.update(params, random_state=self.model_seed)
         scores = []
@@ -110,7 +136,7 @@ class Problem:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="xgb", choices=["xgb", "lgbm"])
+    ap.add_argument("--model", default="xgb", choices=["xgb", "lgbm", "cat"])
     ap.add_argument("--trials", type=int, default=40, help="total trials in the study (resumes up to this)")
     ap.add_argument("--seed", type=int, default=0, help="TPE sampler seed")
     ap.add_argument("--model-seed", type=int, default=0, help="random_state of every model")
@@ -126,6 +152,8 @@ def main():
         pruner=optuna.pruners.MedianPruner(n_startup_trials=8, n_warmup_steps=3))
     if len(study.trials) == 0:
         study.enqueue_trial(current(args.model), user_attrs={"note": "current setting"})
+        if args.model == "cat":
+            study.enqueue_trial({**current("cat"), "one_hot_max_size": 32}, user_attrs={"note": "one-hot"})
     t0 = time.time()
 
     def objective(trial):
@@ -142,7 +170,8 @@ def main():
 
     df = study.trials_dataframe()
     df.to_csv(out / f"{args.model}_trials.csv", index=False)
-    best = {**(FIXED_XGB if args.model == "xgb" else FIXED_LGB), **study.best_params}
+    fixed = {"xgb": FIXED_XGB, "lgbm": FIXED_LGB, "cat": FIXED_CAT}[args.model]
+    best = {**fixed, **study.best_params}
     (out / f"{args.model}_best_params.json").write_text(json.dumps(best, indent=2))
     base = study.trials[0]
     print(f"\ncurrent setting (trial 0): {base.value:.4f}")
