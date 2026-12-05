@@ -16,7 +16,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import lightgbm as lgb
-from catboost import CatBoostRegressor
 import xgboost as xgb
 
 from tfc.data import load_wide
@@ -76,6 +75,7 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
     train = train[~closure]
     weight = np.where((train["cn_long_block"] == 1) | (train["hk_holiday"] == 1), holiday_weight, 1.0)
     if MODEL == "cat":
+        from catboost import CatBoostRegressor  # optional dependency, only for --model cat
         model = CatBoostRegressor(**CAT_PARAMS, cat_features=CATEGORICAL)
         model.fit(design(train), train["resid"], sample_weight=weight)
         return (model, train) if return_train else model
