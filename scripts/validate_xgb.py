@@ -21,6 +21,7 @@ import xgboost as xgb
 
 from tfc.data import load_wide
 from tfc.calendar import CANTON_COLS, CF_CAP, HK_BLOCK_COLS, YEAREND_COLS
+from tfc.ibug import IBUG
 from tfc.features import ANALOG_FEATURES, FEATURES, PATH_COLS, build_panel, fourier_columns, window_columns
 from tfc.seed import set_seed
 
@@ -65,7 +66,7 @@ def design(frame: pd.DataFrame) -> pd.DataFrame:
     return x
 
 
-def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_weight=1.0):
+def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_weight=1.0, return_train=False):
     train = panel[(panel["target_date"] <= origin) & panel["y"].notna()]
     if train_start is not None:  # drop early history (e.g. the 2023 post-reopening recovery)
         train = train[train["origin"] >= pd.Timestamp(train_start)]
@@ -80,7 +81,7 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
         return model
     model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
     model.fit(design(train), train["resid"], sample_weight=weight)
-    return model
+    return (model, train) if return_train else model
 
 
 def canton_other_only(panel: pd.DataFrame) -> pd.DataFrame:
@@ -147,6 +148,10 @@ def main():
     ap.add_argument("--params", default=None,
                     help="JSON file with the model's parameters (e.g. reports/tuning/xgb_best_params.json); "
                          "replaces PARAMS / LGB_PARAMS for the chosen --model, random_state from --seed")
+    ap.add_argument("--ibug", default="",
+                    help="comma-separated neighbour counts k: add IBUG neighbour statistics (tfc.ibug) "
+                         "of the training targets, e.g. 50,200,1000")
+    ap.add_argument("--ibug-trees", type=int, default=100, help="trees sampled for the IBUG affinity")
     ap.add_argument("--tag", default="", help="suffix for the output files in reports/")
     args = ap.parse_args()
     if args.params:
@@ -171,10 +176,13 @@ def main():
     CAT_LEVELS = {c: sorted(panel[c].unique()) for c in CATEGORICAL}
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 
+    ks = [int(k) for k in args.ibug.split(",")] if args.ibug else []
     rows, model, t0 = [], None, time.time()
     for i, origin in enumerate(origins):
         if model is None or i % args.retrain_every == 0:
-            model = fit(panel, origin, args.train_start, args.holiday_weight)
+            model, train = fit(panel, origin, args.train_start, args.holiday_weight, return_train=True)
+            if ks:
+                ibug = IBUG(model, design(train), train["resid"].values, args.ibug_trees, args.seed)
         test = panel[panel["origin"] == origin].copy()
         test["xgb"] = np.clip(np.expm1(test["base"] + model.predict(design(test))), 0, None)
         test["median4"] = np.expm1(test["base"])  # median of the last 4 same weekdays
@@ -182,8 +190,14 @@ def main():
         test["snaive"] = [last_week.loc[origin - pd.Timedelta(days=(-h) % 7), s]
                           for h, s in zip(test["h"], test["series"])]
         test = test.join(naive_scales(wide, origin), on="series")
+        extra = []
+        if ks:
+            st = ibug.stats(design(test), ks)
+            test = test.join(st)
+            test["log_center"] = np.log1p(test["xgb"])
+            extra = ["log_center", *st.columns]
         rows.append(test[["origin", "target_date", "series", "h", "y", "xgb", "median4", "snaive",
-                          "scale1", "scale7", "cn_long_block", "hk_holiday"]])
+                          "scale1", "scale7", "cn_long_block", "hk_holiday", *extra]])
         print(f"fold {i + 1:2d}/{len(origins)} origin {origin.date()}  {time.time() - t0:5.0f}s", flush=True)
 
     pred = pd.concat(rows, ignore_index=True)
