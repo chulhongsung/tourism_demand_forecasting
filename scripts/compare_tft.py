@@ -39,7 +39,8 @@ def mean_of(parts, cols):
     return p
 
 
-def season(prefix):
+def season(prefix, tags=None):
+    tags = TAGS if tags is None else tags
     runs, point_all = season_runs(prefix)
     ref = runs["Current pipeline (point) + empirical"]
     idx = ref.index
@@ -54,7 +55,7 @@ def season(prefix):
         "Final: MQ + IBUG k=50, CQR, contains point": contain_point(both.reindex(idx), cur),
     }
     ok = pd.Series(True, index=idx)
-    for tag, label in TAGS.items():
+    for tag, label in tags.items():
         tft = get(tag)
         tft_cqr = conformalise(tft)
         three = conformalise(mean_of([mq_raw, ib_raw, tft], Q))
@@ -73,19 +74,20 @@ def season(prefix):
     return {k: v[ok] for k, v in out.items()}, int((~ok).sum())
 
 
-def main():
+def main(tags=None, name="tft"):
+    """Score the runs of `tags` (validation tag -> label) and write reports/compare_<name>_*."""
     pd.set_option("display.width", 250)
     pd.set_option("display.max_colwidth", 60)
     table, lines = [], []
-    for name, prefix in SEASONS.items():
-        runs, dropped = season(prefix)
-        lines.append(f"{name}: rows without a TFT calibration set dropped: {dropped}")
+    for season_name, prefix in SEASONS.items():
+        runs, dropped = season(prefix, tags)
+        lines.append(f"{season_name}: rows without a calibration set dropped: {dropped}")
         for run, p in runs.items():
             s = add_scores(p)
             for mname, m in masks(p).items():
-                table.append({"season": name, "subset": mname, "run": run, **summarise(s[m]).to_dict()})
+                table.append({"season": season_name, "subset": mname, "run": run, **summarise(s[m]).to_dict()})
     res = pd.DataFrame(table)
-    res.to_csv("reports/compare_tft_summary.csv", index=False)
+    res.to_csv(f"reports/compare_{name}_summary.csv", index=False)
     order = list(runs)
     lines.append("")
     for subset in ["Dec-Apr", "Dec-Apr, ordinary", "Dec-Apr, holiday", "all days"]:
@@ -98,7 +100,7 @@ def main():
             lines.append(t.reindex(order).round(3).to_string())
         lines.append("")
     text = "\n".join(lines)
-    Path("reports/compare_tft_output.txt").write_text(text + "\n")
+    Path(f"reports/compare_{name}_output.txt").write_text(text + "\n")
     print(text)
 
 

@@ -13,3 +13,4 @@ torch
 scipy
 mqboost
 optuna
+chronos-forecasting
