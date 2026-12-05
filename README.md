@@ -249,6 +249,10 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | 이전 최종 (MQ-XGB) | 2.655 / 5.542 | 3.490 / 4.446 | 6.807 / 9.045 |
 | **최종 (MQ + IBUG)** | **2.616 / 5.221** | **3.456 / 4.406** | **6.271 / 8.818** |
 
+![세 시즌 12~4월 구간 검증: scaled Winkler와 커버리지](reports/figures/interval_results.png)
+
+그림은 네 구간(경험 구간, 이전 최종, IBUG만, 최종)의 scaled Winkler와 커버리지를 12~4월 전체와 연휴·공휴일로 나눠 보여줍니다(`scripts/plot_interval_results.py`).
+
 12~4월 구간 폭(점예측 대비 중앙값이 아니라 평균 상대 폭)은 최종 30.5%, 41.6%, 69.9%이고, 이전 최종은 29.5%, 38.6%, 77.9%, 경험 구간은 26.7%, 36.2%, 69.6%입니다.
 
 - **최종 방법은 세 시즌 모두 다른 방법보다 낫습니다.** 지금까지 시험한 구간 중 세 시즌 모두에서 이긴 것은 이 방법뿐입니다.
@@ -563,6 +567,7 @@ python -m scripts.compare_ibug
 | `scripts/validate_mqboost.py`, `tune_mqboost.py`, `compare_mqboost.py` | MQBoost 검증, 튜닝, 구간 비교 |
 | `scripts/compare_ibug.py` | IBUG 구간, MQ + IBUG 평균 비교 (`validate_xgb --ibug` 결과 사용) |
 | `scripts/plot_interval.py` | 시계열별 예측과 70% 구간 그림 |
+| `scripts/plot_interval_results.py` | 세 시즌 구간 검증 결과 그림 (`compare_ibug_summary.csv` 사용) |
 | `scripts/forecast.py` | 최종 점예측과 70% 구간 → `reports/forecasts/forecast_<기준일>.csv` |
 | `scripts/plot_forecast.py` | 예측 파일 그림 |
 | `scripts/plot_cal_window.py` | 순서형 달력 피처 그림 |
