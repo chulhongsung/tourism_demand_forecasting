@@ -108,6 +108,8 @@ def main():
                          "(refit every --retrain-every origins; 0 = zero-shot)")
     ap.add_argument("--finetune-mode", default="lora", choices=["lora", "full"])
     ap.add_argument("--finetune-lr", type=float, default=1e-5)
+    ap.add_argument("--finetune-batch", type=int, default=256,
+                    help="series per fine-tuning batch (targets + covariates, as in Chronos2Pipeline.fit)")
     ap.add_argument("--retrain-every", type=int, default=4)
     ap.add_argument("--tag", default="chronos")
     args = ap.parse_args()
@@ -127,7 +129,7 @@ def main():
             items = inputs_at(wide, origin, cov, args.context_start)
             pipe = base_pipe.fit(items, prediction_length=H, finetune_mode=args.finetune_mode,
                                  learning_rate=args.finetune_lr, num_steps=args.finetune_steps,
-                                 batch_size=32, output_dir=f"/tmp/chronos_ft_{args.tag}",
+                                 batch_size=args.finetune_batch, output_dir=f"/tmp/chronos_ft_{args.tag}",
                                  remove_printer_callback=True)
         q = forecast_quantiles(pipe, wide, origin, cov, args.context_start, args.batch_size,
                                not args.no_cross_learning)        # (S, H, 3)
