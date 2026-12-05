@@ -12,23 +12,28 @@
 2. Per model family, take the plain model's forecast, except for XRL West Kowloon | Other and
    Shenzhen Bay | Other on days in a Canton Fair window (7 days before a session to 6 days after
    its last phase), where the Canton model's forecast is used.
-3. The final forecast is the equal-weight average of the XGBoost and LightGBM results.
+3. The GBDT forecast ('gbdt') is the equal-weight average of the XGBoost and LightGBM results.
+4. Chronos-3 (scripts/validate_chronos.py; pretrained, zero-shot, nothing trained here) forecasts the
+   0.15 / 0.5 / 0.85 quantiles from the history up to T, with the calendar covariates (Canton Fair on
+   the Other series only). The final forecast is the equal-weight average of the GBDT forecast and
+   the Chronos-3 median (README, "Chronos 검증"). --chronos none gives the GBDT forecast only.
 
-70% prediction interval (README, "구간 예측 (70%)"): the average of two intervals, calibrated with CQR.
-4. MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json) for the
+70% prediction interval (README, "구간 예측 (70%)"): the average of three intervals, calibrated with CQR.
+a. MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json) for the
    0.15 / 0.5 / 0.85 quantiles, without and with Canton features, routed as in step 2. The plain
    MQBoost model gets the same ordered future-calendar features as the point models; the Canton
    model does not.
-5. IBUG (tfc.ibug) on each of the four point models: the k = --ibug-k (50) training rows sharing the
+b. IBUG (tfc.ibug) on each of the four point models: the k = --ibug-k (50) training rows sharing the
    most leaves with the forecast row (100 sampled trees); [q15, q85] = log1p(forecast) -/+ z * sd of
    their training targets. Routed as in step 2, then the XGBoost and LightGBM intervals averaged.
-6. Average the MQBoost and IBUG [q15, q85] (before calibration) and calibrate with CQR
-   (tfc.interval): per forecast day, shift each end on the log scale by the conformal 85% quantile
-   of past misses. The calibration rows are the same average built from saved validation
-   predictions (--calibration for MQBoost, --ibug-calibration for IBUG; same models, features and
-   routing) with target days on or before T, from the last --cal-weeks weeks of origins.
-   --ibug-k 0 gives the earlier MQBoost-only interval (MQBoost calibration only).
-7. The interval is widened where needed so it contains the point forecast.
+c. Chronos-3 [q15, q85] from step 4.
+d. Average the three [q15, q85] (before calibration) and calibrate with CQR (tfc.interval): per
+   forecast day, shift each end on the log scale by the conformal 85% quantile of past misses. The
+   calibration rows are the same average built from saved validation predictions (--calibration
+   for MQBoost, --ibug-calibration for IBUG, --chronos-calibration for Chronos-3; same models,
+   features and routing) with target days on or before T, from the last --cal-weeks weeks of origins.
+   --chronos none averages MQBoost and IBUG only, and --ibug-k 0 leaves IBUG out.
+e. The interval is widened where needed so it contains the point forecast.
 
 Forecasts cover T+1 .. T+15 for all 20 series (the competition scores days 2-15).
 
@@ -46,6 +51,10 @@ and the IBUG runs (four, tags ibug_xgb, ibug_xgb_canton_other, ibug_lgbm, ibug_l
     python -m scripts.validate_xgb --model xgb --cal-window 3 --cal-path --ibug 50,200,1000 \
         --last-origin 2027-01-09 --folds 60 --tag ibug_xgb
     (--model lgbm for LightGBM; --canton --canton-scope other instead of --cal-window 3 --cal-path)
+and the Chronos-3 run:
+    python -m scripts.validate_chronos --model chronos-3 --covariates calendar --last-origin 2027-01-09 \
+        --folds 60 --tag chronos3_cov
+Chronos-3 runs on the GPU if there is one; on a CPU it takes longer (the model has 0.5B parameters).
 """
 import argparse
 import json
@@ -137,15 +146,24 @@ def ibug_validation(paths, k):
     return (parts[0] + parts[1].reindex(parts[0].index)) / 2
 
 
-def calibration_shifts(mq_paths, ibug_paths, ibug_k, origin, weeks):
+def calibration_shifts(mq_paths, ibug_paths, ibug_k, origin, weeks, chronos_path=None):
     """CQR shifts per forecast day from saved validation predictions, built like the forecast:
-    routed MQBoost [q15, q85], averaged with the IBUG interval when ibug_paths are given."""
+    routed MQBoost [q15, q85], averaged with the IBUG interval when ibug_paths are given and with
+    the Chronos-3 interval when chronos_path is given."""
     cal = read_routed(*mq_paths, ["q15", "q50", "q85"])
+    parts = []
     if ibug_paths:
-        ib = ibug_validation(ibug_paths, ibug_k).reindex(cal.index)
-        cal = cal[ib["q15"].notna()]
-        ib = ib.loc[cal.index]
-        cal["q15"], cal["q85"] = (cal["q15"] + ib["q15"]) / 2, (cal["q85"] + ib["q85"]) / 2
+        parts.append(ibug_validation(ibug_paths, ibug_k))
+    if chronos_path:
+        ch = pd.read_csv(chronos_path, parse_dates=["origin", "target_date"]).set_index(KEY).sort_index()
+        parts.append(ch[["q15", "q85"]])
+    if parts:
+        parts = [x.reindex(cal.index) for x in parts]
+        keep = np.logical_and.reduce([x["q15"].notna().values for x in parts])
+        cal, parts = cal[keep], [x[keep] for x in parts]
+        n = 1 + len(parts)
+        cal["q15"] = (cal["q15"] + sum(x["q15"] for x in parts)) / n
+        cal["q85"] = (cal["q85"] + sum(x["q85"] for x in parts)) / n
     cal = cal.reset_index()
     cal = cal[cal["h"].between(2, 15) & cal["y"].notna() & (cal["target_date"] <= origin)
               & (cal["origin"] > origin - pd.Timedelta(weeks=weeks))]
@@ -176,7 +194,8 @@ def main():
                     help="leave out the origin-to-target / after-target calendar counts of the plain models")
     ap.add_argument("--xgb-params", default=None, help="JSON file replacing validate_xgb.PARAMS")
     ap.add_argument("--lgbm-params", default=None, help="JSON file replacing validate_xgb.LGB_PARAMS")
-    ap.add_argument("--no-interval", action="store_true", help="point forecast only (skip MQBoost and IBUG)")
+    ap.add_argument("--no-interval", action="store_true",
+                    help="point forecast only (skip MQBoost and IBUG; Chronos-3 still gives its median)")
     ap.add_argument("--ibug-k", type=int, default=50,
                     help="IBUG neighbours; the interval averages MQBoost and IBUG (0 = MQBoost only)")
     ap.add_argument("--ibug-calibration", nargs=4, metavar=("XGB", "XGB_CANTON", "LGBM", "LGBM_CANTON"),
@@ -185,6 +204,11 @@ def main():
                              "reports/validation_predictions_ibug_lgbm.csv",
                              "reports/validation_predictions_ibug_lgbm_canton_other.csv"],
                     help="validate_xgb --ibug predictions for the CQR calibration")
+    ap.add_argument("--chronos", default="chronos-3", choices=["chronos-3", "none"],
+                    help="average the GBDT forecast with the Chronos-3 median, and add its interval "
+                         "(none = GBDT and MQBoost + IBUG only)")
+    ap.add_argument("--chronos-calibration", default="reports/validation_predictions_chronos3_cov.csv",
+                    help="validate_chronos --covariates calendar predictions for the CQR calibration")
     ap.add_argument("--mq-params", default="reports/mqboost_best_params_xgb.json",
                     help="tuned MQBoost (XGBoost) hyperparameters from scripts/tune_mqboost.py")
     ap.add_argument("--calibration", nargs=2, metavar=("BASE_CSV", "CANTON_CSV"),
@@ -230,13 +254,27 @@ def main():
     routed = in_canton_window(dates) & out.index.get_level_values("series").isin(ROUTED)
     for model in ["xgb", "lgbm"]:
         out[f"{model}_routed"] = np.where(routed, out[f"{model}_canton"], out[model])
-    out["forecast"] = (out["xgb_routed"] + out["lgbm_routed"]) / 2
+    out["gbdt"] = (out["xgb_routed"] + out["lgbm_routed"]) / 2
     out["canton_routed"] = routed.astype(int)
+    use_chronos = args.chronos != "none"
+    if use_chronos:
+        from scripts.validate_chronos import covariate_table, forecast_quantiles, load_pipeline
+        cov = covariate_table(wide.index[0], origin + pd.Timedelta(days=H))
+        q = forecast_quantiles(load_pipeline(args.chronos), wide, origin, cov)   # (series, H, 3)
+        days = pd.date_range(origin + pd.Timedelta(days=1), periods=H)
+        idx = pd.MultiIndex.from_product([days, wide.columns], names=["target_date", "series"])
+        for j, name in enumerate(["q15", "q50", "q85"]):
+            out[f"chronos_{name}"] = pd.Series(q[..., j].T.ravel(), index=idx).reindex(out.index)
+        out["forecast"] = (out["gbdt"] + out["chronos_q50"]) / 2
+        print(f"chronos-3: forecast  {time.time() - t0:5.0f}s", flush=True)
+    else:
+        out["forecast"] = out["gbdt"]
 
     interval_cols = []
     if not args.no_interval:
         shifts, n_cal, cal_last = calibration_shifts(args.calibration, args.ibug_calibration if ibug_k else None,
-                                                     ibug_k, origin, args.cal_weeks)
+                                                     ibug_k, origin, args.cal_weeks,
+                                                     args.chronos_calibration if use_chronos else None)
         # same inputs as the point models (and as the calibration predictions)
         mq_plain = mq_fit_predict(plain, f_plain, origin, args.mq_params, args.threads, args.seed)
         mq_canton = mq_fit_predict(canton, f_canton, origin, args.mq_params, args.threads, args.seed)
@@ -244,13 +282,18 @@ def main():
               f"target days up to {cal_last.date()})", flush=True)
         for q in ["q15", "q50", "q85"]:
             out[f"mq_{q}"] = np.where(routed, mq_canton[q].reindex(out.index), mq_plain[q].reindex(out.index))
-        lo_raw, hi_raw = out["mq_q15"], out["mq_q85"]
+        los, his = [out["mq_q15"]], [out["mq_q85"]]
         if ibug_k:
             # IBUG: per model routed like the point forecast, then the XGB + LGBM average
             for q in ["ibug_q15", "ibug_q85"]:
                 out[q] = sum(np.where(routed, ibug[f"{m}_canton"][q].reindex(out.index),
                                       ibug[m][q].reindex(out.index)) for m in ["xgb", "lgbm"]) / 2
-            lo_raw, hi_raw = (out["mq_q15"] + out["ibug_q15"]) / 2, (out["mq_q85"] + out["ibug_q85"]) / 2
+            los.append(out["ibug_q15"])
+            his.append(out["ibug_q85"])
+        if use_chronos:
+            los.append(out["chronos_q15"])
+            his.append(out["chronos_q85"])
+        lo_raw, hi_raw = sum(los) / len(los), sum(his) / len(his)
         h = (out.index.get_level_values("target_date") - origin).days
         s = shifts.reindex(h)
         lo, hi = apply_shifts(lo_raw, hi_raw, s["s_lo"].values, s["s_hi"].values)
@@ -267,8 +310,9 @@ def main():
     out.insert(0, "origin", origin)
     out.insert(2, "h", (out["target_date"] - origin).dt.days)
     out = out.sort_values(["series", "target_date"])
-    cols = ["origin", "target_date", "h", "series", "forecast", *interval_cols, "xgb", "lgbm", "xgb_canton",
-            "lgbm_canton", "canton_routed"] + (extra if interval_cols else [])
+    chronos_cols = ["chronos_q50"] + (["chronos_q15", "chronos_q85"] if interval_cols else []) if use_chronos else []
+    cols = ["origin", "target_date", "h", "series", "forecast", *interval_cols, "gbdt", *chronos_cols, "xgb",
+            "lgbm", "xgb_canton", "lgbm_canton", "canton_routed"] + (extra if interval_cols else [])
     path = Path(args.out or f"reports/forecasts/forecast_{origin.date()}.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
     num = out[cols].select_dtypes("number").columns

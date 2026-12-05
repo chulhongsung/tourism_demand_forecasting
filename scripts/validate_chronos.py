@@ -76,6 +76,23 @@ def inputs_at(wide: pd.DataFrame, origin: pd.Timestamp, cov: pd.DataFrame | None
     return items
 
 
+def load_pipeline(model: str = "chronos-3"):
+    """Pretrained pipeline on the GPU if there is one (CPU works, slower)."""
+    from chronos import BaseChronosPipeline
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    return BaseChronosPipeline.from_pretrained(MODELS[model], device_map=device)
+
+
+def forecast_quantiles(pipe, wide: pd.DataFrame, origin: pd.Timestamp, cov: pd.DataFrame | None,
+                       context_start=None, batch_size: int = 1024, cross_learning: bool = True) -> np.ndarray:
+    """q15 / q50 / q85 for T+1 .. T+15 of every series: array (series, H, 3), in wide's column order."""
+    items = inputs_at(wide, origin, cov, context_start)
+    q, _ = pipe.predict_quantiles(items, prediction_length=H, quantile_levels=QUANTILES,
+                                  batch_size=batch_size, cross_learning=cross_learning)
+    q = np.stack([x.float().cpu().numpy()[0] for x in q])
+    return np.clip(np.sort(q, axis=-1), 0, None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="chronos-3", choices=list(MODELS))
@@ -99,30 +116,27 @@ def main():
     suffix = f"_{args.tag}" if args.tag else ""
     torch.manual_seed(0)
 
-    from chronos import BaseChronosPipeline
-    base_pipe = BaseChronosPipeline.from_pretrained(MODELS[args.model], device_map="cuda")
+    base_pipe = load_pipeline(args.model)
     wide = load_wide()
     cov = covariate_table(wide.index[0], wide.index[-1] + pd.Timedelta(days=H)) if args.covariates == "calendar" else None
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
     cal = build_calendar(wide.index[0], wide.index[-1] + pd.Timedelta(days=H))
     rows, pipe, t0 = [], base_pipe, time.time()
     for i, origin in enumerate(origins):
-        items = inputs_at(wide, origin, cov, args.context_start)
         if args.finetune_steps and i % args.retrain_every == 0:
+            items = inputs_at(wide, origin, cov, args.context_start)
             pipe = base_pipe.fit(items, prediction_length=H, finetune_mode=args.finetune_mode,
                                  learning_rate=args.finetune_lr, num_steps=args.finetune_steps,
                                  batch_size=32, output_dir=f"/tmp/chronos_ft_{args.tag}",
                                  remove_printer_callback=True)
-        q, _ = pipe.predict_quantiles(items, prediction_length=H, quantile_levels=QUANTILES,
-                                      batch_size=args.batch_size, cross_learning=not args.no_cross_learning)
-        q = np.stack([x.float().cpu().numpy()[0] for x in q])      # (S, H, 3)
-        q = np.sort(q, axis=-1)
+        q = forecast_quantiles(pipe, wide, origin, cov, args.context_start, args.batch_size,
+                               not args.no_cross_learning)        # (S, H, 3)
         S = wide.shape[1]
         h = np.arange(1, H + 1)
         test = pd.DataFrame({"origin": origin, "series": np.repeat(wide.columns, H), "h": np.tile(h, S),
                              "target_date": origin + pd.to_timedelta(np.tile(h, S), unit="D")})
         for j, name in enumerate(["q15", "q50", "q85"]):
-            test[name] = np.clip(q[..., j].ravel(), 0, None)
+            test[name] = q[..., j].ravel()
         test["xgb"] = test["q50"]
         test["y"] = wide.reindex(test["target_date"]).values[np.arange(len(test)), np.repeat(np.arange(S), H)]
         logy = np.log1p(wide.loc[:origin])

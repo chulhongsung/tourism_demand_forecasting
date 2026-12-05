@@ -4,7 +4,9 @@ interval / point pipeline, over three seasons.
 Intervals (reports/compare_chronos_output.txt, _summary.csv), on the same rows as compare_ibug.py:
 the same runs as scripts/compare_tft.py for each Chronos setting: raw, + CQR, + CQR widened to
 contain the current point forecast, and the MQ + IBUG + Chronos average (raw quantiles averaged,
-one CQR, contains point). The '<label>: raw' rows score the Chronos median (MASE7); the other rows
+one CQR, contains point). 'Blended point + ...' is the candidate pipeline: point forecast = current
+pipeline + Chronos median (50 / 50), interval = the three-way average after CQR, widened to contain
+that blended point, scored with the blended point. The '<label>: raw' rows score the Chronos median (MASE7); the other rows
 use the current pipeline's point forecast.
 
 Point (reports/compare_chronos_point.csv, appended to the output), on all origins: MASE7 of the
@@ -49,7 +51,7 @@ def point_table() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    main(TAGS, "chronos")
+    main(TAGS, "chronos", blend=True)
     pt = point_table()
     pt.to_csv("reports/compare_chronos_point.csv", index=False)
     lines = ["===== Point MASE7, all origins ====="]

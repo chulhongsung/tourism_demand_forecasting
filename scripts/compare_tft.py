@@ -39,7 +39,7 @@ def mean_of(parts, cols):
     return p
 
 
-def season(prefix, tags=None):
+def season(prefix, tags=None, blend=False):
     tags = TAGS if tags is None else tags
     runs, point_all = season_runs(prefix)
     ref = runs["Current pipeline (point) + empirical"]
@@ -65,22 +65,26 @@ def season(prefix, tags=None):
             f"{label}: + CQR, contains point": contain_point(tft_cqr.reindex(idx), cur),
             f"MQ + IBUG + {label}: CQR, contains point": contain_point(three.reindex(idx), cur),
         })
+        if blend:  # point forecast = current pipeline + this model's median, 50 / 50
+            bp = cur.assign(xgb=(cur["xgb"] + tft["q50"].reindex(cur.index)) / 2)
+            out[f"Blended point + MQ + IBUG + {label}: CQR, contains blended point"] = \
+                contain_point(three.reindex(idx), bp).assign(q50=bp["xgb"].reindex(idx))
         ok &= tft_cqr["calibrated"].reindex(idx).fillna(False)
     # the point forecast scored with each run: the current pipeline's, except for the raw TFT rows
     for k in out:
-        if not k.endswith(": raw"):
+        if not k.endswith(": raw") and "blended point" not in k:
             out[k] = out[k].assign(q50=cur["xgb"].reindex(idx))
     ok = ok.values
     return {k: v[ok] for k, v in out.items()}, int((~ok).sum())
 
 
-def main(tags=None, name="tft"):
+def main(tags=None, name="tft", blend=False):
     """Score the runs of `tags` (validation tag -> label) and write reports/compare_<name>_*."""
     pd.set_option("display.width", 250)
     pd.set_option("display.max_colwidth", 60)
     table, lines = [], []
     for season_name, prefix in SEASONS.items():
-        runs, dropped = season(prefix, tags)
+        runs, dropped = season(prefix, tags, blend)
         lines.append(f"{season_name}: rows without a calibration set dropped: {dropped}")
         for run, p in runs.items():
             s = add_scores(p)
