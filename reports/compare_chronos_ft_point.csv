@@ -1,0 +1,193 @@
+season,subset,run,MASE7
+2025-26,all days,Current pipeline,0.6568116987507292
+2025-26,Dec-Apr,Current pipeline,0.6628613142149905
+2025-26,"Dec-Apr, ordinary",Current pipeline,0.6181037120132878
+2025-26,"Dec-Apr, holiday",Current pipeline,1.0878055384311967
+2025-26,all days,Chronos-3 + calendar (median),0.6562983981635114
+2025-26,Dec-Apr,Chronos-3 + calendar (median),0.7378288684258443
+2025-26,"Dec-Apr, ordinary",Chronos-3 + calendar (median),0.6781822477155036
+2025-26,"Dec-Apr, holiday",Chronos-3 + calendar (median),1.2924838360133508
+2025-26,all days,"Current + Chronos-3 + calendar, average",0.6224143537596223
+2025-26,Dec-Apr,"Current + Chronos-3 + calendar, average",0.656596733044259
+2025-26,"Dec-Apr, ordinary","Current + Chronos-3 + calendar, average",0.6054715146980496
+2025-26,"Dec-Apr, holiday","Current + Chronos-3 + calendar, average",1.141468297775931
+2025-26,all days,"Current + Chronos-3 + calendar, log average",0.6231131683847816
+2025-26,Dec-Apr,"Current + Chronos-3 + calendar, log average",0.6562835619461579
+2025-26,"Dec-Apr, ordinary","Current + Chronos-3 + calendar, log average",0.6057917428016992
+2025-26,"Dec-Apr, holiday","Current + Chronos-3 + calendar, log average",1.1370309631393432
+2025-26,all days,Chronos-2 + calendar (median),0.7044904375982143
+2025-26,Dec-Apr,Chronos-2 + calendar (median),0.7621691635901969
+2025-26,"Dec-Apr, ordinary",Chronos-2 + calendar (median),0.7002180394794776
+2025-26,"Dec-Apr, holiday",Chronos-2 + calendar (median),1.3609583395424516
+2025-26,all days,"Current + Chronos-2 + calendar, average",0.6451521126190602
+2025-26,Dec-Apr,"Current + Chronos-2 + calendar, average",0.6756764196101128
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 + calendar, average",0.6248617918802521
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 + calendar, average",1.1655683870336637
+2025-26,all days,"Current + Chronos-2 + calendar, log average",0.6454247394732155
+2025-26,Dec-Apr,"Current + Chronos-2 + calendar, log average",0.6752538713922595
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 + calendar, log average",0.6267820804520986
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 + calendar, log average",1.1510645088252092
+2025-26,all days,Chronos-2 FT full lr1e-6 (median),0.6805824989780622
+2025-26,Dec-Apr,Chronos-2 FT full lr1e-6 (median),0.7365127325088027
+2025-26,"Dec-Apr, ordinary",Chronos-2 FT full lr1e-6 (median),0.6766528370064377
+2025-26,"Dec-Apr, holiday",Chronos-2 FT full lr1e-6 (median),1.325561728962164
+2025-26,all days,"Current + Chronos-2 FT full lr1e-6, average",0.626959639673463
+2025-26,Dec-Apr,"Current + Chronos-2 FT full lr1e-6, average",0.6494015917714278
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-6, average",0.5996928518339273
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-6, average",1.1463834998298483
+2025-26,all days,"Current + Chronos-2 FT full lr1e-6, log average",0.6269090763506739
+2025-26,Dec-Apr,"Current + Chronos-2 FT full lr1e-6, log average",0.6484630464916709
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-6, log average",0.6000074031973709
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-6, log average",1.1387654588421874
+2025-26,all days,Chronos-2 FT LoRA lr1e-5 (median),0.6940554184859575
+2025-26,Dec-Apr,Chronos-2 FT LoRA lr1e-5 (median),0.7612554885256285
+2025-26,"Dec-Apr, ordinary",Chronos-2 FT LoRA lr1e-5 (median),0.7001527475714251
+2025-26,"Dec-Apr, holiday",Chronos-2 FT LoRA lr1e-5 (median),1.3782321778872824
+2025-26,all days,"Current + Chronos-2 FT LoRA lr1e-5, average",0.6343044178019974
+2025-26,Dec-Apr,"Current + Chronos-2 FT LoRA lr1e-5, average",0.6607970745766266
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 FT LoRA lr1e-5, average",0.6111735992209157
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 FT LoRA lr1e-5, average",1.168174932906926
+2025-26,all days,"Current + Chronos-2 FT LoRA lr1e-5, log average",0.6341177319651794
+2025-26,Dec-Apr,"Current + Chronos-2 FT LoRA lr1e-5, log average",0.659847130390259
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 FT LoRA lr1e-5, log average",0.6120446603031924
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 FT LoRA lr1e-5, log average",1.1585964818033299
+2025-26,all days,Chronos-2 FT full lr1e-5 (median),0.6675908687033402
+2025-26,Dec-Apr,Chronos-2 FT full lr1e-5 (median),0.7022359748642568
+2025-26,"Dec-Apr, ordinary",Chronos-2 FT full lr1e-5 (median),0.6485762913626201
+2025-26,"Dec-Apr, holiday",Chronos-2 FT full lr1e-5 (median),1.2574703929858477
+2025-26,all days,"Current + Chronos-2 FT full lr1e-5, average",0.6212852528943061
+2025-26,Dec-Apr,"Current + Chronos-2 FT full lr1e-5, average",0.6328891146492697
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-5, average",0.5860453515657551
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-5, average",1.1090031103810754
+2025-26,all days,"Current + Chronos-2 FT full lr1e-5, log average",0.6213453775000903
+2025-26,Dec-Apr,"Current + Chronos-2 FT full lr1e-5, log average",0.6320501357572674
+2025-26,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-5, log average",0.5856639550430975
+2025-26,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-5, log average",1.1035624438177567
+2024-25,all days,Current pipeline,0.8360510166807632
+2024-25,Dec-Apr,Current pipeline,0.8133791636400187
+2024-25,"Dec-Apr, ordinary",Current pipeline,0.7924079917347586
+2024-25,"Dec-Apr, holiday",Current pipeline,0.9571336593295678
+2024-25,all days,Chronos-3 + calendar (median),0.78473982255059
+2024-25,Dec-Apr,Chronos-3 + calendar (median),0.752139205470839
+2024-25,"Dec-Apr, ordinary",Chronos-3 + calendar (median),0.7097756449804921
+2024-25,"Dec-Apr, holiday",Chronos-3 + calendar (median),1.0874658378176747
+2024-25,all days,"Current + Chronos-3 + calendar, average",0.7642372020557441
+2024-25,Dec-Apr,"Current + Chronos-3 + calendar, average",0.7356671972286433
+2024-25,"Dec-Apr, ordinary","Current + Chronos-3 + calendar, average",0.7071512879609362
+2024-25,"Dec-Apr, holiday","Current + Chronos-3 + calendar, average",0.9461001779729713
+2024-25,all days,"Current + Chronos-3 + calendar, log average",0.7613697097964741
+2024-25,Dec-Apr,"Current + Chronos-3 + calendar, log average",0.732218457878869
+2024-25,"Dec-Apr, ordinary","Current + Chronos-3 + calendar, log average",0.70420331322738
+2024-25,"Dec-Apr, holiday","Current + Chronos-3 + calendar, log average",0.9430348344834517
+2024-25,all days,Chronos-2 + calendar (median),0.9315262003399731
+2024-25,Dec-Apr,Chronos-2 + calendar (median),0.90651483433067
+2024-25,"Dec-Apr, ordinary",Chronos-2 + calendar (median),0.8488114841132557
+2024-25,"Dec-Apr, holiday",Chronos-2 + calendar (median),1.3376158225260426
+2024-25,all days,"Current + Chronos-2 + calendar, average",0.820159357800878
+2024-25,Dec-Apr,"Current + Chronos-2 + calendar, average",0.7941637475388662
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 + calendar, average",0.759797721260561
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 + calendar, average",1.0441709057597783
+2024-25,all days,"Current + Chronos-2 + calendar, log average",0.818798369350806
+2024-25,Dec-Apr,"Current + Chronos-2 + calendar, log average",0.7926176898542071
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 + calendar, log average",0.7612082594450738
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 + calendar, log average",1.0292504328386503
+2024-25,all days,Chronos-2 FT full lr1e-6 (median),0.8291066770995102
+2024-25,Dec-Apr,Chronos-2 FT full lr1e-6 (median),0.8073528294358813
+2024-25,"Dec-Apr, ordinary",Chronos-2 FT full lr1e-6 (median),0.7468367372075423
+2024-25,"Dec-Apr, holiday",Chronos-2 FT full lr1e-6 (median),1.2900529793093982
+2024-25,all days,"Current + Chronos-2 FT full lr1e-6, average",0.774413758516
+2024-25,Dec-Apr,"Current + Chronos-2 FT full lr1e-6, average",0.7485995839648893
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-6, average",0.7117858638369153
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-6, average",1.0192377082760367
+2024-25,all days,"Current + Chronos-2 FT full lr1e-6, log average",0.7708733563884385
+2024-25,Dec-Apr,"Current + Chronos-2 FT full lr1e-6, log average",0.7446178440908768
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-6, log average",0.7105509001153127
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-6, log average",1.0072840259987816
+2024-25,all days,Chronos-2 FT LoRA lr1e-5 (median),0.8339047726067826
+2024-25,Dec-Apr,Chronos-2 FT LoRA lr1e-5 (median),0.8106257347392398
+2024-25,"Dec-Apr, ordinary",Chronos-2 FT LoRA lr1e-5 (median),0.758986050244406
+2024-25,"Dec-Apr, holiday",Chronos-2 FT LoRA lr1e-5 (median),1.2452387182668667
+2024-25,all days,"Current + Chronos-2 FT LoRA lr1e-5, average",0.7801493494344767
+2024-25,Dec-Apr,"Current + Chronos-2 FT LoRA lr1e-5, average",0.7530004932663045
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 FT LoRA lr1e-5, average",0.7219712831971057
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 FT LoRA lr1e-5, average",0.9875664594643014
+2024-25,all days,"Current + Chronos-2 FT LoRA lr1e-5, log average",0.7769486163341355
+2024-25,Dec-Apr,"Current + Chronos-2 FT LoRA lr1e-5, log average",0.7496024458513744
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 FT LoRA lr1e-5, log average",0.7210941592526015
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 FT LoRA lr1e-5, log average",0.9758111209027561
+2024-25,all days,Chronos-2 FT full lr1e-5 (median),0.8414705922078267
+2024-25,Dec-Apr,Chronos-2 FT full lr1e-5 (median),0.8215642830030135
+2024-25,"Dec-Apr, ordinary",Chronos-2 FT full lr1e-5 (median),0.7633505155608986
+2024-25,"Dec-Apr, holiday",Chronos-2 FT full lr1e-5 (median),1.2977570446464164
+2024-25,all days,"Current + Chronos-2 FT full lr1e-5, average",0.7792631492417743
+2024-25,Dec-Apr,"Current + Chronos-2 FT full lr1e-5, average",0.7541723023272593
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-5, average",0.717552971768466
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-5, average",1.0197849149225564
+2024-25,all days,"Current + Chronos-2 FT full lr1e-5, log average",0.7758071539611557
+2024-25,Dec-Apr,"Current + Chronos-2 FT full lr1e-5, log average",0.7501384794805613
+2024-25,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-5, log average",0.7158553613408111
+2024-25,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-5, log average",1.0104349298156248
+2023-24,all days,Current pipeline,1.5174667083579405
+2023-24,Dec-Apr,Current pipeline,1.4949814068646263
+2023-24,"Dec-Apr, ordinary",Current pipeline,1.4690650222934851
+2023-24,"Dec-Apr, holiday",Current pipeline,1.9430149743682683
+2023-24,all days,Chronos-3 + calendar (median),1.1964872230947388
+2023-24,Dec-Apr,Chronos-3 + calendar (median),1.182836559460886
+2023-24,"Dec-Apr, ordinary",Chronos-3 + calendar (median),1.1047238666657246
+2023-24,"Dec-Apr, holiday",Chronos-3 + calendar (median),2.119118032646055
+2023-24,all days,"Current + Chronos-3 + calendar, average",1.2564211763697946
+2023-24,Dec-Apr,"Current + Chronos-3 + calendar, average",1.232857482350507
+2023-24,"Dec-Apr, ordinary","Current + Chronos-3 + calendar, average",1.1986882565028816
+2023-24,"Dec-Apr, holiday","Current + Chronos-3 + calendar, average",1.8632097267171503
+2023-24,all days,"Current + Chronos-3 + calendar, log average",1.2453440583485047
+2023-24,Dec-Apr,"Current + Chronos-3 + calendar, log average",1.223126818650521
+2023-24,"Dec-Apr, ordinary","Current + Chronos-3 + calendar, log average",1.1854284433415663
+2023-24,"Dec-Apr, holiday","Current + Chronos-3 + calendar, log average",1.8784135371886896
+2023-24,all days,Chronos-2 + calendar (median),1.1806206467291953
+2023-24,Dec-Apr,Chronos-2 + calendar (median),1.172243104328417
+2023-24,"Dec-Apr, ordinary",Chronos-2 + calendar (median),1.0850375276225759
+2023-24,"Dec-Apr, holiday",Chronos-2 + calendar (median),2.1635315022908594
+2023-24,all days,"Current + Chronos-2 + calendar, average",1.2337543394136978
+2023-24,Dec-Apr,"Current + Chronos-2 + calendar, average",1.2165813437544297
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 + calendar, average",1.1746249556450432
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 + calendar, average",1.8726821512608296
+2023-24,all days,"Current + Chronos-2 + calendar, log average",1.2151521851572473
+2023-24,Dec-Apr,"Current + Chronos-2 + calendar, log average",1.2004683749280958
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 + calendar, log average",1.155066524952327
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 + calendar, log average",1.8776829236482637
+2023-24,all days,Chronos-2 FT full lr1e-6 (median),1.141850359404577
+2023-24,Dec-Apr,Chronos-2 FT full lr1e-6 (median),1.139051002814733
+2023-24,"Dec-Apr, ordinary",Chronos-2 FT full lr1e-6 (median),1.0546178286844374
+2023-24,"Dec-Apr, holiday",Chronos-2 FT full lr1e-6 (median),2.1502919914821543
+2023-24,all days,"Current + Chronos-2 FT full lr1e-6, average",1.2261059149754583
+2023-24,Dec-Apr,"Current + Chronos-2 FT full lr1e-6, average",1.2117800517383144
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-6, average",1.1677071364188043
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-6, average",1.8690971286203648
+2023-24,all days,"Current + Chronos-2 FT full lr1e-6, log average",1.2032457290179686
+2023-24,Dec-Apr,"Current + Chronos-2 FT full lr1e-6, log average",1.1910748308847168
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-6, log average",1.1432876179258231
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-6, log average",1.8677332117176462
+2023-24,all days,Chronos-2 FT LoRA lr1e-5 (median),1.1484647287423992
+2023-24,Dec-Apr,Chronos-2 FT LoRA lr1e-5 (median),1.1389115921236856
+2023-24,"Dec-Apr, ordinary",Chronos-2 FT LoRA lr1e-5 (median),1.0545928695733553
+2023-24,"Dec-Apr, holiday",Chronos-2 FT LoRA lr1e-5 (median),2.1608336357029323
+2023-24,all days,"Current + Chronos-2 FT LoRA lr1e-5, average",1.2393572945279152
+2023-24,Dec-Apr,"Current + Chronos-2 FT LoRA lr1e-5, average",1.2205176921347125
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 FT LoRA lr1e-5, average",1.1797976445060692
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 FT LoRA lr1e-5, average",1.8757316174240302
+2023-24,all days,"Current + Chronos-2 FT LoRA lr1e-5, log average",1.2199443364015852
+2023-24,Dec-Apr,"Current + Chronos-2 FT LoRA lr1e-5, log average",1.2032324519364854
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 FT LoRA lr1e-5, log average",1.1596100234787918
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 FT LoRA lr1e-5, log average",1.8709037555534809
+2023-24,all days,Chronos-2 FT full lr1e-5 (median),1.2303379453030154
+2023-24,Dec-Apr,Chronos-2 FT full lr1e-5 (median),1.224342439508471
+2023-24,"Dec-Apr, ordinary",Chronos-2 FT full lr1e-5 (median),1.156113922629833
+2023-24,"Dec-Apr, holiday",Chronos-2 FT full lr1e-5 (median),2.0455782949399444
+2023-24,all days,"Current + Chronos-2 FT full lr1e-5, average",1.2799186577823625
+2023-24,Dec-Apr,"Current + Chronos-2 FT full lr1e-5, average",1.2649422746113737
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-5, average",1.2296316365069575
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-5, average",1.8259267679881201
+2023-24,all days,"Current + Chronos-2 FT full lr1e-5, log average",1.263102647905984
+2023-24,Dec-Apr,"Current + Chronos-2 FT full lr1e-5, log average",1.249699026493084
+2023-24,"Dec-Apr, ordinary","Current + Chronos-2 FT full lr1e-5, log average",1.2102822754923954
+2023-24,"Dec-Apr, holiday","Current + Chronos-2 FT full lr1e-5, log average",1.8315332298058213
