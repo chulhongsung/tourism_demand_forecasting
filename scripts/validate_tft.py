@@ -17,7 +17,8 @@ the GBDT are not needed.
 
 Target as in the GBDT: log1p(y[T+h]) minus the median of the last four observed same weekdays.
 Pinball loss for the 15 / 50 / 85% quantiles; the point forecast is q50, the interval [q15, q85].
-Closures (zero on a series that normally has traffic) are left out of the loss.
+Closures (zero on a series that normally has traffic) are left out of the loss, and with
+--train-start so are targets before that day.
 
 Training at origin T: windows whose origin is <= T - 1, decoder days after T masked. With --epochs N
 the model is trained N epochs with a cosine learning-rate decay. Otherwise the number of epochs is
@@ -68,6 +69,7 @@ class Data:
 
     def __init__(self, wide: pd.DataFrame, enc_len: int):
         self.wide, self.L = wide, enc_len
+        self.min_target_row = 0  # targets before this row are left out of the loss (--train-start)
         self.dates = wide.index
         n, S = wide.shape
         self.n, self.S = n, S
@@ -150,7 +152,7 @@ class Data:
         yt = self.logy[target_rows, ss]
         target = yt - dec_base
         closure = (yt == 0) & (np.expm1(lvl) > 20)
-        mask = ~np.isnan(target) & ~closure & (target_rows <= cutoff)
+        mask = ~np.isnan(target) & ~closure & (target_rows <= cutoff) & (target_rows >= self.min_target_row)
         return dict(static_cat=self.static_cat[s], static_real=static_real, known_cat=known_cat,
                     known_real=known_real, observed_real=obs, target=np.nan_to_num(target),
                     mask=mask.astype(float), base=dec_base)
@@ -276,6 +278,9 @@ def main():
     ap.add_argument("--epochs", type=int, default=0,
                     help="train a fixed number of epochs with cosine learning-rate decay instead of "
                          "choosing them on the holdout (0 = holdout)")
+    ap.add_argument("--train-start", default=None,
+                    help="leave targets dated before this day out of the loss (e.g. 2023-03-01: the "
+                         "post-reopening ramp of early 2023); they can still be read by the encoder")
     ap.add_argument("--seeds", type=int, default=1, help="models per fit, quantiles averaged")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=4)
@@ -287,6 +292,8 @@ def main():
 
     wide = load_wide()
     data = Data(wide, args.enc_len)
+    if args.train_start:
+        data.min_target_row = data.pos(args.train_start)
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
     cal = build_calendar(wide.index[0], wide.index[-1] + pd.Timedelta(days=H))
     rows, models, t0 = [], None, time.time()
