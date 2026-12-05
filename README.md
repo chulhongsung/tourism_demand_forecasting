@@ -191,6 +191,7 @@ TFC III(관광 예측 대회) 홍콩 방문객 일별 입경 수 예측 프로�
 | CatBoost (MAE, Optuna 30 trial, 순서형 달력 피처 포함) | 단독 12~4월 +10.2%, +1.5%, +8.1% (튜닝 전 +11.9%, +7.1%, +11.5%). XGB+LGBM+CatBoost 평균 +1.6%, −0.9%, +1.0% | 튜닝해도 단독은 세 시즌 모두 나쁨. 세 모델 평균은 시즌마다 방향이 바뀌고 시드 변동 수준. 연휴일은 최근 두 시즌 +17~24% (`scripts/compare_catboost.py`) |
 | TFT (코드 삭제) | 휴일 피처로 13% 개선했지만 XGBoost보다 18% 나쁨 | 폐기 |
 | TFT 다시 (정적·과거·미래 입력 구분, 분위수 출력, `scripts/validate_tft.py`) | 12~4월 +21%, +24%, +10% | 세 시즌 모두 나쁨. 구간도 채택하지 않음([TFT 검증](#tft-검증)) |
+| Chronos-3 대신 미세조정한 Chronos-2 (전체·LoRA) | GBDT와 평균 시 현재 최종 대비 세 시즌 평균 −0.6%~+1.0% | 시드 변동 수준이고 시즌마다 방향이 바뀜. 미세조정 비용 추가([Chronos-2 미세조정](#chronos-2-미세조정)) |
 
 ### 한계와 다음 후보
 
@@ -743,6 +744,44 @@ python -m scripts.validate_chronos --model chronos-3 --covariates calendar --tag
 python -m scripts.compare_chronos
 ```
 
+#### Chronos-2 미세조정
+
+Chronos-2를 기준일까지의 이력으로 미세조정해 봤습니다. 4개 기준일마다 다시 미세조정하고, 1000 step을 학습합니다. 달력 공변량을 넣었습니다.
+
+- 설정 세 가지: 전체 미세조정(lr 1e-6), LoRA(lr 1e-5), 전체 미세조정(lr 1e-5)
+- RTX 5090에서 미세조정 한 번에 약 150초(GPU 메모리 25GB)이고, 세 설정 × 세 시즌에 약 2.8시간 걸렸습니다.
+
+| 12~4월 | 2025~26 | 2024~25 | 2023~24 | 평균 |
+|---|---|---|---|---|
+| **점예측 MASE, GBDT와 평균** | | | | |
+| + Chronos-3 (zero-shot, 현재 최종) | 0.657 | **0.736** | 1.233 | 0.875 |
+| + Chronos-2 (zero-shot) | 0.676 | 0.794 | 1.217 | 0.896 |
+| + Chronos-2 미세조정 전체 lr 1e-6 | 0.649 | 0.749 | **1.212** | **0.870** |
+| + Chronos-2 미세조정 LoRA lr 1e-5 | 0.661 | 0.753 | 1.221 | 0.878 |
+| + Chronos-2 미세조정 전체 lr 1e-5 | **0.633** | 0.754 | 1.265 | 0.884 |
+| **구간 scaled Winkler, MQ + IBUG와 평균 후 CQR** | | | | |
+| + Chronos-3 (현재 최종) | 2.788 | **3.347** | 5.718 | 3.951 |
+| + Chronos-2 (zero-shot) | 2.851 | 3.496 | 5.629 | 3.992 |
+| + Chronos-2 미세조정 전체 lr 1e-6 | 2.778 | 3.373 | 5.590 | **3.914** |
+| + Chronos-2 미세조정 LoRA lr 1e-5 | 2.809 | 3.374 | **5.576** | 3.920 |
+| + Chronos-2 미세조정 전체 lr 1e-5 | **2.723** | 3.392 | 5.821 | 3.979 |
+
+- **미세조정은 Chronos-2를 분명히 좋게 합니다.** 단독 12~4월 MASE가 zero-shot 대비 2025~26 0%~−8%(LoRA는 거의 그대로), 2024~25 −9%~−11%입니다.
+- **하지만 현재 최종(Chronos-3)과의 차이는 작고 방향이 엇갈립니다.**
+  - 세 시즌 평균으로 점예측은 −0.6%~+1.0%, 구간은 −0.9%~+0.7%입니다. 시드 변동과 선택 편향 안쪽입니다.
+  - 전체 lr 1e-5는 2025~26에서 가장 좋지만(점예측 −3.7%, 구간 −2.3%) 2023~24에서 가장 나쁩니다. 그대로의 구간은 너무 좁아(커버리지 42~60%) CQR이 크게 넓혀야 합니다.
+  - 전체 lr 1e-6은 세 시즌 중 두 시즌에서 조금 낫고 2024~25에서 조금 나쁩니다.
+- **채택하지 않았습니다.** 개선이 시드 변동 수준인데, 예측마다 GPU에서 약 2.5분 미세조정이 더 필요하고 결과가 학습 난수에 따라 달라집니다.
+- 상세: `reports/compare_chronos_ft_output.txt`, `_summary.csv`, `_point.csv`
+
+```bash
+python -m scripts.validate_chronos --model chronos-2 --covariates calendar --finetune-steps 1000 --finetune-mode full --finetune-lr 1e-6 --tag chronos2_ft_full6
+```
+
+```bash
+python -m scripts.compare_chronos_ft
+```
+
 ## 코드 구성과 재현
 
 | 경로 | 내용 |
@@ -760,7 +799,7 @@ python -m scripts.compare_chronos
 | `scripts/validate_mqboost.py`, `tune_mqboost.py`, `compare_mqboost.py` | MQBoost 검증, 튜닝, 구간 비교 |
 | `scripts/compare_ibug.py` | IBUG 구간, MQ + IBUG 평균 비교 (`validate_xgb --ibug` 결과 사용) |
 | `scripts/validate_tft.py`, `compare_tft.py`, `tft_importance.py` | TFT 검증, 구간 비교, 변수 선택 가중치 (채택하지 않음) |
-| `scripts/validate_chronos.py`, `compare_chronos.py` | Chronos-3 / Chronos-2 zero-shot 검증, 점·구간 비교 |
+| `scripts/validate_chronos.py`, `compare_chronos.py`, `compare_chronos_ft.py` | Chronos-3 / Chronos-2 검증(zero-shot, Chronos-2 미세조정), 점·구간 비교 |
 | `scripts/plot_interval.py` | 시계열별 예측과 70% 구간 그림 |
 | `scripts/plot_interval_results.py` | 세 시즌 구간 검증 결과 그림 (`compare_ibug_summary.csv` 사용) |
 | `scripts/forecast.py` | 최종 점예측과 70% 구간 → `reports/forecasts/forecast_<기준일>.csv` |
