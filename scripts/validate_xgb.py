@@ -77,9 +77,8 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
     weight = np.where((train["cn_long_block"] == 1) | (train["hk_holiday"] == 1), holiday_weight, 1.0)
     if MODEL == "cat":
         model = CatBoostRegressor(**CAT_PARAMS, cat_features=CATEGORICAL)
-        model.fit(design(train), train["resid"], sample_weight=weight)
-        return model
-    model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
+    else:
+        model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
     model.fit(design(train), train["resid"], sample_weight=weight)
     return (model, train) if return_train else model
 
