@@ -300,10 +300,11 @@ python -m scripts.forecast --no-interval
 - **점예측**: 모델 4개(XGBoost, LightGBM, 각각의 캔톤 버전)를 학습합니다. 4코어 CPU 기준 약 3.5분 걸립니다.
   - `--cal-window 0`, `--no-cal-path`: 순서형 달력 피처를 끕니다.
   - `--xgb-params`, `--lgbm-params`: 하이퍼파라미터 JSON을 바꿉니다. 예를 들어 `reports/tuning/xgb_prev_params.json`은 튜닝 전 값입니다.
-- **구간** (`--no-interval`이면 건너뜀): MQ-XGB 두 개를 학습합니다. 4코어 CPU 기준 약 16분이고, `--threads`로 늘릴 수 있습니다. `mqboost` 패키지가 필요합니다.
-  - MQ 일반 모델은 점예측과 같은 순서형 달력 피처를 씁니다. `--cal-window`, `--no-cal-path`를 바꾸면 같은 피처로 만든 보정용 예측을 `--calibration`으로 넘겨야 합니다.
-  - 보정용 과거 예측은 `--calibration`(기본 `reports/validation_predictions_mq_xgb_winpath_prevhp.csv`, `..._mq_xgb_canton_other_tuned.csv`)에서 최근 52주(`--cal-weeks`)분을 씁니다.
-  - 보정용 예측이 기준일보다 3주 넘게 뒤처지면 경고가 나옵니다. 대회 중 기준일이 바뀌면 [MQBoost 검증](#mqboost-검증과-튜닝)을 새 기준일까지 다시 돌립니다.
+- **구간** (`--no-interval`이면 건너뜀): 점예측 모델 4개에 IBUG를 붙이고(약 5분 추가), MQ-XGB 두 개를 학습합니다(약 14분). 4코어 CPU 기준 전체 약 24분이고, MQ는 `--threads`로 늘릴 수 있습니다. `mqboost` 패키지가 필요합니다.
+  - `--ibug-k`: IBUG 이웃 수(기본 50). `--ibug-k 0`이면 이전 방식(MQ-XGB만, MQ 보정용 예측만 사용)입니다.
+  - MQ 일반 모델은 점예측과 같은 순서형 달력 피처를 씁니다. `--cal-window`, `--no-cal-path`를 바꾸면 같은 피처로 만든 보정용 예측을 넘겨야 합니다.
+  - 보정용 과거 예측은 MQ(`--calibration`, 기본 `reports/validation_predictions_mq_xgb_winpath_prevhp.csv`, `..._mq_xgb_canton_other_tuned.csv`)와 IBUG(`--ibug-calibration`, 기본 `reports/validation_predictions_ibug_{xgb,xgb_canton_other,lgbm,lgbm_canton_other}.csv`)로 예측과 같은 평균 구간을 만들어, 최근 52주(`--cal-weeks`)분을 씁니다.
+  - 보정용 예측이 기준일보다 3주 넘게 뒤처지면 경고가 나옵니다. 대회 중 기준일이 바뀌면 [MQBoost 검증](#mqboost-검증과-튜닝)과 [IBUG 검증](#ibug-검증)을 새 기준일까지 다시 돌립니다.
 
 **출력 열**
 
@@ -323,6 +324,7 @@ python -m scripts.forecast --no-interval
 **확인**
 - 기준일 2026-10-24로 돌린 점예측이 같은 시점의 검증 예측과 0.05 이하로 일치합니다(모델 4개 모두). 그날은 캔톤페어 기간이라 바뀐 행 30개가 두 시계열에만 있습니다.
 - 구간도 같은 기준일로 MQBoost 검증 예측과 0.05 이하로 일치했습니다(24코어 PC에서 확인, 창+구간 피처를 넣기 전 설정). 이날 2~15일차 실제값의 71%가 구간 안에 들어갔습니다.
+- IBUG 구간(XGB 일반 모델)은 같은 기준일의 IBUG 검증 예측과 정확히 일치합니다(차이 0, 이 환경과 24코어 PC 사이).
 
 그림은 다음 명령으로 만듭니다. 파일에 구간이 있으면 시계열별 그림에 음영으로 그립니다. 20개 합계 그림에는 그리지 않습니다(시계열별 분위수의 합은 합계의 분위수가 아니기 때문).
 
@@ -364,13 +366,17 @@ python -m scripts.plot_forecast reports/forecasts/forecast_2026-11-29.csv
 - XGBoost와 LightGBM의 차이는 대부분 1% 안쪽이고, 주말(12/5, 12/6)은 3~4%입니다.
 - 실제값과는 아직 비교하지 않았습니다.
 
-**70% 구간**
+**70% 구간** (MQ-XGB + IBUG 평균, CQR)
 - **보정**: 보정에 쓴 과거 예측은 14,000행이고, 대상일은 2026-11-29까지입니다.
-  - CQR 이동량은 아래 끝 −0.016 ~ +0.030, 위 끝 +0.001 ~ +0.040입니다. 대체로 위쪽을 조금 넓힙니다.
-- **구간 폭**: 점예측의 중앙값 23.8%입니다. 순서형 달력 피처를 넣기 전(23.6%)과 거의 같고, 아래·위 끝은 중앙값 기준 0.1%, 0.4% 내려갔습니다. 점예측은 바뀌지 않았습니다.
-  - 큰 시계열(Airport · Other, Lo Wu · Mainland, Lok Ma Chau 등)은 18~20%입니다.
-  - 작은 시계열은 넓습니다: China Ferry Terminal 37~46%, Man Kam To · Other 66%.
+  - CQR 이동량은 아래 끝 −0.039 ~ 0.000, 위 끝 −0.024 ~ −0.002입니다. 보정 전 평균 구간이 지난 1년 동안 조금 넓었기 때문에 구간을 조금 좁힙니다.
+- **구간 폭**: 점예측의 중앙값 19.8%입니다. MQ-XGB만 쓴 이전 구간(23.8%)보다 좁습니다. 점예측은 바뀌지 않았습니다.
+  - 보정 전 폭의 중앙값은 MQ 21.1%, IBUG 25.3%입니다.
+  - 큰 시계열은 좁습니다: Airport · Other 11%, Lo Wu 13~14%, Lok Ma Chau 15~17%.
+  - 작은 시계열은 넓습니다: China Ferry Terminal 39~64%, Man Kam To · Other 76%.
 - **점예측 포함**: 점예측 때문에 구간을 넓힌 행은 없습니다.
+
+![기준일 2026-11-29 예측과 70% 구간](reports/figures/interval_2026-11-29.png)
+
 - **합계 그림**: 20개 합계 그림에는 구간을 그리지 않았습니다. 시계열별 구간의 합은 합계의 구간이 아니기 때문입니다.
 
 ## 실험 기록
