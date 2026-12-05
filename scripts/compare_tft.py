@@ -10,9 +10,12 @@ Runs:
 - TFT + CQR, contains point: widened to contain the current point forecast (as forecast.py does)
 - MQ + IBUG + TFT: the three raw intervals averaged (equal weights, quantile by quantile), one CQR,
   contains point
-Point: MASE of the TFT median (q50) and of the current pipeline (XGB + LGBM) on the same rows.
+Point: MASE7 of the TFT median (q50) in the '<TFT>: raw' rows; every other row is scored with the
+current pipeline's point forecast (XGB + LGBM), so its MASE7 is the current pipeline's.
+Two TFT settings (TAGS): targets before 2023-03-01 left out of the loss (--train-start 2023-03-01,
+the post-reopening ramp) and all history.
 
-Run from the repository root (after the three validate_tft runs, tags tft, s2425_tft, s2324_tft):
+Run from the repository root (after the validate_tft runs, tags [s2425_|s2324_]tft_ts and tft):
     python -m scripts.compare_tft
 Writes reports/compare_tft_output.txt and reports/compare_tft_summary.csv.
 """
@@ -25,6 +28,9 @@ from scripts.compare_ibug import interval
 from scripts.compare_mqboost import (Q, SEASONS, average, conformalise, contain_point, load, masks, route,
                                      season_runs)
 from tfc.metrics import add_scores, summarise
+
+# validate_tft runs (season prefix + tag): targets from 2023-03 only (--train-start), all history
+TAGS = {"tft_ts": "TFT (from 2023-03)", "tft": "TFT (all history)"}
 
 
 def mean_of(parts, cols):
@@ -42,23 +48,28 @@ def season(prefix):
     mq_raw = route(get("mq_xgb_winpath_prevhp"), get("mq_xgb_canton_other_tuned"), Q)
     ib_raw = average(*(route(interval(get(f"ibug_{m}"), 50, "normal"),
                              interval(get(f"ibug_{m}_canton_other"), 50, "normal"), Q) for m in ["xgb", "lgbm"]), Q)
-    tft = get("tft")
-    tft_cqr = conformalise(tft)
     both = conformalise(average(mq_raw, ib_raw, Q))
-    three = conformalise(mean_of([mq_raw, ib_raw, tft], Q))
     out = {
         "Empirical interval": ref,
         "Final: MQ + IBUG k=50, CQR, contains point": contain_point(both.reindex(idx), cur),
-        "TFT raw": tft.reindex(idx),
-        "TFT + CQR": tft_cqr.reindex(idx),
-        "TFT + CQR, contains point": contain_point(tft_cqr.reindex(idx), cur),
-        "MQ + IBUG + TFT, CQR, contains point": contain_point(three.reindex(idx), cur),
     }
-    # the point forecast scored with each run: current pipeline for the runs widened to contain it
+    ok = pd.Series(True, index=idx)
+    for tag, label in TAGS.items():
+        tft = get(tag)
+        tft_cqr = conformalise(tft)
+        three = conformalise(mean_of([mq_raw, ib_raw, tft], Q))
+        out.update({
+            f"{label}: raw": tft.reindex(idx),
+            f"{label}: + CQR": tft_cqr.reindex(idx),
+            f"{label}: + CQR, contains point": contain_point(tft_cqr.reindex(idx), cur),
+            f"MQ + IBUG + {label}: CQR, contains point": contain_point(three.reindex(idx), cur),
+        })
+        ok &= tft_cqr["calibrated"].reindex(idx).fillna(False)
+    # the point forecast scored with each run: the current pipeline's, except for the raw TFT rows
     for k in out:
-        if "contains point" in k or k == "Empirical interval":
+        if not k.endswith(": raw"):
             out[k] = out[k].assign(q50=cur["xgb"].reindex(idx))
-    ok = tft_cqr["calibrated"].reindex(idx).fillna(False).values
+    ok = ok.values
     return {k: v[ok] for k, v in out.items()}, int((~ok).sum())
 
 
