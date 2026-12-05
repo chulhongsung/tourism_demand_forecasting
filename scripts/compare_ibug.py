@@ -10,6 +10,8 @@ Per model the Canton model's rows are used on the two routed series (as for the 
 'avg' averages the XGBoost and LightGBM quantiles (its q50 is the current point forecast).
 '+ CQR' is the same rolling conformal calibration as for MQBoost; 'contains point' widens the
 interval to the current point forecast where needed, as scripts/forecast.py does.
+'MQ + IBUG': the current MQ-XGB interval and the IBUG XGB+LGBM average (normal) interval, quantiles
+averaged, either after calibrating each with CQR or before one CQR of the average.
 
 Scored on the same rows as compare_mqboost (origins with a calibration set).
 Run from the repository root (after the validate_xgb --ibug runs):  python -m scripts.compare_ibug
@@ -69,6 +71,19 @@ def season(prefix):
                 out[f"{label} + CQR"] = cq
                 if m == "avg":
                     out[f"{label} + CQR, contains point"] = contain_point(cq, cur)
+    # IBUG (avg, normal) combined with the current MQ-XGB interval, quantiles averaged:
+    # (a) average the two CQR-calibrated intervals; (b) average the raw intervals, then CQR
+    mq_raw = route(get("mq_xgb_winpath_prevhp"), get("mq_xgb_canton_other_tuned"), Q)
+    mq_cqr = conformalise(mq_raw)
+    for k in KS:
+        ib_raw = average(*(route(interval(base[m][0], k, "normal"), interval(base[m][1], k, "normal"), Q)
+                           for m in ["xgb", "lgbm"]), Q)
+        ib_cqr = conformalise(ib_raw)
+        a = average(mq_cqr, ib_cqr, Q).reindex(idx)
+        a["calibrated"] = mq_cqr["calibrated"].reindex(idx) & ib_cqr["calibrated"].reindex(idx)
+        out[f"MQ + IBUG avg k={k}: average of the CQR intervals, contains point"] = contain_point(a, cur)
+        b = conformalise(average(mq_raw, ib_raw, Q)).reindex(idx)
+        out[f"MQ + IBUG avg k={k}: CQR of the averaged raw intervals, contains point"] = contain_point(b, cur)
     return out, check
 
 
