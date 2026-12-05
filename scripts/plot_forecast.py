@@ -18,7 +18,7 @@ import pandas as pd
 from tfc.data import load_wide
 
 TEXT, MUTED, GRID, SHADE = "#191919", "#666666", "#e6e6e6", "#f3e7c9"
-FINAL, XGB, LGBM = "#257de0", "#f47230", "#00b894"
+FINAL, C1, C2 = "#257de0", "#f47230", "#00b894"
 plt.rcParams.update({
     "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
     "axes.edgecolor": GRID, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
@@ -32,14 +32,22 @@ def kfmt(ax):
     ax.yaxis.set_major_formatter(lambda v, _: f"{v / 1000:g}k" if abs(v) >= 1000 else f"{v:.0f}")
 
 
-def panel(ax, actual, fc, title, band=True):
+def components(fc):
+    """The two forecasts averaged into the final one: GBDT and Chronos-3 when the file has them,
+    else XGBoost and LightGBM (files from before Chronos-3 was added)."""
+    if "chronos_q50" in fc:
+        return [("gbdt", "GBDT (XGBoost + LightGBM)"), ("chronos_q50", "Chronos-3 median")]
+    return [("xgb", "XGBoost"), ("lgbm", "LightGBM")]
+
+
+def panel(ax, actual, fc, title, comps, band=True):
     origin = fc.index.min() - pd.Timedelta(days=1)
     ax.axvspan(origin + pd.Timedelta(hours=12), fc.index.max() + pd.Timedelta(hours=12), color=SHADE, lw=0)
     ax.plot(actual.index, actual.values, color=TEXT, lw=1)
     last = actual.loc[[origin]]
     if band and "lower" in fc:
         ax.fill_between(fc.index, fc["lower"], fc["upper"], color=FINAL, alpha=0.15, lw=0)
-    for col, color, lw, ls in [("xgb", XGB, 1, "--"), ("lgbm", LGBM, 1, "--"), ("forecast", FINAL, 1.8, "-")]:
+    for col, color, lw, ls in [(comps[0][0], C1, 1, "--"), (comps[1][0], C2, 1, "--"), ("forecast", FINAL, 1.8, "-")]:
         s = pd.concat([last, fc[col]])
         ax.plot(s.index, s.values, color=color, lw=lw, ls=ls)
     ax.set_ylim(0)
@@ -61,21 +69,22 @@ def main():
     fig = plt.figure(figsize=(16, 15))
     gs = fig.add_gridspec(6, 4, height_ratios=[1.4, 1, 1, 1, 1, 1])
     ax = fig.add_subplot(gs[0, :])
-    total = fc.groupby("target_date")[["forecast", "xgb", "lgbm"]].sum()
+    comps = components(fc)
+    total = fc.groupby("target_date")[["forecast", comps[0][0], comps[1][0]]].sum()
     # the sum of per-series quantiles is not a quantile of the sum, so no band on the total
-    panel(ax, wide.sum(axis=1), total, "All 20 series", band=False)
+    panel(ax, wide.sum(axis=1), total, "All 20 series", comps, band=False)
     ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d"))
     for i, s in enumerate(series):
         a = fig.add_subplot(gs[1 + i // 4, i % 4])
         f = fc[fc["series"] == s].set_index("target_date")
-        panel(a, wide[s], f, s.replace("Express Rail Link West Kowloon", "XRL West Kowloon"))
+        panel(a, wide[s], f, s.replace("Express Rail Link West Kowloon", "XRL West Kowloon"), comps)
         a.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO, interval=3))
         a.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d"))
     handles = [plt.Line2D([], [], color=TEXT, lw=1, label="Actual"),
                plt.Line2D([], [], color=FINAL, lw=1.8, label="Forecast (average)"),
-               plt.Line2D([], [], color=XGB, lw=1, ls="--", label="XGBoost"),
-               plt.Line2D([], [], color=LGBM, lw=1, ls="--", label="LightGBM")]
+               plt.Line2D([], [], color=C1, lw=1, ls="--", label=comps[0][1]),
+               plt.Line2D([], [], color=C2, lw=1, ls="--", label=comps[1][1])]
     if "lower" in fc:
         handles.append(plt.Rectangle((0, 0), 1, 1, color=FINAL, alpha=0.15, label="70% interval"))
     fig.legend(handles=handles, loc="upper right", ncol=len(handles), frameon=False, fontsize=9)
