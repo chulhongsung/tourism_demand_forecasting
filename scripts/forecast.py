@@ -14,18 +14,21 @@
    its last phase), where the Canton model's forecast is used.
 3. The final forecast is the equal-weight average of the XGBoost and LightGBM results.
 
-70% prediction interval (README, "MQBoost: 중앙값 점예측과 70% 구간 예측", 권장):
-4. Train MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json)
-   for the 0.15 / 0.5 / 0.85 quantiles, without and with Canton features, routed as in step 2.
-   The plain MQBoost model gets the same ordered future-calendar features as the point models
-   (validate_mqboost --cal-window 3 --cal-path with the earlier tuned hyperparameters; README,
-   "구간 예측"); the Canton model does not.
-5. Calibrate [q15, q85] with CQR (tfc.interval): per forecast day, shift each end on the log scale by
-   the conformal 85% quantile of past misses. The calibration rows are saved MQBoost validation
-   predictions (--calibration, same model, features and routing) with target days on or before T,
-   from the last --cal-weeks weeks of origins. With --cal-window / --no-cal-path changed, pass
-   calibration predictions made with the same features.
-6. The interval is widened where needed so it contains the point forecast.
+70% prediction interval (README, "구간 예측 (70%)"): the average of two intervals, calibrated with CQR.
+4. MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json) for the
+   0.15 / 0.5 / 0.85 quantiles, without and with Canton features, routed as in step 2. The plain
+   MQBoost model gets the same ordered future-calendar features as the point models; the Canton
+   model does not.
+5. IBUG (tfc.ibug) on each of the four point models: the k = --ibug-k (50) training rows sharing the
+   most leaves with the forecast row (100 sampled trees); [q15, q85] = log1p(forecast) -/+ z * sd of
+   their training targets. Routed as in step 2, then the XGBoost and LightGBM intervals averaged.
+6. Average the MQBoost and IBUG [q15, q85] (before calibration) and calibrate with CQR
+   (tfc.interval): per forecast day, shift each end on the log scale by the conformal 85% quantile
+   of past misses. The calibration rows are the same average built from saved validation
+   predictions (--calibration for MQBoost, --ibug-calibration for IBUG; same models, features and
+   routing) with target days on or before T, from the last --cal-weeks weeks of origins.
+   --ibug-k 0 gives the earlier MQBoost-only interval (MQBoost calibration only).
+7. The interval is widened where needed so it contains the point forecast.
 
 Forecasts cover T+1 .. T+15 for all 20 series (the competition scores days 2-15).
 
@@ -39,6 +42,10 @@ validation runs (both, same tags), e.g. for origins up to 2027-01-09:
     python -m scripts.validate_mqboost --model xgb --params reports/mqboost_best_params_xgb.json \
         --cal-window 3 --cal-path --last-origin 2027-01-09 --folds 60 --tag mq_xgb_winpath_prevhp
     (and the same with --canton --canton-scope other --tag mq_xgb_canton_other_tuned)
+and the IBUG runs (four, tags ibug_xgb, ibug_xgb_canton_other, ibug_lgbm, ibug_lgbm_canton_other):
+    python -m scripts.validate_xgb --model xgb --cal-window 3 --cal-path --ibug 50,200,1000 \
+        --last-origin 2027-01-09 --folds 60 --tag ibug_xgb
+    (--model lgbm for LightGBM; --canton --canton-scope other instead of --cal-window 3 --cal-path)
 """
 import argparse
 import json
@@ -48,30 +55,44 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 
 import scripts.validate_xgb as vx
 from tfc.calendar import canton_calendar
 from tfc.data import DATA_PATH, load_wide
 from tfc.features import build_panel
-from tfc.interval import MIN_CAL, apply_shifts, cqr_shifts
+from tfc.ibug import IBUG
+from tfc.interval import ALPHA, MIN_CAL, apply_shifts, cqr_shifts
 from tfc.seed import set_seed
 
 ROUTED = ["Express Rail Link West Kowloon | Other", "Shenzhen Bay | Other"]
 H = 15
+IBUG_TREES = 100  # as in validate_xgb --ibug
+Z = float(norm.ppf(1 - ALPHA / 2))
+KEY = ["origin", "target_date", "series"]
 
 
-def fit_predict(panel, features, model, origin, seed):
-    """Train one model on rows whose target day is <= origin and forecast the origin's 15 days."""
+def fit_predict(panel, features, model, origin, seed, ibug_k=0):
+    """Train one model on rows whose target day is <= origin and forecast the origin's 15 days.
+
+    With ibug_k > 0 also return the IBUG 70% interval around the forecast (tfc.ibug, 'normal':
+    log1p(forecast) -/+ z * sd of the k nearest training targets), as in scripts/compare_ibug.py."""
     vx.MODEL = model
     vx.FEATURE_LIST = features
     vx.CAT_LEVELS = {c: sorted(panel[c].unique()) for c in vx.CATEGORICAL}
     vx.PARAMS["random_state"] = vx.LGB_PARAMS["random_state"] = seed
-    fitted = vx.fit(panel, origin)
+    fitted, train = vx.fit(panel, origin, return_train=True)
     test = panel[panel["origin"] == origin].copy()
     if len(test) != 20 * H:
         raise ValueError(f"expected {20 * H} forecast rows at origin {origin.date()}, got {len(test)}")
     test["pred"] = np.clip(np.expm1(test["base"] + fitted.predict(vx.design(test))), 0, None)
-    return test.set_index(["target_date", "series"])["pred"]
+    cols = ["pred"]
+    if ibug_k:
+        st = IBUG(fitted, vx.design(train), train["resid"].values, IBUG_TREES, seed).stats(vx.design(test), [ibug_k])
+        c, sd = np.log1p(test["pred"]), st[f"ibug{ibug_k}_sd"]
+        test["ibug_q15"], test["ibug_q85"] = np.expm1(c - Z * sd).clip(lower=0), np.expm1(c + Z * sd)
+        cols += ["ibug_q15", "ibug_q85"]
+    return test.set_index(["target_date", "series"])[cols]
 
 
 def in_canton_window(dates: pd.Index) -> np.ndarray:
@@ -96,25 +117,44 @@ def mq_fit_predict(panel, features, origin, params_path, threads, seed):
     return q
 
 
-def calibration_shifts(paths, origin, weeks):
-    """CQR shifts per forecast day from saved MQBoost validation predictions, routed like the forecast."""
-    key = ["origin", "target_date", "series"]
-    base, canton = (pd.read_csv(p, parse_dates=["origin", "target_date"]).set_index(key).sort_index()
-                    for p in paths)
-    cal = base.copy()
-    sel = in_canton_window(cal.index.get_level_values("target_date")) \
-        & cal.index.get_level_values("series").isin(ROUTED)
-    cols = ["q15", "q50", "q85"]
-    cal.loc[sel, cols] = canton[cols].reindex(cal.index).loc[sel].values
+def read_routed(base_path, canton_path, cols):
+    """Saved validation predictions of a plain and a Canton model, routed like the forecast."""
+    base, canton = (pd.read_csv(p, parse_dates=["origin", "target_date"]).set_index(KEY).sort_index()
+                    for p in (base_path, canton_path))
+    sel = in_canton_window(base.index.get_level_values("target_date")) \
+        & base.index.get_level_values("series").isin(ROUTED)
+    base.loc[sel, cols] = canton[cols].reindex(base.index).loc[sel].values
+    return base
+
+
+def ibug_validation(paths, k):
+    """IBUG XGB+LGBM average [q15, q85] ('normal') from saved validate_xgb --ibug predictions."""
+    parts = []
+    for base_path, canton_path in (paths[:2], paths[2:]):
+        p = read_routed(base_path, canton_path, ["log_center", f"ibug{k}_sd"])
+        c, sd = p["log_center"], p[f"ibug{k}_sd"]
+        parts.append(pd.DataFrame({"q15": np.expm1(c - Z * sd).clip(lower=0), "q85": np.expm1(c + Z * sd)}))
+    return (parts[0] + parts[1].reindex(parts[0].index)) / 2
+
+
+def calibration_shifts(mq_paths, ibug_paths, ibug_k, origin, weeks):
+    """CQR shifts per forecast day from saved validation predictions, built like the forecast:
+    routed MQBoost [q15, q85], averaged with the IBUG interval when ibug_paths are given."""
+    cal = read_routed(*mq_paths, ["q15", "q50", "q85"])
+    if ibug_paths:
+        ib = ibug_validation(ibug_paths, ibug_k).reindex(cal.index)
+        cal = cal[ib["q15"].notna()]
+        ib = ib.loc[cal.index]
+        cal["q15"], cal["q85"] = (cal["q15"] + ib["q15"]) / 2, (cal["q85"] + ib["q85"]) / 2
     cal = cal.reset_index()
     cal = cal[cal["h"].between(2, 15) & cal["y"].notna() & (cal["target_date"] <= origin)
               & (cal["origin"] > origin - pd.Timedelta(weeks=weeks))]
     if cal.empty:
-        raise ValueError(f"no calibration rows with target days on or before {origin.date()} in {paths}")
+        raise ValueError(f"no calibration rows with target days on or before {origin.date()}")
     last = cal["target_date"].max()
     if (origin - last).days > 21:
         warnings.warn(f"the calibration set ends {last.date()}, {(origin - last).days} days before the "
-                      "origin; extend it with validate_mqboost (see the docstring)")
+                      "origin; extend it with validate_mqboost / validate_xgb --ibug (see the docstring)")
     shifts = cqr_shifts(cal)
     if shifts["s_lo"].isna().any():
         warnings.warn(f"fewer than {MIN_CAL} calibration rows for some forecast days; "
@@ -136,7 +176,15 @@ def main():
                     help="leave out the origin-to-target / after-target calendar counts of the plain models")
     ap.add_argument("--xgb-params", default=None, help="JSON file replacing validate_xgb.PARAMS")
     ap.add_argument("--lgbm-params", default=None, help="JSON file replacing validate_xgb.LGB_PARAMS")
-    ap.add_argument("--no-interval", action="store_true", help="point forecast only (skip MQBoost)")
+    ap.add_argument("--no-interval", action="store_true", help="point forecast only (skip MQBoost and IBUG)")
+    ap.add_argument("--ibug-k", type=int, default=50,
+                    help="IBUG neighbours; the interval averages MQBoost and IBUG (0 = MQBoost only)")
+    ap.add_argument("--ibug-calibration", nargs=4, metavar=("XGB", "XGB_CANTON", "LGBM", "LGBM_CANTON"),
+                    default=["reports/validation_predictions_ibug_xgb.csv",
+                             "reports/validation_predictions_ibug_xgb_canton_other.csv",
+                             "reports/validation_predictions_ibug_lgbm.csv",
+                             "reports/validation_predictions_ibug_lgbm_canton_other.csv"],
+                    help="validate_xgb --ibug predictions for the CQR calibration")
     ap.add_argument("--mq-params", default="reports/mqboost_best_params_xgb.json",
                     help="tuned MQBoost (XGBoost) hyperparameters from scripts/tune_mqboost.py")
     ap.add_argument("--calibration", nargs=2, metavar=("BASE_CSV", "CANTON_CSV"),
@@ -167,11 +215,15 @@ def main():
     f_plain = vx.feature_list(cal_window=args.cal_window, cal_path=cal_path)
     f_canton = vx.feature_list(canton=True)
 
-    comp = {}
+    ibug_k = 0 if args.no_interval else args.ibug_k
+    comp, ibug = {}, {}
     for model in ["xgb", "lgbm"]:
-        comp[f"{model}"] = fit_predict(plain, f_plain, model, origin, args.seed)
-        comp[f"{model}_canton"] = fit_predict(canton, f_canton, model, origin, args.seed)
-        print(f"{model}: trained  {time.time() - t0:5.0f}s", flush=True)
+        for name, panel, feats in [(model, plain, f_plain), (f"{model}_canton", canton, f_canton)]:
+            r = fit_predict(panel, feats, model, origin, args.seed, ibug_k)
+            comp[name] = r["pred"]
+            if ibug_k:
+                ibug[name] = r[["ibug_q15", "ibug_q85"]]
+        print(f"{model}: trained{' (+ IBUG)' if ibug_k else ''}  {time.time() - t0:5.0f}s", flush=True)
     out = pd.DataFrame(comp)
 
     dates = out.index.get_level_values("target_date")
@@ -183,7 +235,8 @@ def main():
 
     interval_cols = []
     if not args.no_interval:
-        shifts, n_cal, cal_last = calibration_shifts(args.calibration, origin, args.cal_weeks)
+        shifts, n_cal, cal_last = calibration_shifts(args.calibration, args.ibug_calibration if ibug_k else None,
+                                                     ibug_k, origin, args.cal_weeks)
         # same inputs as the point models (and as the calibration predictions)
         mq_plain = mq_fit_predict(plain, f_plain, origin, args.mq_params, args.threads, args.seed)
         mq_canton = mq_fit_predict(canton, f_canton, origin, args.mq_params, args.threads, args.seed)
@@ -191,16 +244,24 @@ def main():
               f"target days up to {cal_last.date()})", flush=True)
         for q in ["q15", "q50", "q85"]:
             out[f"mq_{q}"] = np.where(routed, mq_canton[q].reindex(out.index), mq_plain[q].reindex(out.index))
+        lo_raw, hi_raw = out["mq_q15"], out["mq_q85"]
+        if ibug_k:
+            # IBUG: per model routed like the point forecast, then the XGB + LGBM average
+            for q in ["ibug_q15", "ibug_q85"]:
+                out[q] = sum(np.where(routed, ibug[f"{m}_canton"][q].reindex(out.index),
+                                      ibug[m][q].reindex(out.index)) for m in ["xgb", "lgbm"]) / 2
+            lo_raw, hi_raw = (out["mq_q15"] + out["ibug_q15"]) / 2, (out["mq_q85"] + out["ibug_q85"]) / 2
         h = (out.index.get_level_values("target_date") - origin).days
         s = shifts.reindex(h)
-        lo, hi = apply_shifts(out["mq_q15"], out["mq_q85"], s["s_lo"].values, s["s_hi"].values)
+        lo, hi = apply_shifts(lo_raw, hi_raw, s["s_lo"].values, s["s_hi"].values)
         # the point forecast comes from another model: keep it inside the interval
         out["interval_widened"] = ((out["forecast"] < lo) | (out["forecast"] > hi)).astype(int)
         out["lower"] = np.minimum(lo, out["forecast"])
         out["upper"] = np.maximum(hi, out["forecast"])
         out["cqr_shift_lo"], out["cqr_shift_hi"] = s["s_lo"].values, s["s_hi"].values
         interval_cols = ["lower", "upper"]
-        extra = ["mq_q15", "mq_q50", "mq_q85", "cqr_shift_lo", "cqr_shift_hi", "interval_widened"]
+        extra = ["mq_q15", "mq_q50", "mq_q85", *(["ibug_q15", "ibug_q85"] if ibug_k else []),
+                 "cqr_shift_lo", "cqr_shift_hi", "interval_widened"]
 
     out = out.reset_index()
     out.insert(0, "origin", origin)

@@ -1,0 +1,487 @@
+2025-26: max |point forecast - saved validation| per IBUG run: ibug_xgb 0, ibug_xgb_canton_other 0, ibug_lgbm 0, ibug_lgbm_canton_other 0
+2024-25: max |point forecast - saved validation| per IBUG run: ibug_xgb 0, ibug_xgb_canton_other 0, ibug_lgbm 0, ibug_lgbm_canton_other 0
+2023-24: max |point forecast - saved validation| per IBUG run: ibug_xgb 0, ibug_xgb_canton_other 0, ibug_lgbm 0, ibug_lgbm_canton_other 0
+
+===== Dec-Apr =====
+--- sWinkler7 ---
+season                                                                   2025-26  2024-25  2023-24   mean
+run                                                                                                      
+Empirical interval                                                         3.030    3.665    6.646  4.447
+IBUG LGBM, k=1000, empirical + CQR                                         2.975    3.743    6.871  4.530
+IBUG LGBM, k=1000, empirical, raw                                          3.128    3.657    6.724  4.503
+IBUG LGBM, k=1000, normal + CQR                                            3.153    3.741    6.625  4.506
+IBUG LGBM, k=1000, normal, raw                                             3.682    3.856    6.576  4.705
+IBUG LGBM, k=200, empirical + CQR                                          2.990    3.835   10.927  5.918
+IBUG LGBM, k=200, empirical, raw                                           3.086    3.712   10.042  5.614
+IBUG LGBM, k=200, normal + CQR                                             3.124    3.767    6.667  4.519
+IBUG LGBM, k=200, normal, raw                                              3.396    3.743    6.645  4.595
+IBUG LGBM, k=50, empirical + CQR                                           3.137    4.078    8.888  5.368
+IBUG LGBM, k=50, empirical, raw                                            3.115    3.950    8.496  5.187
+IBUG LGBM, k=50, normal + CQR                                              3.033    3.785    6.699  4.506
+IBUG LGBM, k=50, normal, raw                                               3.095    3.670    6.727  4.497
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                 2.957    3.668    6.769  4.464
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                 2.957    3.667    6.758  4.461
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                  3.132    3.601    6.570  4.434
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                    3.084    3.656    6.443  4.394
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                    3.080    3.653    6.391  4.375
+IBUG XGB+LGBM avg, k=1000, normal, raw                                     3.601    3.777    6.333  4.570
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                  2.994    3.752    8.891  5.213
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                  2.994    3.750    8.879  5.208
+IBUG XGB+LGBM avg, k=200, empirical, raw                                   3.092    3.653    8.230  4.992
+IBUG XGB+LGBM avg, k=200, normal + CQR                                     3.055    3.685    6.444  4.395
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                     3.053    3.683    6.403  4.380
+IBUG XGB+LGBM avg, k=200, normal, raw                                      3.326    3.678    6.393  4.466
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                   3.110    3.946    7.897  4.984
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                   3.109    3.944    7.892  4.982
+IBUG XGB+LGBM avg, k=50, empirical, raw                                    3.084    3.815    7.485  4.795
+IBUG XGB+LGBM avg, k=50, normal + CQR                                      3.001    3.700    6.490  4.397
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                      3.000    3.699    6.478  4.392
+IBUG XGB+LGBM avg, k=50, normal, raw                                       3.056    3.593    6.479  4.376
+IBUG XGB, k=1000, empirical + CQR                                          3.076    3.700    6.884  4.553
+IBUG XGB, k=1000, empirical, raw                                           3.214    3.638    6.619  4.490
+IBUG XGB, k=1000, normal + CQR                                             3.158    3.691    6.462  4.437
+IBUG XGB, k=1000, normal, raw                                              3.568    3.761    6.285  4.538
+IBUG XGB, k=200, empirical + CQR                                           3.157    3.832    7.019  4.670
+IBUG XGB, k=200, empirical, raw                                            3.206    3.725    6.697  4.543
+IBUG XGB, k=200, normal + CQR                                              3.146    3.734    6.466  4.448
+IBUG XGB, k=200, normal, raw                                               3.330    3.696    6.368  4.465
+IBUG XGB, k=50, empirical + CQR                                            3.317    4.082    7.263  4.888
+IBUG XGB, k=50, empirical, raw                                             3.263    3.954    7.010  4.742
+IBUG XGB, k=50, normal + CQR                                               3.117    3.755    6.522  4.465
+IBUG XGB, k=50, normal, raw                                                3.132    3.638    6.530  4.433
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point    2.941    3.576    6.393  4.303
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point         2.930    3.575    6.543  4.350
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point     2.911    3.578    6.372  4.287
+MQ + IBUG avg k=200: average of the CQR intervals, contains point          2.912    3.580    6.538  4.343
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point      2.880    3.575    6.404  4.286
+MQ + IBUG avg k=50: average of the CQR intervals, contains point           2.882    3.584    6.577  4.348
+MQ-XGB + CQR [tuned, win+path], contains point (current)                   2.963    3.627    6.916  4.502
+--- coverage % ---
+season                                                                   2025-26  2024-25  2023-24
+run                                                                                               
+Empirical interval                                                        65.097   63.984   65.807
+IBUG LGBM, k=1000, empirical + CQR                                        73.043   71.973   69.291
+IBUG LGBM, k=1000, empirical, raw                                         84.651   75.898   57.657
+IBUG LGBM, k=1000, normal + CQR                                           67.384   69.434   62.500
+IBUG LGBM, k=1000, normal, raw                                            91.202   82.480   72.067
+IBUG LGBM, k=200, empirical + CQR                                         73.333   72.461   70.354
+IBUG LGBM, k=200, empirical, raw                                          81.822   73.457   57.992
+IBUG LGBM, k=200, normal + CQR                                            70.116   72.109   66.713
+IBUG LGBM, k=200, normal, raw                                             87.306   78.867   67.185
+IBUG LGBM, k=50, empirical + CQR                                          69.922   71.113   70.118
+IBUG LGBM, k=50, empirical, raw                                           72.849   65.117   52.697
+IBUG LGBM, k=50, normal + CQR                                             69.981   72.148   68.228
+IBUG LGBM, k=50, normal, raw                                              80.233   72.773   60.512
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                74.031   72.305   68.524
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                74.031   72.305   68.602
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                 85.194   76.504   56.280
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                   68.178   69.707   61.476
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                   68.275   69.727   61.693
+IBUG XGB+LGBM avg, k=1000, normal, raw                                    91.337   82.617   69.449
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                 73.818   73.477   68.898
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                 73.818   73.496   68.957
+IBUG XGB+LGBM avg, k=200, empirical, raw                                  82.306   74.961   56.319
+IBUG XGB+LGBM avg, k=200, normal + CQR                                    70.930   71.992   65.492
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                    70.950   71.992   65.669
+IBUG XGB+LGBM avg, k=200, normal, raw                                     87.422   79.180   64.980
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                  71.764   71.895   69.980
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                  71.783   71.934   70.020
+IBUG XGB+LGBM avg, k=50, empirical, raw                                   73.915   67.578   52.185
+IBUG XGB+LGBM avg, k=50, normal + CQR                                     70.756   72.148   66.811
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                     70.775   72.148   66.870
+IBUG XGB+LGBM avg, k=50, normal, raw                                      80.717   73.320   59.094
+IBUG XGB, k=1000, empirical + CQR                                         74.748   72.246   67.756
+IBUG XGB, k=1000, empirical, raw                                          83.857   75.293   53.169
+IBUG XGB, k=1000, normal + CQR                                            69.903   69.297   63.346
+IBUG XGB, k=1000, normal, raw                                             89.651   81.484   65.059
+IBUG XGB, k=200, empirical + CQR                                          73.760   73.516   67.972
+IBUG XGB, k=200, empirical, raw                                           80.504   74.258   52.697
+IBUG XGB, k=200, normal + CQR                                             71.357   71.680   64.685
+IBUG XGB, k=200, normal, raw                                              85.388   77.988   60.236
+IBUG XGB, k=50, empirical + CQR                                           71.357   71.797   68.878
+IBUG XGB, k=50, empirical, raw                                            70.930   65.254   48.898
+IBUG XGB, k=50, normal + CQR                                              71.550   72.168   66.890
+IBUG XGB, k=50, normal, raw                                               78.469   72.012   54.902
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point   67.636   68.301   63.248
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point        69.729   69.688   65.217
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point    69.264   69.316   65.276
+MQ + IBUG avg k=200: average of the CQR intervals, contains point         71.725   70.664   66.890
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point     70.213   69.609   66.575
+MQ + IBUG avg k=50: average of the CQR intervals, contains point          71.957   70.664   67.638
+MQ-XGB + CQR [tuned, win+path], contains point (current)                  68.198   67.578   66.083
+--- rel. width % ---
+season                                                                   2025-26  2024-25  2023-24
+run                                                                                               
+Empirical interval                                                        26.671   36.188   69.554
+IBUG LGBM, k=1000, empirical + CQR                                        36.336   45.516   82.659
+IBUG LGBM, k=1000, empirical, raw                                         46.232   47.790   66.197
+IBUG LGBM, k=1000, normal + CQR                                           33.580   43.248   65.862
+IBUG LGBM, k=1000, normal, raw                                            57.952   56.405   81.509
+IBUG LGBM, k=200, empirical + CQR                                         36.051   49.517   89.392
+IBUG LGBM, k=200, empirical, raw                                          43.010   48.221   69.286
+IBUG LGBM, k=200, normal + CQR                                            35.218   47.142   72.460
+IBUG LGBM, k=200, normal, raw                                             50.786   52.538   75.499
+IBUG LGBM, k=50, empirical + CQR                                          35.476   51.796   90.074
+IBUG LGBM, k=50, empirical, raw                                           36.673   44.039   62.840
+IBUG LGBM, k=50, normal + CQR                                             33.852   47.184   76.146
+IBUG LGBM, k=50, normal, raw                                              41.134   46.057   67.293
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                36.565   45.162   79.631
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                36.565   45.163   79.679
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                 46.218   47.547   61.052
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                   32.660   41.988   63.110
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                   32.681   42.006   63.273
+IBUG XGB+LGBM avg, k=1000, normal, raw                                    56.273   54.968   74.048
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                 36.751   48.820   83.662
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                 36.752   48.827   83.737
+IBUG XGB+LGBM avg, k=200, empirical, raw                                  43.508   48.257   62.314
+IBUG XGB+LGBM avg, k=200, normal + CQR                                    34.666   45.669   67.267
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                    34.671   45.676   67.420
+IBUG XGB+LGBM avg, k=200, normal, raw                                     49.783   51.785   68.647
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                  35.611   51.171   85.138
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                  35.618   51.180   85.177
+IBUG XGB+LGBM avg, k=50, empirical, raw                                   37.212   44.856   57.494
+IBUG XGB+LGBM avg, k=50, normal + CQR                                     34.143   46.723   71.299
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                     34.144   46.723   71.389
+IBUG XGB+LGBM avg, k=50, normal, raw                                      41.082   46.077   61.480
+IBUG XGB, k=1000, empirical + CQR                                         37.896   45.946   79.475
+IBUG XGB, k=1000, empirical, raw                                          46.203   47.303   55.906
+IBUG XGB, k=1000, normal + CQR                                            34.743   42.430   64.280
+IBUG XGB, k=1000, normal, raw                                             54.594   53.531   66.587
+IBUG XGB, k=200, empirical + CQR                                          38.768   49.817   81.713
+IBUG XGB, k=200, empirical, raw                                           44.007   48.293   55.342
+IBUG XGB, k=200, normal + CQR                                             36.520   46.430   66.726
+IBUG XGB, k=200, normal, raw                                              48.781   51.032   61.795
+IBUG XGB, k=50, empirical + CQR                                           38.597   53.508   85.525
+IBUG XGB, k=50, empirical, raw                                            37.752   45.672   52.147
+IBUG XGB, k=50, normal + CQR                                              36.233   48.473   71.383
+IBUG XGB, k=50, normal, raw                                               41.031   46.096   55.666
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point   29.727   38.986   65.887
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point        31.085   40.284   70.546
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point    30.580   40.990   67.846
+MQ + IBUG avg k=200: average of the CQR intervals, contains point         32.087   42.124   72.624
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point     30.508   41.558   69.882
+MQ + IBUG avg k=50: average of the CQR intervals, contains point          31.825   42.651   74.610
+MQ-XGB + CQR [tuned, win+path], contains point (current)                  29.514   38.581   77.871
+
+===== Dec-Apr, holiday =====
+--- sWinkler7 ---
+season                                                                   2025-26  2024-25  2023-24   mean
+run                                                                                                      
+Empirical interval                                                         5.588    4.457    9.009  6.351
+IBUG LGBM, k=1000, empirical + CQR                                         5.295    5.197   10.497  6.996
+IBUG LGBM, k=1000, empirical, raw                                          5.224    5.165    9.659  6.683
+IBUG LGBM, k=1000, normal + CQR                                            5.123    4.943    9.466  6.511
+IBUG LGBM, k=1000, normal, raw                                             5.338    5.214    9.207  6.587
+IBUG LGBM, k=200, empirical + CQR                                          5.226    5.155   11.010  7.131
+IBUG LGBM, k=200, empirical, raw                                           5.129    4.992    9.948  6.690
+IBUG LGBM, k=200, normal + CQR                                             5.183    4.954    9.536  6.558
+IBUG LGBM, k=200, normal, raw                                              5.228    5.034    9.304  6.522
+IBUG LGBM, k=50, empirical + CQR                                           5.495    5.386   11.253  7.378
+IBUG LGBM, k=50, empirical, raw                                            5.317    5.215   10.158  6.897
+IBUG LGBM, k=50, normal + CQR                                              5.113    4.933    9.578  6.541
+IBUG LGBM, k=50, normal, raw                                               4.973    4.762    9.130  6.288
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                 5.335    4.844   10.277  6.819
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                 5.335    4.844   10.277  6.819
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                  5.226    4.834    9.211  6.424
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                    5.231    4.622    9.233  6.362
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                    5.229    4.622    9.188  6.346
+IBUG XGB+LGBM avg, k=1000, normal, raw                                     5.304    4.943    8.720  6.322
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                  5.325    4.887   10.649  6.954
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                  5.325    4.885   10.650  6.954
+IBUG XGB+LGBM avg, k=200, empirical, raw                                   5.198    4.748    9.455  6.467
+IBUG XGB+LGBM avg, k=200, normal + CQR                                     5.202    4.695    9.318  6.405
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                     5.201    4.695    9.306  6.401
+IBUG XGB+LGBM avg, k=200, normal, raw                                      5.191    4.816    8.878  6.295
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                   5.544    4.956   10.690  7.063
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                   5.544    4.952   10.690  7.062
+IBUG XGB+LGBM avg, k=50, empirical, raw                                    5.290    4.730    9.275  6.432
+IBUG XGB+LGBM avg, k=50, normal + CQR                                      5.113    4.666    9.404  6.395
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                      5.113    4.666    9.402  6.394
+IBUG XGB+LGBM avg, k=50, normal, raw                                       4.983    4.528    8.769  6.094
+IBUG XGB, k=1000, empirical + CQR                                          5.544    4.781   10.496  6.940
+IBUG XGB, k=1000, empirical, raw                                           5.360    4.723    9.013  6.365
+IBUG XGB, k=1000, normal + CQR                                             5.502    4.559    9.384  6.482
+IBUG XGB, k=1000, normal, raw                                              5.407    4.822    8.501  6.243
+IBUG XGB, k=200, empirical + CQR                                           5.600    4.942   11.054  7.198
+IBUG XGB, k=200, empirical, raw                                            5.403    4.761    9.249  6.471
+IBUG XGB, k=200, normal + CQR                                              5.401    4.678    9.606  6.562
+IBUG XGB, k=200, normal, raw                                               5.297    4.747    8.684  6.243
+IBUG XGB, k=50, empirical + CQR                                            5.837    5.098   11.173  7.369
+IBUG XGB, k=50, empirical, raw                                             5.580    4.819    9.183  6.528
+IBUG XGB, k=50, normal + CQR                                               5.320    4.706    9.676  6.567
+IBUG XGB, k=50, normal, raw                                                5.142    4.512    8.665  6.106
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point    5.329    4.420    8.754  6.168
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point         5.283    4.454    8.974  6.237
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point     5.275    4.455    8.812  6.181
+MQ + IBUG avg k=200: average of the CQR intervals, contains point          5.245    4.468    9.032  6.248
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point      5.221    4.406    8.818  6.148
+MQ + IBUG avg k=50: average of the CQR intervals, contains point           5.169    4.427    9.066  6.221
+MQ-XGB + CQR [tuned, win+path], contains point (current)                   5.542    4.446    9.045  6.344
+--- coverage % ---
+season                                                                   2025-26  2024-25  2023-24
+run                                                                                               
+Empirical interval                                                        44.706   53.462   58.333
+IBUG LGBM, k=1000, empirical + CQR                                        67.647   69.423   72.222
+IBUG LGBM, k=1000, empirical, raw                                         77.794   73.269   67.963
+IBUG LGBM, k=1000, normal + CQR                                           66.176   70.577   68.519
+IBUG LGBM, k=1000, normal, raw                                            85.735   79.615   78.519
+IBUG LGBM, k=200, empirical + CQR                                         71.765   73.269   77.222
+IBUG LGBM, k=200, empirical, raw                                          76.765   73.269   72.037
+IBUG LGBM, k=200, normal + CQR                                            68.971   73.077   73.333
+IBUG LGBM, k=200, normal, raw                                             82.059   79.038   77.037
+IBUG LGBM, k=50, empirical + CQR                                          62.794   68.654   72.963
+IBUG LGBM, k=50, empirical, raw                                           66.618   65.000   62.963
+IBUG LGBM, k=50, normal + CQR                                             66.176   72.308   73.889
+IBUG LGBM, k=50, normal, raw                                              76.618   73.462   71.111
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                69.559   71.923   73.333
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                69.559   71.923   73.333
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                 78.235   75.385   67.222
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                   66.471   72.115   68.148
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                   66.471   72.115   68.704
+IBUG XGB+LGBM avg, k=1000, normal, raw                                    84.706   81.154   75.741
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                 70.882   74.808   75.741
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                 70.882   74.808   75.741
+IBUG XGB+LGBM avg, k=200, empirical, raw                                  76.471   75.385   72.037
+IBUG XGB+LGBM avg, k=200, normal + CQR                                    69.412   75.385   72.778
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                    69.412   75.385   72.778
+IBUG XGB+LGBM avg, k=200, normal, raw                                     81.324   80.192   74.259
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                  64.559   74.615   76.481
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                  64.559   74.808   76.481
+IBUG XGB+LGBM avg, k=50, empirical, raw                                   66.176   71.154   65.926
+IBUG XGB+LGBM avg, k=50, normal + CQR                                     68.382   74.615   74.630
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                     68.382   74.615   74.630
+IBUG XGB+LGBM avg, k=50, normal, raw                                      76.029   75.769   71.852
+IBUG XGB, k=1000, empirical + CQR                                         69.706   72.308   72.222
+IBUG XGB, k=1000, empirical, raw                                          76.324   75.192   64.630
+IBUG XGB, k=1000, normal + CQR                                            66.176   73.269   70.185
+IBUG XGB, k=1000, normal, raw                                             81.912   79.615   72.222
+IBUG XGB, k=200, empirical + CQR                                          68.529   74.231   74.074
+IBUG XGB, k=200, empirical, raw                                           74.412   74.231   67.963
+IBUG XGB, k=200, normal + CQR                                             69.118   76.346   71.667
+IBUG XGB, k=200, normal, raw                                              79.559   79.423   69.815
+IBUG XGB, k=50, empirical + CQR                                           64.706   72.692   74.444
+IBUG XGB, k=50, empirical, raw                                            64.706   68.077   63.519
+IBUG XGB, k=50, normal + CQR                                              67.794   74.808   73.704
+IBUG XGB, k=50, normal, raw                                               73.971   73.654   69.074
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point   61.176   70.000   67.778
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point        61.765   70.192   68.889
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point    62.059   70.000   69.074
+MQ + IBUG avg k=200: average of the CQR intervals, contains point         63.529   71.154   70.926
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point     61.324   70.769   70.556
+MQ + IBUG avg k=50: average of the CQR intervals, contains point          62.941   71.154   71.296
+MQ-XGB + CQR [tuned, win+path], contains point (current)                  54.265   65.577   67.222
+--- rel. width % ---
+season                                                                   2025-26  2024-25  2023-24
+run                                                                                               
+Empirical interval                                                        26.868   33.851   63.183
+IBUG LGBM, k=1000, empirical + CQR                                        64.568   72.509  122.918
+IBUG LGBM, k=1000, empirical, raw                                         75.457   73.763  106.189
+IBUG LGBM, k=1000, normal + CQR                                           54.234   66.391   92.883
+IBUG LGBM, k=1000, normal, raw                                            81.101   78.421  109.734
+IBUG LGBM, k=200, empirical + CQR                                         60.641   72.833  127.623
+IBUG LGBM, k=200, empirical, raw                                          67.806   70.025  107.099
+IBUG LGBM, k=200, normal + CQR                                            54.982   70.779  101.533
+IBUG LGBM, k=200, normal, raw                                             72.098   74.927  105.182
+IBUG LGBM, k=50, empirical + CQR                                          57.095   69.722  117.793
+IBUG LGBM, k=50, empirical, raw                                           58.227   61.402   89.913
+IBUG LGBM, k=50, normal + CQR                                             53.787   66.407   98.180
+IBUG LGBM, k=50, normal, raw                                              61.827   64.426   89.627
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                62.919   69.335  113.796
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                62.919   69.338  113.802
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                 73.678   70.669   94.493
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                   53.674   62.601   86.555
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                   53.690   62.601   86.680
+IBUG XGB+LGBM avg, k=1000, normal, raw                                    79.705   74.946   97.631
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                 60.167   70.910  119.133
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                 60.167   70.925  119.136
+IBUG XGB+LGBM avg, k=200, empirical, raw                                  67.076   68.822   97.070
+IBUG XGB+LGBM avg, k=200, normal + CQR                                    55.242   67.332   93.069
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                    55.242   67.332   93.121
+IBUG XGB+LGBM avg, k=200, normal, raw                                     71.695   72.379   95.125
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                  55.378   67.792  113.327
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                  55.378   67.825  113.328
+IBUG XGB+LGBM avg, k=50, empirical, raw                                   56.931   60.946   85.432
+IBUG XGB+LGBM avg, k=50, normal + CQR                                     53.545   64.437   94.288
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                     53.545   64.437   94.298
+IBUG XGB+LGBM avg, k=50, normal, raw                                      61.169   63.194   84.458
+IBUG XGB, k=1000, empirical + CQR                                         62.724   67.432  108.069
+IBUG XGB, k=1000, empirical, raw                                          71.899   67.574   82.796
+IBUG XGB, k=1000, normal + CQR                                            56.167   61.463   83.396
+IBUG XGB, k=1000, normal, raw                                             78.309   71.471   85.529
+IBUG XGB, k=200, empirical + CQR                                          60.966   70.446  116.078
+IBUG XGB, k=200, empirical, raw                                           66.345   67.619   87.040
+IBUG XGB, k=200, normal + CQR                                             57.684   66.407   90.295
+IBUG XGB, k=200, normal, raw                                              71.291   69.831   85.069
+IBUG XGB, k=50, empirical + CQR                                           56.561   68.491  116.687
+IBUG XGB, k=50, empirical, raw                                            55.635   60.489   80.950
+IBUG XGB, k=50, normal + CQR                                              55.109   64.984   95.408
+IBUG XGB, k=50, normal, raw                                               60.510   61.962   79.289
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point   47.000   56.540   79.328
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point        48.720   57.748   84.287
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point    47.606   59.191   82.777
+MQ + IBUG avg k=200: average of the CQR intervals, contains point         49.504   60.114   87.507
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point     46.980   57.955   83.136
+MQ + IBUG avg k=50: average of the CQR intervals, contains point          48.655   58.666   88.101
+MQ-XGB + CQR [tuned, win+path], contains point (current)                  43.771   52.896   81.974
+
+===== all days =====
+--- sWinkler7 ---
+season                                                                   2025-26  2024-25  2023-24   mean
+run                                                                                                      
+Empirical interval                                                         2.956    3.799    6.775  4.510
+IBUG LGBM, k=1000, empirical + CQR                                         2.969    3.870    6.992  4.610
+IBUG LGBM, k=1000, empirical, raw                                          3.030    3.788    6.876  4.565
+IBUG LGBM, k=1000, normal + CQR                                            3.208    3.857    6.746  4.604
+IBUG LGBM, k=1000, normal, raw                                             3.646    3.972    6.728  4.782
+IBUG LGBM, k=200, empirical + CQR                                          2.988    3.956   11.058  6.001
+IBUG LGBM, k=200, empirical, raw                                           3.004    3.832   10.205  5.680
+IBUG LGBM, k=200, normal + CQR                                             3.246    3.881    6.782  4.636
+IBUG LGBM, k=200, normal, raw                                              3.437    3.858    6.796  4.697
+IBUG LGBM, k=50, empirical + CQR                                           3.096    4.215    9.062  5.458
+IBUG LGBM, k=50, empirical, raw                                            3.069    4.086    8.703  5.286
+IBUG LGBM, k=50, normal + CQR                                              3.263    3.899    6.817  4.660
+IBUG LGBM, k=50, normal, raw                                               3.289    3.782    6.887  4.653
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                 2.941    3.789    6.869  4.533
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                 2.941    3.788    6.859  4.529
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                  3.006    3.726    6.703  4.478
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                    3.110    3.764    6.549  4.475
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                    3.105    3.761    6.497  4.454
+IBUG XGB+LGBM avg, k=1000, normal, raw                                     3.535    3.890    6.469  4.631
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                  2.958    3.865    8.999  5.274
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                  2.958    3.863    8.986  5.269
+IBUG XGB+LGBM avg, k=200, empirical, raw                                   2.974    3.766    8.367  5.036
+IBUG XGB+LGBM avg, k=200, normal + CQR                                     3.165    3.793    6.549  4.502
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                     3.162    3.791    6.508  4.487
+IBUG XGB+LGBM avg, k=200, normal, raw                                      3.350    3.790    6.531  4.557
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                   3.035    4.081    8.039  5.052
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                   3.035    4.079    8.034  5.049
+IBUG XGB+LGBM avg, k=50, empirical, raw                                    3.004    3.948    7.667  4.873
+IBUG XGB+LGBM avg, k=50, normal + CQR                                      3.176    3.808    6.596  4.527
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                      3.176    3.808    6.583  4.522
+IBUG XGB+LGBM avg, k=50, normal, raw                                       3.200    3.697    6.627  4.508
+IBUG XGB, k=1000, empirical + CQR                                          3.015    3.818    6.976  4.603
+IBUG XGB, k=1000, empirical, raw                                           3.059    3.760    6.737  4.519
+IBUG XGB, k=1000, normal + CQR                                             3.151    3.797    6.563  4.504
+IBUG XGB, k=1000, normal, raw                                              3.485    3.876    6.413  4.591
+IBUG XGB, k=200, empirical + CQR                                           3.061    3.941    7.117  4.706
+IBUG XGB, k=200, empirical, raw                                            3.057    3.834    6.815  4.569
+IBUG XGB, k=200, normal + CQR                                              3.228    3.839    6.564  4.544
+IBUG XGB, k=200, normal, raw                                               3.352    3.808    6.498  4.553
+IBUG XGB, k=50, empirical + CQR                                            3.166    4.214    7.392  4.924
+IBUG XGB, k=50, empirical, raw                                             3.133    4.086    7.173  4.797
+IBUG XGB, k=50, normal + CQR                                               3.243    3.859    6.623  4.575
+IBUG XGB, k=50, normal, raw                                                3.234    3.738    6.668  4.546
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point    2.877    3.685    6.487  4.349
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point         2.867    3.682    6.637  4.395
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point     2.886    3.685    6.465  4.345
+MQ + IBUG avg k=200: average of the CQR intervals, contains point          2.881    3.684    6.633  4.400
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point      2.892    3.680    6.498  4.357
+MQ + IBUG avg k=50: average of the CQR intervals, contains point           2.890    3.686    6.671  4.416
+MQ-XGB + CQR [tuned, win+path], contains point (current)                   2.846    3.735    7.006  4.529
+--- coverage % ---
+season                                                                   2025-26  2024-25  2023-24
+run                                                                                               
+Empirical interval                                                        67.016   64.022   66.273
+IBUG LGBM, k=1000, empirical + CQR                                        67.149   72.288   69.982
+IBUG LGBM, k=1000, empirical, raw                                         80.428   76.144   57.897
+IBUG LGBM, k=1000, normal + CQR                                           67.068   69.742   62.989
+IBUG LGBM, k=1000, normal, raw                                            90.111   82.620   72.048
+IBUG LGBM, k=200, empirical + CQR                                         67.378   72.491   71.052
+IBUG LGBM, k=200, empirical, raw                                          76.979   73.450   58.118
+IBUG LGBM, k=200, normal + CQR                                            67.393   72.232   67.066
+IBUG LGBM, k=200, normal, raw                                             85.539   78.948   67.122
+IBUG LGBM, k=50, empirical + CQR                                          67.157   71.144   70.369
+IBUG LGBM, k=50, empirical, raw                                           69.010   65.148   52.565
+IBUG LGBM, k=50, normal + CQR                                             67.740   72.159   68.561
+IBUG LGBM, k=50, normal, raw                                              78.331   72.786   60.351
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                67.260   72.786   69.336
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                67.267   72.786   69.410
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                 80.561   76.771   56.716
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                   66.809   70.037   62.232
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                   66.876   70.055   62.435
+IBUG XGB+LGBM avg, k=1000, normal, raw                                    90.266   82.860   69.557
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                 67.326   73.653   69.723
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                 67.326   73.672   69.779
+IBUG XGB+LGBM avg, k=200, empirical, raw                                  77.408   75.148   56.661
+IBUG XGB+LGBM avg, k=200, normal + CQR                                    67.659   72.251   66.089
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                    67.674   72.251   66.255
+IBUG XGB+LGBM avg, k=200, normal, raw                                     85.517   79.336   65.055
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                  67.555   71.937   70.387
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                  67.563   71.974   70.424
+IBUG XGB+LGBM avg, k=50, empirical, raw                                   69.919   67.675   52.103
+IBUG XGB+LGBM avg, k=50, normal + CQR                                     68.021   72.269   67.306
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                     68.028   72.269   67.362
+IBUG XGB+LGBM avg, k=50, normal, raw                                      78.575   73.450   59.004
+IBUG XGB, k=1000, empirical + CQR                                         67.378   72.694   68.690
+IBUG XGB, k=1000, empirical, raw                                          79.321   75.683   53.911
+IBUG XGB, k=1000, normal + CQR                                            67.592   69.889   64.133
+IBUG XGB, k=1000, normal, raw                                             88.405   81.771   65.332
+IBUG XGB, k=200, empirical + CQR                                          67.563   73.727   68.838
+IBUG XGB, k=200, empirical, raw                                           75.613   74.631   53.376
+IBUG XGB, k=200, normal + CQR                                             68.154   72.066   65.406
+IBUG XGB, k=200, normal, raw                                              83.375   78.303   60.498
+IBUG XGB, k=50, empirical + CQR                                           68.109   71.790   69.428
+IBUG XGB, k=50, empirical, raw                                            67.400   65.480   49.077
+IBUG XGB, k=50, normal + CQR                                              68.390   72.380   67.528
+IBUG XGB, k=50, normal, raw                                               76.049   72.177   55.148
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point   66.950   68.598   64.170
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point        69.239   69.963   66.089
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point    67.526   69.576   66.218
+MQ + IBUG avg k=200: average of the CQR intervals, contains point         69.993   70.886   67.768
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point     68.287   69.760   67.509
+MQ + IBUG avg k=50: average of the CQR intervals, contains point          70.458   70.812   68.524
+MQ-XGB + CQR [tuned, win+path], contains point (current)                  67.275   67.804   67.214
+--- rel. width % ---
+season                                                                   2025-26  2024-25  2023-24
+run                                                                                               
+Empirical interval                                                        28.424   35.989   68.146
+IBUG LGBM, k=1000, empirical + CQR                                        32.697   47.222   81.453
+IBUG LGBM, k=1000, empirical, raw                                         42.140   49.757   65.762
+IBUG LGBM, k=1000, normal + CQR                                           34.638   44.189   64.802
+IBUG LGBM, k=1000, normal, raw                                            57.800   57.478   80.181
+IBUG LGBM, k=200, empirical + CQR                                         32.468   50.408   88.047
+IBUG LGBM, k=200, empirical, raw                                          39.022   49.365   68.921
+IBUG LGBM, k=200, normal + CQR                                            36.969   47.800   71.327
+IBUG LGBM, k=200, normal, raw                                             51.956   53.463   74.484
+IBUG LGBM, k=50, empirical + CQR                                          33.157   51.665   88.576
+IBUG LGBM, k=50, empirical, raw                                           33.882   44.220   62.362
+IBUG LGBM, k=50, normal + CQR                                             38.368   47.323   74.840
+IBUG LGBM, k=50, normal, raw                                              45.359   46.481   66.404
+IBUG XGB+LGBM avg, k=1000, empirical + CQR                                32.534   46.886   78.819
+IBUG XGB+LGBM avg, k=1000, empirical + CQR, contains point                32.534   46.887   78.864
+IBUG XGB+LGBM avg, k=1000, empirical, raw                                 42.046   49.556   61.116
+IBUG XGB+LGBM avg, k=1000, normal + CQR                                   33.967   42.935   62.396
+IBUG XGB+LGBM avg, k=1000, normal + CQR, contains point                   34.003   42.951   62.547
+IBUG XGB+LGBM avg, k=1000, normal, raw                                    56.498   56.076   73.228
+IBUG XGB+LGBM avg, k=200, empirical + CQR                                 32.467   49.693   82.747
+IBUG XGB+LGBM avg, k=200, empirical + CQR, contains point                 32.469   49.700   82.816
+IBUG XGB+LGBM avg, k=200, empirical, raw                                  39.062   49.446   62.445
+IBUG XGB+LGBM avg, k=200, normal + CQR                                    36.500   46.420   66.595
+IBUG XGB+LGBM avg, k=200, normal + CQR, contains point                    36.514   46.426   66.737
+IBUG XGB+LGBM avg, k=200, normal, raw                                     51.186   52.800   68.123
+IBUG XGB+LGBM avg, k=50, empirical + CQR                                  32.728   51.123   83.912
+IBUG XGB+LGBM avg, k=50, empirical + CQR, contains point                  32.733   51.132   83.948
+IBUG XGB+LGBM avg, k=50, empirical, raw                                   33.997   45.128   57.368
+IBUG XGB+LGBM avg, k=50, normal + CQR                                     37.858   46.953   70.408
+IBUG XGB+LGBM avg, k=50, normal + CQR, contains point                     37.861   46.953   70.492
+IBUG XGB+LGBM avg, k=50, normal, raw                                      44.768   46.584   61.047
+IBUG XGB, k=1000, empirical + CQR                                         33.577   47.682   78.991
+IBUG XGB, k=1000, empirical, raw                                          41.953   49.356   56.471
+IBUG XGB, k=1000, normal + CQR                                            35.792   43.439   63.849
+IBUG XGB, k=1000, normal, raw                                             55.196   54.674   66.275
+IBUG XGB, k=200, empirical + CQR                                          33.939   50.707   81.163
+IBUG XGB, k=200, empirical, raw                                           39.103   49.527   55.969
+IBUG XGB, k=200, normal + CQR                                             38.261   47.280   66.398
+IBUG XGB, k=200, normal, raw                                              50.416   52.136   61.762
+IBUG XGB, k=50, empirical + CQR                                           35.072   53.524   84.436
+IBUG XGB, k=50, empirical, raw                                            34.113   46.036   52.374
+IBUG XGB, k=50, normal + CQR                                              39.375   48.761   70.802
+IBUG XGB, k=50, normal, raw                                               44.176   46.687   55.691
+MQ + IBUG avg k=1000: CQR of the averaged raw intervals, contains point   30.019   39.877   65.263
+MQ + IBUG avg k=1000: average of the CQR intervals, contains point        31.418   41.138   69.663
+MQ + IBUG avg k=200: CQR of the averaged raw intervals, contains point    31.119   41.773   67.244
+MQ + IBUG avg k=200: average of the CQR intervals, contains point         32.684   42.881   71.763
+MQ + IBUG avg k=50: CQR of the averaged raw intervals, contains point     31.972   42.049   69.185
+MQ + IBUG avg k=50: average of the CQR intervals, contains point          33.364   43.147   73.641
+MQ-XGB + CQR [tuned, win+path], contains point (current)                  28.893   39.343   76.829
+
