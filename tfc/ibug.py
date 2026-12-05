@@ -57,10 +57,14 @@ class IBUG:
                     lo, hi = np.searchsorted(col, leaf, "left"), np.searchsorted(col, leaf, "right")
                     rows = np.flatnonzero(tl[:, j] == leaf)
                     aff[np.ix_(rows, self.order[lo:hi, j])] += 1
-            # top k_max by affinity, then sort them by affinity (descending)
-            top = np.argpartition(-aff.astype(np.int32), k_max - 1, axis=1)[:, :k_max]
-            a = np.take_along_axis(aff, top, axis=1)
-            out[s:s + chunk] = np.take_along_axis(top, np.argsort(-a.astype(np.int32), axis=1, kind="stable"), axis=1)
+            # top k_max by affinity; ties broken by training-row order, so the choice does not depend
+            # on the hardware (np.argpartition breaks ties differently on different CPUs)
+            for r in range(len(tl)):
+                row = aff[r]
+                thr = np.partition(row, n - k_max)[n - k_max]  # k_max-th largest affinity
+                cand = np.flatnonzero(row >= thr)
+                order = np.lexsort((cand, -row[cand].astype(np.int32)))  # affinity desc, then row
+                out[s + r] = cand[order[:k_max]]
         return out
 
     def stats(self, x_test: pd.DataFrame, ks) -> pd.DataFrame:

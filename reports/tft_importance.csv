@@ -1,0 +1,68 @@
+kind,input,weight
+static,series,0.22318816184997559
+static,control point,0.24832095205783844
+static,Mainland / Other,0.1869238317012787
+static,log level (28d),0.11957892775535583
+static,log volatility (28d),0.1427166610956192
+static,zero-day share (28d),0.07927147299051285
+encoder (past days),dow,0.03331983834505081
+encoder (past days),month,0.010742248967289925
+encoder (past days),cn_holiday_code,0.012539518065750599
+encoder (past days),dom,0.027056487277150154
+encoder (past days),doy,0.017471302300691605
+encoder (past days),cn_off,0.0229879692196846
+encoder (past days),cn_legal,0.015664778649806976
+encoder (past days),cn_makeup,0.01080888882279396
+encoder (past days),cn_block_len,0.031154273077845573
+encoder (past days),cn_block_pos,0.01275169849395752
+encoder (past days),cn_block_rem,0.015591561794281006
+encoder (past days),cn_long_block,0.012222550809383392
+encoder (past days),cn_days_to_long,0.16203497350215912
+encoder (past days),cn_days_since_long,0.015761513262987137
+encoder (past days),hk_holiday,0.011052132584154606
+encoder (past days),hk_off,0.017078297212719917
+encoder (past days),hk_days_to_hol,0.04858292639255524
+encoder (past days),hk_days_since_hol,0.023691484704613686
+encoder (past days),cny_rel,0.021699441596865654
+encoder (past days),cny_near,0.015130238607525826
+encoder (past days),special,0.012597430497407913
+encoder (past days),cf_phase,0.013682693243026733
+encoder (past days),cf_day,0.015026159584522247
+encoder (past days),cf_days_to_end,0.012071825563907623
+encoder (past days),cf_days_since_end,0.03272268921136856
+encoder (past days),cf_session_day,0.00972264725714922
+encoder (past days),cf_near,0.013383987359702587
+encoder (past days),same-weekday baseline,0.10169824212789536
+encoder (past days),position in window,0.0493963398039341
+encoder (past days),log1p(y) - level,0.12216100096702576
+encoder (past days),missing,0.0260575283318758
+encoder (past days),zero,0.054137371480464935
+decoder (forecast days),dow,0.015318550169467926
+decoder (forecast days),month,0.015004132874310017
+decoder (forecast days),cn_holiday_code,0.12157730013132095
+decoder (forecast days),dom,0.05484787002205849
+decoder (forecast days),doy,0.0291818305850029
+decoder (forecast days),cn_off,0.035225383937358856
+decoder (forecast days),cn_legal,0.012984215281903744
+decoder (forecast days),cn_makeup,0.016202764585614204
+decoder (forecast days),cn_block_len,0.021803563460707664
+decoder (forecast days),cn_block_pos,0.02336701937019825
+decoder (forecast days),cn_block_rem,0.037260837852954865
+decoder (forecast days),cn_long_block,0.013815553858876228
+decoder (forecast days),cn_days_to_long,0.025714408606290817
+decoder (forecast days),cn_days_since_long,0.03404863923788071
+decoder (forecast days),hk_holiday,0.08573030680418015
+decoder (forecast days),hk_off,0.019967518746852875
+decoder (forecast days),hk_days_to_hol,0.10540840774774551
+decoder (forecast days),hk_days_since_hol,0.025958465412259102
+decoder (forecast days),cny_rel,0.026710517704486847
+decoder (forecast days),cny_near,0.018282653763890266
+decoder (forecast days),special,0.02917485684156418
+decoder (forecast days),cf_phase,0.014552734792232513
+decoder (forecast days),cf_day,0.028463352471590042
+decoder (forecast days),cf_days_to_end,0.021704362705349922
+decoder (forecast days),cf_days_since_end,0.011946892365813255
+decoder (forecast days),cf_session_day,0.015837732702493668
+decoder (forecast days),cf_near,0.012532850727438927
+decoder (forecast days),same-weekday baseline,0.10354647040367126
+decoder (forecast days),position in window,0.023830760270357132

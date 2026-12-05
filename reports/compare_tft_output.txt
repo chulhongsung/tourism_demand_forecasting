@@ -1,0 +1,324 @@
+2025-26: rows without a TFT calibration set dropped: 0
+2024-25: rows without a TFT calibration set dropped: 0
+2023-24: rows without a TFT calibration set dropped: 0
+
+===== Dec-Apr =====
+--- MASE7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     0.680    0.842    1.509  1.011
+Final: MQ + IBUG k=50, CQR, contains point             0.680    0.842    1.509  1.011
+TFT (from 2023-03): raw                                0.823    1.044    1.661  1.176
+TFT (from 2023-03): + CQR                              0.680    0.842    1.509  1.011
+TFT (from 2023-03): + CQR, contains point              0.680    0.842    1.509  1.011
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    0.680    0.842    1.509  1.011
+TFT (all history): raw                                 0.816    1.023    1.834  1.224
+TFT (all history): + CQR                               0.680    0.842    1.509  1.011
+TFT (all history): + CQR, contains point               0.680    0.842    1.509  1.011
+MQ + IBUG + TFT (all history): CQR, contains point     0.680    0.842    1.509  1.011
+--- sWinkler7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     3.030    3.665    6.646  4.447
+Final: MQ + IBUG k=50, CQR, contains point             2.880    3.575    6.404  4.286
+TFT (from 2023-03): raw                                3.520    4.441    7.239  5.067
+TFT (from 2023-03): + CQR                              3.599    4.448    7.198  5.081
+TFT (from 2023-03): + CQR, contains point              3.262    4.140    7.013  4.805
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    2.908    3.599    6.450  4.319
+TFT (all history): raw                                 3.409    4.331    8.312  5.350
+TFT (all history): + CQR                               3.511    4.542    8.309  5.454
+TFT (all history): + CQR, contains point               3.240    4.286    8.018  5.181
+MQ + IBUG + TFT (all history): CQR, contains point     2.892    3.698    6.799  4.463
+--- coverage % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    65.097   63.984   65.807
+Final: MQ + IBUG k=50, CQR, contains point            70.213   69.609   66.575
+TFT (from 2023-03): raw                               58.023   52.461   50.492
+TFT (from 2023-03): + CQR                             64.554   61.016   60.571
+TFT (from 2023-03): + CQR, contains point             67.422   63.203   62.067
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   68.857   66.777   63.563
+TFT (all history): raw                                62.636   60.410   48.130
+TFT (all history): + CQR                              66.260   67.090   59.193
+TFT (all history): + CQR, contains point              68.760   68.164   60.256
+MQ + IBUG + TFT (all history): CQR, contains point    69.244   68.789   63.287
+--- below % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    16.182   21.582   25.098
+Final: MQ + IBUG k=50, CQR, contains point            13.605   19.727   24.961
+TFT (from 2023-03): raw                               24.128   27.109   38.524
+TFT (from 2023-03): + CQR                             13.372   22.246   29.980
+TFT (from 2023-03): + CQR, contains point             12.229   21.328   29.311
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   13.159   20.859   27.697
+TFT (all history): raw                                21.764   26.738   41.732
+TFT (all history): + CQR                              13.934   23.477   33.406
+TFT (all history): + CQR, contains point              12.519   22.539   32.677
+MQ + IBUG + TFT (all history): CQR, contains point    13.159   21.270   28.917
+--- above % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    18.721   14.434    9.094
+Final: MQ + IBUG k=50, CQR, contains point            16.182   10.664    8.465
+TFT (from 2023-03): raw                               17.849   20.430   10.984
+TFT (from 2023-03): + CQR                             22.074   16.738    9.449
+TFT (from 2023-03): + CQR, contains point             20.349   15.469    8.622
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   17.984   12.363    8.740
+TFT (all history): raw                                15.601   12.852   10.138
+TFT (all history): + CQR                              19.806    9.434    7.402
+TFT (all history): + CQR, contains point              18.721    9.297    7.067
+MQ + IBUG + TFT (all history): CQR, contains point    17.597    9.941    7.795
+--- rel. width % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    26.671   36.188   69.554
+Final: MQ + IBUG k=50, CQR, contains point            30.508   41.558   69.882
+TFT (from 2023-03): raw                               23.163   30.297   55.175
+TFT (from 2023-03): + CQR                             28.011   39.601   71.982
+TFT (from 2023-03): + CQR, contains point             29.971   41.570   73.661
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   28.004   38.712   67.731
+TFT (all history): raw                                26.409   34.483   55.475
+TFT (all history): + CQR                              28.622   44.603   80.563
+TFT (all history): + CQR, contains point              30.210   46.492   82.204
+MQ + IBUG + TFT (all history): CQR, contains point    28.253   41.408   70.414
+
+===== Dec-Apr, ordinary =====
+--- MASE7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     0.628    0.818    1.486  0.978
+Final: MQ + IBUG k=50, CQR, contains point             0.628    0.818    1.486  0.978
+TFT (from 2023-03): raw                                0.758    0.988    1.601  1.116
+TFT (from 2023-03): + CQR                              0.628    0.818    1.486  0.978
+TFT (from 2023-03): + CQR, contains point              0.628    0.818    1.486  0.978
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    0.628    0.818    1.486  0.978
+TFT (all history): raw                                 0.750    0.950    1.785  1.162
+TFT (all history): + CQR                               0.628    0.818    1.486  0.978
+TFT (all history): + CQR, contains point               0.628    0.818    1.486  0.978
+MQ + IBUG + TFT (all history): CQR, contains point     0.628    0.818    1.486  0.978
+--- sWinkler7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     2.731    3.533    6.574  4.280
+Final: MQ + IBUG k=50, CQR, contains point             2.616    3.456    6.271  4.114
+TFT (from 2023-03): raw                                3.192    4.185    7.058  4.812
+TFT (from 2023-03): + CQR                              3.303    4.178    7.002  4.828
+TFT (from 2023-03): + CQR, contains point              2.976    3.945    6.784  4.568
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    2.633    3.436    6.295  4.121
+TFT (all history): raw                                 3.104    3.987    8.188  5.093
+TFT (all history): + CQR                               3.192    4.192    8.125  5.170
+TFT (all history): + CQR, contains point               2.946    4.068    7.815  4.943
+MQ + IBUG + TFT (all history): CQR, contains point     2.623    3.521    6.658  4.267
+--- coverage % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    68.192   65.174   66.696
+Final: MQ + IBUG k=50, CQR, contains point            71.562   69.478   66.101
+TFT (from 2023-03): raw                               60.424   52.565   48.855
+TFT (from 2023-03): + CQR                             67.344   61.457   59.471
+TFT (from 2023-03): + CQR, contains point             70.290   63.630   60.969
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   71.094   66.652   62.731
+TFT (all history): raw                                64.799   61.174   46.894
+TFT (all history): + CQR                              69.129   68.065   58.877
+TFT (all history): + CQR, contains point              71.562   69.043   59.758
+MQ + IBUG + TFT (all history): CQR, contains point    71.094   68.826   62.687
+--- below % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    13.616   20.957   24.604
+Final: MQ + IBUG k=50, CQR, contains point            11.964   19.543   25.441
+TFT (from 2023-03): raw                               22.143   26.413   40.066
+TFT (from 2023-03): + CQR                             11.116   21.391   30.837
+TFT (from 2023-03): + CQR, contains point              9.888   20.587   30.198
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   11.004   20.609   28.304
+TFT (all history): raw                                20.759   26.587   42.885
+TFT (all history): + CQR                              12.478   22.848   33.722
+TFT (all history): + CQR, contains point              10.915   22.000   33.172
+MQ + IBUG + TFT (all history): CQR, contains point    11.295   21.065   29.427
+--- above % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    18.192   13.870    8.700
+Final: MQ + IBUG k=50, CQR, contains point            16.473   10.978    8.458
+TFT (from 2023-03): raw                               17.433   21.022   11.079
+TFT (from 2023-03): + CQR                             21.540   17.152    9.692
+TFT (from 2023-03): + CQR, contains point             19.821   15.783    8.833
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   17.902   12.739    8.965
+TFT (all history): raw                                14.442   12.239   10.220
+TFT (all history): + CQR                              18.393    9.087    7.401
+TFT (all history): + CQR, contains point              17.522    8.957    7.070
+MQ + IBUG + TFT (all history): CQR, contains point    17.612   10.109    7.885
+--- rel. width % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    26.635   36.527   70.656
+Final: MQ + IBUG k=50, CQR, contains point            27.512   39.173   67.589
+TFT (from 2023-03): raw                               22.053   28.550   51.468
+TFT (from 2023-03): + CQR                             27.035   37.759   68.407
+TFT (from 2023-03): + CQR, contains point             28.554   39.149   70.204
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   25.716   36.466   64.917
+TFT (all history): raw                                25.071   32.802   51.243
+TFT (all history): + CQR                              27.549   42.823   76.526
+TFT (all history): + CQR, contains point              28.771   43.981   78.161
+MQ + IBUG + TFT (all history): CQR, contains point    25.899   39.100   67.458
+
+===== Dec-Apr, holiday =====
+--- MASE7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     1.140    0.988    1.942  1.357
+Final: MQ + IBUG k=50, CQR, contains point             1.140    0.988    1.942  1.357
+TFT (from 2023-03): raw                                1.337    1.441    2.319  1.699
+TFT (from 2023-03): + CQR                              1.140    0.988    1.942  1.357
+TFT (from 2023-03): + CQR, contains point              1.140    0.988    1.942  1.357
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    1.140    0.988    1.942  1.357
+TFT (all history): raw                                 1.324    1.469    2.410  1.734
+TFT (all history): + CQR                               1.140    0.988    1.942  1.357
+TFT (all history): + CQR, contains point               1.140    0.988    1.942  1.357
+MQ + IBUG + TFT (all history): CQR, contains point     1.140    0.988    1.942  1.357
+--- sWinkler7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     5.588    4.457    9.009  6.351
+Final: MQ + IBUG k=50, CQR, contains point             5.221    4.406    8.818  6.148
+TFT (from 2023-03): raw                                6.093    6.165    9.485  7.248
+TFT (from 2023-03): + CQR                              6.238    6.273    9.885  7.466
+TFT (from 2023-03): + CQR, contains point              5.761    5.515    9.776  7.017
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    5.329    4.669    8.951  6.316
+TFT (all history): raw                                 5.791    6.371    9.964  7.375
+TFT (all history): + CQR                               6.164    6.616   11.181  7.987
+TFT (all history): + CQR, contains point               5.705    5.679   10.961  7.449
+MQ + IBUG + TFT (all history): CQR, contains point     5.197    4.775    9.320  6.430
+--- coverage % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    44.706   53.462   58.333
+Final: MQ + IBUG k=50, CQR, contains point            61.324   70.769   70.556
+TFT (from 2023-03): raw                               42.206   51.538   64.259
+TFT (from 2023-03): + CQR                             46.176   57.115   69.815
+TFT (from 2023-03): + CQR, contains point             48.529   59.423   71.296
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   54.118   67.885   70.556
+TFT (all history): raw                                48.382   53.654   58.519
+TFT (all history): + CQR                              47.353   58.462   61.852
+TFT (all history): + CQR, contains point              50.294   60.385   64.444
+MQ + IBUG + TFT (all history): CQR, contains point    57.059   68.462   68.333
+--- below % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    33.088   27.115   29.259
+Final: MQ + IBUG k=50, CQR, contains point            24.412   21.346   20.926
+TFT (from 2023-03): raw                               37.206   33.269   25.556
+TFT (from 2023-03): + CQR                             28.235   29.808   22.778
+TFT (from 2023-03): + CQR, contains point             27.647   27.885   21.852
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   27.353   23.077   22.593
+TFT (all history): raw                                28.382   28.077   32.037
+TFT (all history): + CQR                              23.529   29.038   30.741
+TFT (all history): + CQR, contains point              23.088   27.308   28.519
+MQ + IBUG + TFT (all history): CQR, contains point    25.441   23.077   24.630
+--- above % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    22.206   19.423   12.407
+Final: MQ + IBUG k=50, CQR, contains point            14.265    7.885    8.519
+TFT (from 2023-03): raw                               20.588   15.192   10.185
+TFT (from 2023-03): + CQR                             25.588   13.077    7.407
+TFT (from 2023-03): + CQR, contains point             23.824   12.692    6.852
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   18.529    9.038    6.852
+TFT (all history): raw                                23.235   18.269    9.444
+TFT (all history): + CQR                              29.118   12.500    7.407
+TFT (all history): + CQR, contains point              26.618   12.308    7.037
+MQ + IBUG + TFT (all history): CQR, contains point    17.500    8.462    7.037
+--- rel. width % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    26.868   33.851   63.183
+Final: MQ + IBUG k=50, CQR, contains point            46.980   57.955   83.136
+TFT (from 2023-03): raw                               29.269   42.311   76.599
+TFT (from 2023-03): + CQR                             33.379   52.267   92.642
+TFT (from 2023-03): + CQR, contains point             37.758   58.221   93.640
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   40.580   54.162   83.991
+TFT (all history): raw                                33.764   46.044   79.928
+TFT (all history): + CQR                              34.517   56.842  103.887
+TFT (all history): + CQR, contains point              38.118   63.761  105.564
+MQ + IBUG + TFT (all history): CQR, contains point    41.189   57.282   87.495
+
+===== all days =====
+--- MASE7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     0.664    0.868    1.546  1.026
+Final: MQ + IBUG k=50, CQR, contains point             0.664    0.868    1.546  1.026
+TFT (from 2023-03): raw                                0.739    1.061    1.666  1.156
+TFT (from 2023-03): + CQR                              0.664    0.868    1.546  1.026
+TFT (from 2023-03): + CQR, contains point              0.664    0.868    1.546  1.026
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    0.664    0.868    1.546  1.026
+TFT (all history): raw                                 0.740    1.041    1.857  1.213
+TFT (all history): + CQR                               0.664    0.868    1.546  1.026
+TFT (all history): + CQR, contains point               0.664    0.868    1.546  1.026
+MQ + IBUG + TFT (all history): CQR, contains point     0.664    0.868    1.546  1.026
+--- sWinkler7 ---
+season                                               2025-26  2024-25  2023-24   mean
+run                                                                                  
+Empirical interval                                     2.956    3.799    6.775  4.510
+Final: MQ + IBUG k=50, CQR, contains point             2.892    3.680    6.498  4.357
+TFT (from 2023-03): raw                                3.136    4.497    7.246  4.960
+TFT (from 2023-03): + CQR                              3.166    4.502    7.235  4.968
+TFT (from 2023-03): + CQR, contains point              3.005    4.224    7.050  4.760
+MQ + IBUG + TFT (from 2023-03): CQR, contains point    2.806    3.707    6.521  4.345
+TFT (all history): raw                                 3.093    4.411    8.384  5.296
+TFT (all history): + CQR                               3.125    4.622    8.369  5.372
+TFT (all history): + CQR, contains point               2.992    4.379    8.077  5.149
+MQ + IBUG + TFT (all history): CQR, contains point     2.805    3.799    6.883  4.496
+--- coverage % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    67.016   64.022   66.273
+Final: MQ + IBUG k=50, CQR, contains point            68.287   69.760   67.509
+TFT (from 2023-03): raw                               59.609   52.546   51.236
+TFT (from 2023-03): + CQR                             67.954   61.587   61.956
+TFT (from 2023-03): + CQR, contains point             69.616   63.653   63.358
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   68.641   66.900   64.613
+TFT (all history): raw                                62.999   59.945   48.007
+TFT (all history): + CQR                              67.718   67.269   60.406
+TFT (all history): + CQR, contains point              69.217   68.321   61.421
+MQ + IBUG + TFT (all history): CQR, contains point    68.257   68.985   64.244
+--- below % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    15.731   20.886   24.059
+Final: MQ + IBUG k=50, CQR, contains point            15.591   19.207   23.893
+TFT (from 2023-03): raw                               20.547   26.365   37.897
+TFT (from 2023-03): + CQR                             11.876   21.273   28.561
+TFT (from 2023-03): + CQR, contains point             11.337   20.406   27.934
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   14.129   20.148   26.458
+TFT (all history): raw                                20.081   26.679   41.587
+TFT (all history): + CQR                              13.035   22.768   31.716
+TFT (all history): + CQR, contains point              12.334   21.845   31.015
+MQ + IBUG + TFT (all history): CQR, contains point    14.594   20.646   27.565
+--- above % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    17.253   15.092    9.668
+Final: MQ + IBUG k=50, CQR, contains point            16.123   11.033    8.598
+TFT (from 2023-03): raw                               19.845   21.089   10.867
+TFT (from 2023-03): + CQR                             20.170   17.140    9.483
+TFT (from 2023-03): + CQR, contains point             19.047   15.941    8.708
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   17.230   12.952    8.930
+TFT (all history): raw                                16.920   13.376   10.406
+TFT (all history): + CQR                              19.247    9.963    7.878
+TFT (all history): + CQR, contains point              18.449    9.834    7.565
+MQ + IBUG + TFT (all history): CQR, contains point    17.149   10.369    8.192
+--- rel. width % ---
+season                                               2025-26  2024-25  2023-24
+run                                                                           
+Empirical interval                                    28.424   35.989   68.146
+Final: MQ + IBUG k=50, CQR, contains point            31.972   42.049   69.185
+TFT (from 2023-03): raw                               22.972   30.245   54.947
+TFT (from 2023-03): + CQR                             28.672   39.652   71.613
+TFT (from 2023-03): + CQR, contains point             29.889   41.491   73.187
+MQ + IBUG + TFT (from 2023-03): CQR, contains point   29.062   39.053   67.187
+TFT (all history): raw                                25.301   34.390   54.144
+TFT (all history): + CQR                              28.233   44.395   78.740
+TFT (all history): + CQR, contains point              29.355   46.156   80.267
+MQ + IBUG + TFT (all history): CQR, contains point    28.934   41.670   69.432
+

@@ -16,7 +16,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import lightgbm as lgb
-from catboost import CatBoostRegressor
 import xgboost as xgb
 
 from tfc.data import load_wide
@@ -76,9 +75,11 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
     train = train[~closure]
     weight = np.where((train["cn_long_block"] == 1) | (train["hk_holiday"] == 1), holiday_weight, 1.0)
     if MODEL == "cat":
+        from catboost import CatBoostRegressor  # optional dependency, only for --model cat
         model = CatBoostRegressor(**CAT_PARAMS, cat_features=CATEGORICAL)
-    else:
-        model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
+        model.fit(design(train), train["resid"], sample_weight=weight)
+        return (model, train) if return_train else model
+    model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
     model.fit(design(train), train["resid"], sample_weight=weight)
     return (model, train) if return_train else model
 
@@ -176,6 +177,8 @@ def main():
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 
     ks = [int(k) for k in args.ibug.split(",")] if args.ibug else []
+    if ks and args.model == "cat":
+        raise SystemExit("--ibug supports XGBoost and LightGBM only")
     rows, model, t0 = [], None, time.time()
     for i, origin in enumerate(origins):
         if model is None or i % args.retrain_every == 0:
