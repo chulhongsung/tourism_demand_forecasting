@@ -78,7 +78,7 @@ def fit(panel: pd.DataFrame, origin: pd.Timestamp, train_start=None, holiday_wei
     if MODEL == "cat":
         model = CatBoostRegressor(**CAT_PARAMS, cat_features=CATEGORICAL)
         model.fit(design(train), train["resid"], sample_weight=weight)
-        return model
+        return (model, train) if return_train else model
     model = xgb.XGBRegressor(**PARAMS) if MODEL == "xgb" else lgb.LGBMRegressor(**LGB_PARAMS)
     model.fit(design(train), train["resid"], sample_weight=weight)
     return (model, train) if return_train else model
@@ -177,6 +177,8 @@ def main():
     origins = [pd.Timestamp(args.last_origin) - pd.Timedelta(days=args.step * k) for k in range(args.folds)][::-1]
 
     ks = [int(k) for k in args.ibug.split(",")] if args.ibug else []
+    if ks and args.model == "cat":
+        raise SystemExit("--ibug supports XGBoost and LightGBM only")
     rows, model, t0 = [], None, time.time()
     for i, origin in enumerate(origins):
         if model is None or i % args.retrain_every == 0:
