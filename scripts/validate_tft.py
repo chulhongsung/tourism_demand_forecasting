@@ -19,8 +19,9 @@ Target as in the GBDT: log1p(y[T+h]) minus the median of the last four observed 
 Pinball loss for the 15 / 50 / 85% quantiles; the point forecast is q50, the interval [q15, q85].
 Closures (zero on a series that normally has traffic) are left out of the loss.
 
-Training at origin T: windows whose origin is <= T - 1, decoder days after T masked. The number of
-epochs is chosen on a holdout (the last 28 origins whose 15 days are all <= T, trained on windows
+Training at origin T: windows whose origin is <= T - 1, decoder days after T masked. With --epochs N
+the model is trained N epochs with a cosine learning-rate decay. Otherwise the number of epochs is
+chosen on a holdout (the last 28 origins whose 15 days are all <= T, trained on windows
 ending before them), then the model is refit on all windows with that number of epochs. Refit
 every --retrain-every origins; --seeds models averaged quantile by quantile.
 
@@ -170,8 +171,9 @@ def to_torch(batch, device):
     return out
 
 
-def run_epochs(model, opt, data, t, s, cutoff, norm, epochs, batch, device, rng, val=None):
-    """Train for `epochs` epochs; with val=(t, s, cutoff) return the validation loss per epoch."""
+def run_epochs(model, opt, data, t, s, cutoff, norm, epochs, batch, device, rng, val=None, sched=None):
+    """Train for `epochs` epochs; with val=(t, s, cutoff) return the validation loss per epoch.
+    sched: a learning-rate scheduler stepped after every batch."""
     losses = []
     for _ in range(epochs):
         model.train()
@@ -186,6 +188,8 @@ def run_epochs(model, opt, data, t, s, cutoff, norm, epochs, batch, device, rng,
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 0.1)
             opt.step()
+            if sched is not None:
+                sched.step()
         if val is not None:
             losses.append(evaluate(model, data, *val, norm, device))
     return losses
@@ -216,6 +220,14 @@ def fit(data, origin_row, args, device, seed):
     t_all, s_all = data.origins(origin_row - 1)
     lv = data.level[t_all, s_all]
     norm = (float(lv.mean()), float(lv.std()))
+    if args.epochs:  # fixed number of epochs, cosine learning-rate decay, no holdout
+        model = new_model(data, args, device)
+        opt = torch.optim.Adam(model.parameters(), lr=args.lr)
+        steps = args.epochs * -(-len(t_all) // args.batch)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
+        run_epochs(model, opt, data, t_all, s_all, origin_row, norm, args.epochs, args.batch, device, rng,
+                   sched=sched)
+        return model, norm, args.epochs, float("nan")
     v_end = origin_row - H
     v_sel = (t_all > v_end - 28) & (t_all <= v_end)
     tr_sel = t_all <= v_end - 28 - H + 1
@@ -261,6 +273,9 @@ def main():
     ap.add_argument("--batch", type=int, default=256)
     ap.add_argument("--max-epochs", type=int, default=40)
     ap.add_argument("--patience", type=int, default=5)
+    ap.add_argument("--epochs", type=int, default=0,
+                    help="train a fixed number of epochs with cosine learning-rate decay instead of "
+                         "choosing them on the holdout (0 = holdout)")
     ap.add_argument("--seeds", type=int, default=1, help="models per fit, quantiles averaged")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=4)
