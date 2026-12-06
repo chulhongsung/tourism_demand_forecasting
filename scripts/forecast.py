@@ -68,6 +68,7 @@ RTX 5090 (25 GB of GPU memory); on a CPU it is much slower.
 """
 import argparse
 import json
+import os
 import time
 import warnings
 from pathlib import Path
@@ -90,6 +91,20 @@ IBUG_TREES = 100  # as in validate_xgb --ibug
 Z = float(norm.ppf(1 - ALPHA / 2))
 KEY = ["origin", "target_date", "series"]
 CHRONOS2_SEEDS = [42]  # fine-tuning seeds of the Chronos-2 forecast (validate_chronos --seed)
+
+
+def torch_default_kernels() -> None:
+    """Undo set_seed's deterministic PyTorch kernels: the Chronos validation runs (validate_chronos) use
+    PyTorch's defaults, and the fine-tuned Chronos-2 only matches them exactly with the same kernels.
+    The GBDT, MQBoost and IBUG parts do not use PyTorch."""
+    try:
+        import torch
+    except ImportError:
+        return
+    if os.environ.get("CUBLAS_WORKSPACE_CONFIG") == ":4096:8":  # set by set_seed, before any CUDA call
+        del os.environ["CUBLAS_WORKSPACE_CONFIG"]
+    torch.use_deterministic_algorithms(False)
+    torch.backends.cudnn.deterministic = False
 
 
 def chronos2_calibration_paths(seeds):
@@ -254,6 +269,7 @@ def main():
             target.clear()
             target.update(json.loads(Path(path).read_text()))
     set_seed(args.seed)
+    torch_default_kernels()
 
     wide = load_wide(args.data)
     origin = pd.Timestamp(args.origin) if args.origin else wide.index[-1]
