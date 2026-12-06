@@ -111,6 +111,8 @@ def main():
     ap.add_argument("--finetune-batch", type=int, default=256,
                     help="series per fine-tuning batch (targets + covariates, as in Chronos2Pipeline.fit)")
     ap.add_argument("--retrain-every", type=int, default=4)
+    ap.add_argument("--seed", type=int, default=42,
+                    help="fine-tuning seed (transformers TrainingArguments seed; 42 is its default)")
     ap.add_argument("--tag", default="chronos")
     args = ap.parse_args()
     if args.finetune_steps and args.model != "chronos-2":
@@ -130,7 +132,7 @@ def main():
             pipe = base_pipe.fit(items, prediction_length=H, finetune_mode=args.finetune_mode,
                                  learning_rate=args.finetune_lr, num_steps=args.finetune_steps,
                                  batch_size=args.finetune_batch, output_dir=f"/tmp/chronos_ft_{args.tag}",
-                                 remove_printer_callback=True)
+                                 remove_printer_callback=True, seed=args.seed)
         q = forecast_quantiles(pipe, wide, origin, cov, args.context_start, args.batch_size,
                                not args.no_cross_learning)        # (S, H, 3)
         S = wide.shape[1]
