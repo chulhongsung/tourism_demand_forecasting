@@ -83,6 +83,15 @@ def load_pipeline(model: str = "chronos-3"):
     return BaseChronosPipeline.from_pretrained(MODELS[model], device_map=device)
 
 
+def finetune(pipe, wide: pd.DataFrame, origin: pd.Timestamp, cov: pd.DataFrame | None, steps: int = 1000,
+             lr: float = 1e-6, seed: int = 42, mode: str = "full", batch: int = 256, context_start=None,
+             output_dir: str = "/tmp/chronos_ft"):
+    """Chronos-2 fine-tuned on the history up to the origin (as the validation's --finetune-steps runs)."""
+    items = inputs_at(wide, origin, cov, context_start)
+    return pipe.fit(items, prediction_length=H, finetune_mode=mode, learning_rate=lr, num_steps=steps,
+                    batch_size=batch, output_dir=output_dir, remove_printer_callback=True, seed=seed)
+
+
 def forecast_quantiles(pipe, wide: pd.DataFrame, origin: pd.Timestamp, cov: pd.DataFrame | None,
                        context_start=None, batch_size: int = 1024, cross_learning: bool = True) -> np.ndarray:
     """q15 / q50 / q85 for T+1 .. T+15 of every series: array (series, H, 3), in wide's column order."""
@@ -128,11 +137,9 @@ def main():
     rows, pipe, t0 = [], base_pipe, time.time()
     for i, origin in enumerate(origins):
         if args.finetune_steps and i % args.retrain_every == 0:
-            items = inputs_at(wide, origin, cov, args.context_start)
-            pipe = base_pipe.fit(items, prediction_length=H, finetune_mode=args.finetune_mode,
-                                 learning_rate=args.finetune_lr, num_steps=args.finetune_steps,
-                                 batch_size=args.finetune_batch, output_dir=f"/tmp/chronos_ft_{args.tag}",
-                                 remove_printer_callback=True, seed=args.seed)
+            pipe = finetune(base_pipe, wide, origin, cov, args.finetune_steps, args.finetune_lr, args.seed,
+                            args.finetune_mode, args.finetune_batch, args.context_start,
+                            f"/tmp/chronos_ft_{args.tag}")
         q = forecast_quantiles(pipe, wide, origin, cov, args.context_start, args.batch_size,
                                not args.no_cross_learning)        # (S, H, 3)
         S = wide.shape[1]
