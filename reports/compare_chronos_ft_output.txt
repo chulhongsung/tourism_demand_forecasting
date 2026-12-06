@@ -1,0 +1,810 @@
+2025-26: rows without a calibration set dropped: 0
+2024-25: rows without a calibration set dropped: 0
+2023-24: rows without a calibration set dropped: 0
+
+===== Dec-Apr =====
+--- MASE7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   0.680    0.842    1.509  1.011
+Final: MQ + IBUG k=50, CQR, contains point                                           0.680    0.842    1.509  1.011
+Chronos-3 + calendar: raw                                                            0.776    0.774    1.216  0.922
+Chronos-3 + calendar: + CQR                                                          0.680    0.842    1.509  1.011
+Chronos-3 + calendar: + CQR, contains point                                          0.680    0.842    1.509  1.011
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                0.680    0.842    1.509  1.011
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        0.681    0.758    1.251  0.897
+Chronos-2 + calendar: raw                                                            0.800    0.932    1.202  0.978
+Chronos-2 + calendar: + CQR                                                          0.680    0.842    1.509  1.011
+Chronos-2 + calendar: + CQR, contains point                                          0.680    0.842    1.509  1.011
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                0.680    0.842    1.509  1.011
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        0.703    0.817    1.230  0.917
+Chronos-2 FT full lr1e-6: raw                                                        0.761    0.830    1.155  0.915
+Chronos-2 FT full lr1e-6: + CQR                                                      0.680    0.842    1.509  1.011
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      0.680    0.842    1.509  1.011
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            0.680    0.842    1.509  1.011
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    0.668    0.769    1.220  0.886
+Chronos-2 FT LoRA lr1e-5: raw                                                        0.791    0.838    1.165  0.931
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      0.680    0.842    1.509  1.011
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      0.680    0.842    1.509  1.011
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            0.680    0.842    1.509  1.011
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    0.682    0.776    1.238  0.898
+Chronos-2 FT full lr1e-5: raw                                                        0.718    0.847    1.202  0.922
+Chronos-2 FT full lr1e-5: + CQR                                                      0.680    0.842    1.509  1.011
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      0.680    0.842    1.509  1.011
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            0.680    0.842    1.509  1.011
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    0.647    0.775    1.259  0.894
+--- sWinkler7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   3.030    3.665    6.646  4.447
+Final: MQ + IBUG k=50, CQR, contains point                                           2.880    3.575    6.404  4.286
+Chronos-3 + calendar: raw                                                            3.091    3.186    4.949  3.742
+Chronos-3 + calendar: + CQR                                                          3.175    3.292    5.219  3.895
+Chronos-3 + calendar: + CQR, contains point                                          3.055    3.263    5.155  3.824
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                2.788    3.347    5.722  3.952
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        2.788    3.347    5.718  3.951
+Chronos-2 + calendar: raw                                                            3.258    3.824    4.950  4.011
+Chronos-2 + calendar: + CQR                                                          3.299    3.961    5.062  4.107
+Chronos-2 + calendar: + CQR, contains point                                          3.130    3.788    5.040  3.986
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                2.851    3.492    5.631  3.991
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        2.851    3.496    5.629  3.992
+Chronos-2 FT full lr1e-6: raw                                                        3.105    3.459    4.736  3.767
+Chronos-2 FT full lr1e-6: + CQR                                                      3.198    3.583    4.900  3.894
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      3.020    3.408    4.926  3.785
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            2.777    3.369    5.597  3.914
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    2.778    3.373    5.590  3.913
+Chronos-2 FT LoRA lr1e-5: raw                                                        3.206    3.443    4.703  3.784
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      3.292    3.537    4.829  3.886
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      3.088    3.416    4.850  3.785
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            2.808    3.372    5.581  3.920
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    2.809    3.374    5.576  3.920
+Chronos-2 FT full lr1e-5: raw                                                        2.986    3.686    5.548  4.073
+Chronos-2 FT full lr1e-5: + CQR                                                      3.018    3.713    5.517  4.083
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      2.882    3.507    5.420  3.937
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            2.723    3.387    5.839  3.983
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    2.723    3.392    5.821  3.978
+--- coverage % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  65.097   63.984   65.807
+Final: MQ + IBUG k=50, CQR, contains point                                          70.213   69.609   66.575
+Chronos-3 + calendar: raw                                                           66.085   69.043   64.035
+Chronos-3 + calendar: + CQR                                                         65.911   69.316   64.409
+Chronos-3 + calendar: + CQR, contains point                                         68.663   70.664   67.087
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               69.283   69.922   65.433
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       69.283   69.922   65.433
+Chronos-2 + calendar: raw                                                           71.008   65.234   63.031
+Chronos-2 + calendar: + CQR                                                         65.388   67.051   66.417
+Chronos-2 + calendar: + CQR, contains point                                         67.539   69.609   70.236
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               68.236   69.121   66.654
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       68.217   69.121   66.634
+Chronos-2 FT full lr1e-6: raw                                                       65.097   64.473   59.547
+Chronos-2 FT full lr1e-6: + CQR                                                     64.167   68.496   64.685
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     68.101   70.859   67.933
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           68.081   69.707   66.102
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   68.043   69.688   66.102
+Chronos-2 FT LoRA lr1e-5: raw                                                       65.640   67.305   60.866
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     64.535   68.594   66.024
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     68.178   70.273   69.311
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           68.682   70.137   65.768
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   68.624   70.117   65.728
+Chronos-2 FT full lr1e-5: raw                                                       60.019   53.496   42.028
+Chronos-2 FT full lr1e-5: + CQR                                                     63.992   65.879   61.575
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     67.888   68.945   64.173
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           67.829   68.809   64.311
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   67.771   68.789   64.291
+--- below % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  16.182   21.582   25.098
+Final: MQ + IBUG k=50, CQR, contains point                                          13.605   19.727   24.961
+Chronos-3 + calendar: raw                                                           15.349   15.020   17.874
+Chronos-3 + calendar: + CQR                                                         15.291   18.730   20.374
+Chronos-3 + calendar: + CQR, contains point                                         13.450   18.125   20.276
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               13.915   19.219   24.547
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       13.915   19.219   24.547
+Chronos-2 + calendar: raw                                                           10.407   13.164   15.118
+Chronos-2 + calendar: + CQR                                                         16.027   18.496   17.539
+Chronos-2 + calendar: + CQR, contains point                                         14.864   17.539   17.303
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               14.574   19.414   23.169
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       14.574   19.414   23.169
+Chronos-2 FT full lr1e-6: raw                                                       16.531   16.797   21.476
+Chronos-2 FT full lr1e-6: + CQR                                                     14.729   20.430   22.146
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     12.810   19.199   21.693
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           14.031   20.098   24.843
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   14.050   20.117   24.843
+Chronos-2 FT LoRA lr1e-5: raw                                                       15.698   15.820   21.654
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     15.097   19.922   19.075
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     13.043   19.062   18.839
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           13.915   19.824   24.291
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   13.953   19.844   24.291
+Chronos-2 FT full lr1e-5: raw                                                       21.860   23.105   32.894
+Chronos-2 FT full lr1e-5: + CQR                                                     14.806   21.641   26.772
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     12.888   19.824   26.201
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           14.264   20.586   26.417
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   14.322   20.605   26.417
+--- above % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  18.721   14.434    9.094
+Final: MQ + IBUG k=50, CQR, contains point                                          16.182   10.664    8.465
+Chronos-3 + calendar: raw                                                           18.566   15.937   18.091
+Chronos-3 + calendar: + CQR                                                         18.798   11.953   15.217
+Chronos-3 + calendar: + CQR, contains point                                         17.888   11.211   12.638
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               16.802   10.859   10.020
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       16.802   10.859   10.020
+Chronos-2 + calendar: raw                                                           18.585   21.602   21.850
+Chronos-2 + calendar: + CQR                                                         18.585   14.453   16.043
+Chronos-2 + calendar: + CQR, contains point                                         17.597   12.852   12.461
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               17.190   11.465   10.177
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       17.209   11.465   10.197
+Chronos-2 FT full lr1e-6: raw                                                       18.372   18.730   18.976
+Chronos-2 FT full lr1e-6: + CQR                                                     21.105   11.074   13.169
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     19.089    9.941   10.374
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           17.888   10.195    9.055
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   17.907   10.195    9.055
+Chronos-2 FT LoRA lr1e-5: raw                                                       18.663   16.875   17.480
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     20.368   11.484   14.902
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     18.779   10.664   11.850
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           17.403   10.039    9.941
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   17.422   10.039    9.980
+Chronos-2 FT full lr1e-5: raw                                                       18.120   23.398   25.079
+Chronos-2 FT full lr1e-5: + CQR                                                     21.202   12.480   11.654
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     19.225   11.230    9.626
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           17.907   10.605    9.272
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   17.907   10.605    9.291
+--- rel. width % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  26.671   36.188   69.554
+Final: MQ + IBUG k=50, CQR, contains point                                          30.508   41.558   69.882
+Chronos-3 + calendar: raw                                                           29.570   31.528   44.514
+Chronos-3 + calendar: + CQR                                                         30.043   32.451   47.608
+Chronos-3 + calendar: + CQR, contains point                                         31.334   33.889   52.499
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               28.380   37.032   58.790
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       28.367   37.031   58.780
+Chronos-2 + calendar: raw                                                           35.931   38.307   43.643
+Chronos-2 + calendar: + CQR                                                         31.944   41.094   49.611
+Chronos-2 + calendar: + CQR, contains point                                         33.026   43.106   56.622
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               29.034   38.915   59.690
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       29.028   38.856   59.672
+Chronos-2 FT full lr1e-6: raw                                                       27.755   28.669   36.548
+Chronos-2 FT full lr1e-6: + CQR                                                     27.511   33.196   46.746
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     29.420   36.181   53.491
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           27.299   36.940   59.116
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   27.276   36.895   59.125
+Chronos-2 FT LoRA lr1e-5: raw                                                       29.851   32.685   41.121
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     29.382   35.414   48.224
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     31.148   37.503   54.369
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           28.097   37.605   59.122
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   28.076   37.573   59.108
+Chronos-2 FT full lr1e-5: raw                                                       22.939   21.774   23.234
+Chronos-2 FT full lr1e-5: + CQR                                                     25.172   31.453   47.410
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     26.935   34.867   52.554
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           26.653   35.890   59.450
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   26.641   35.821   59.522
+
+===== Dec-Apr, ordinary =====
+--- MASE7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   0.628    0.818    1.486  0.978
+Final: MQ + IBUG k=50, CQR, contains point                                           0.628    0.818    1.486  0.978
+Chronos-3 + calendar: raw                                                            0.707    0.726    1.140  0.858
+Chronos-3 + calendar: + CQR                                                          0.628    0.818    1.486  0.978
+Chronos-3 + calendar: + CQR, contains point                                          0.628    0.818    1.486  0.978
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                0.628    0.818    1.486  0.978
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        0.622    0.726    1.221  0.856
+Chronos-2 + calendar: raw                                                            0.731    0.868    1.114  0.904
+Chronos-2 + calendar: + CQR                                                          0.628    0.818    1.486  0.978
+Chronos-2 + calendar: + CQR, contains point                                          0.628    0.818    1.486  0.978
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                0.628    0.818    1.486  0.978
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        0.646    0.778    1.192  0.872
+Chronos-2 FT full lr1e-6: raw                                                        0.694    0.761    1.069  0.842
+Chronos-2 FT full lr1e-6: + CQR                                                      0.628    0.818    1.486  0.978
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      0.628    0.818    1.486  0.978
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            0.628    0.818    1.486  0.978
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    0.612    0.727    1.179  0.839
+Chronos-2 FT LoRA lr1e-5: raw                                                        0.723    0.779    1.078  0.860
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      0.628    0.818    1.486  0.978
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      0.628    0.818    1.486  0.978
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            0.628    0.818    1.486  0.978
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    0.625    0.741    1.200  0.855
+Chronos-2 FT full lr1e-5: raw                                                        0.659    0.781    1.134  0.858
+Chronos-2 FT full lr1e-5: + CQR                                                      0.628    0.818    1.486  0.978
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      0.628    0.818    1.486  0.978
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            0.628    0.818    1.486  0.978
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    0.594    0.733    1.227  0.851
+--- sWinkler7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   2.731    3.533    6.574  4.280
+Final: MQ + IBUG k=50, CQR, contains point                                           2.616    3.456    6.271  4.114
+Chronos-3 + calendar: raw                                                            2.767    2.994    4.591  3.451
+Chronos-3 + calendar: + CQR                                                          2.825    3.079    4.892  3.599
+Chronos-3 + calendar: + CQR, contains point                                          2.742    3.081    4.917  3.580
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                2.508    3.200    5.589  3.766
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        2.507    3.199    5.585  3.764
+Chronos-2 + calendar: raw                                                            3.001    3.527    4.572  3.700
+Chronos-2 + calendar: + CQR                                                          3.011    3.598    4.696  3.768
+Chronos-2 + calendar: + CQR, contains point                                          2.870    3.525    4.721  3.705
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                2.585    3.315    5.464  3.788
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        2.585    3.315    5.461  3.787
+Chronos-2 FT full lr1e-6: raw                                                        2.838    3.149    4.361  3.449
+Chronos-2 FT full lr1e-6: + CQR                                                      2.916    3.184    4.524  3.542
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      2.752    3.124    4.621  3.499
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            2.515    3.176    5.431  3.708
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    2.515    3.175    5.424  3.704
+Chronos-2 FT LoRA lr1e-5: raw                                                        2.948    3.186    4.336  3.490
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      3.014    3.198    4.460  3.557
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      2.825    3.152    4.541  3.506
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            2.544    3.189    5.417  3.717
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    2.544    3.188    5.412  3.715
+Chronos-2 FT full lr1e-5: raw                                                        2.729    3.357    5.230  3.772
+Chronos-2 FT full lr1e-5: + CQR                                                      2.747    3.303    5.267  3.772
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      2.621    3.239    5.248  3.703
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            2.467    3.201    5.714  3.794
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    2.466    3.198    5.693  3.786
+--- coverage % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  68.192   65.174   66.696
+Final: MQ + IBUG k=50, CQR, contains point                                          71.562   69.478   66.101
+Chronos-3 + calendar: raw                                                           67.879   68.935   65.286
+Chronos-3 + calendar: + CQR                                                         67.924   69.522   65.727
+Chronos-3 + calendar: + CQR, contains point                                         70.781   70.696   68.062
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               71.049   69.783   65.617
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       71.049   69.783   65.617
+Chronos-2 + calendar: raw                                                           71.763   65.022   63.260
+Chronos-2 + calendar: + CQR                                                         66.696   67.413   66.476
+Chronos-2 + calendar: + CQR, contains point                                         68.728   69.848   70.242
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               69.554   68.935   66.189
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       69.531   68.957   66.167
+Chronos-2 FT full lr1e-6: raw                                                       66.741   65.000   59.670
+Chronos-2 FT full lr1e-6: + CQR                                                     66.027   69.652   64.912
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     70.022   71.543   68.106
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           69.732   69.783   65.881
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   69.688   69.783   65.881
+Chronos-2 FT LoRA lr1e-5: raw                                                       66.964   67.348   61.101
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     66.049   69.239   66.432
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     69.777   70.652   69.736
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           70.424   70.022   65.529
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   70.357   70.022   65.485
+Chronos-2 FT full lr1e-5: raw                                                       61.719   54.326   41.850
+Chronos-2 FT full lr1e-5: + CQR                                                     66.161   67.478   62.093
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     70.089   69.761   64.229
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           69.509   69.087   64.229
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   69.442   69.087   64.185
+--- below % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  13.616   20.957   24.604
+Final: MQ + IBUG k=50, CQR, contains point                                          11.964   19.543   25.441
+Chronos-3 + calendar: raw                                                           13.973   14.565   17.643
+Chronos-3 + calendar: + CQR                                                         13.795   18.109   20.000
+Chronos-3 + calendar: + CQR, contains point                                         11.830   17.717   19.934
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               12.254   19.043   24.581
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       12.254   19.043   24.581
+Chronos-2 + calendar: raw                                                            8.705   11.978   15.088
+Chronos-2 + calendar: + CQR                                                         13.929   17.174   17.599
+Chronos-2 + calendar: + CQR, contains point                                         12.969   16.500   17.401
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               12.879   19.087   23.524
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       12.879   19.065   23.524
+Chronos-2 FT full lr1e-6: raw                                                       14.777   15.457   21.542
+Chronos-2 FT full lr1e-6: + CQR                                                     12.946   18.935   22.159
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     11.004   18.261   21.762
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           12.232   19.696   25.110
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   12.254   19.696   25.110
+Chronos-2 FT LoRA lr1e-5: raw                                                       14.062   14.717   21.586
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     13.371   18.609   18.722
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     11.339   18.109   18.524
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           12.031   19.543   24.537
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   12.076   19.543   24.537
+Chronos-2 FT full lr1e-5: raw                                                       20.223   21.696   33.414
+Chronos-2 FT full lr1e-5: + CQR                                                     13.036   19.870   26.828
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     11.049   18.804   26.366
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           12.522   20.087   26.564
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   12.589   20.087   26.586
+--- above % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  18.192   13.870    8.700
+Final: MQ + IBUG k=50, CQR, contains point                                          16.473   10.978    8.458
+Chronos-3 + calendar: raw                                                           18.147   16.500   17.070
+Chronos-3 + calendar: + CQR                                                         18.281   12.370   14.273
+Chronos-3 + calendar: + CQR, contains point                                         17.388   11.587   12.004
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               16.696   11.174    9.802
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       16.696   11.174    9.802
+Chronos-2 + calendar: raw                                                           19.531   23.000   21.652
+Chronos-2 + calendar: + CQR                                                         19.375   15.413   15.925
+Chronos-2 + calendar: + CQR, contains point                                         18.304   13.652   12.357
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               17.567   11.978   10.286
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       17.589   11.978   10.308
+Chronos-2 FT full lr1e-6: raw                                                       18.482   19.543   18.789
+Chronos-2 FT full lr1e-6: + CQR                                                     21.027   11.413   12.930
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     18.973   10.196   10.132
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           18.036   10.522    9.009
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   18.058   10.522    9.009
+Chronos-2 FT LoRA lr1e-5: raw                                                       18.973   17.935   17.313
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     20.580   12.152   14.846
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     18.884   11.239   11.740
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           17.545   10.435    9.934
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   17.567   10.435    9.978
+Chronos-2 FT full lr1e-5: raw                                                       18.058   23.978   24.736
+Chronos-2 FT full lr1e-5: + CQR                                                     20.804   12.652   11.079
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     18.862   11.435    9.405
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           17.969   10.826    9.207
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   17.969   10.826    9.229
+--- rel. width % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  26.635   36.527   70.656
+Final: MQ + IBUG k=50, CQR, contains point                                          27.512   39.173   67.589
+Chronos-3 + calendar: raw                                                           27.025   28.700   42.809
+Chronos-3 + calendar: + CQR                                                         27.710   29.532   46.042
+Chronos-3 + calendar: + CQR, contains point                                         28.771   30.789   51.132
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               25.628   34.443   56.758
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       25.615   34.444   56.747
+Chronos-2 + calendar: raw                                                           32.007   34.592   39.914
+Chronos-2 + calendar: + CQR                                                         28.260   37.123   45.725
+Chronos-2 + calendar: + CQR, contains point                                         29.161   38.482   53.526
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               25.859   36.009   56.839
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       25.855   36.005   56.816
+Chronos-2 FT full lr1e-6: raw                                                       25.113   26.080   33.536
+Chronos-2 FT full lr1e-6: + CQR                                                     25.202   30.578   43.613
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     27.061   32.847   50.905
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           24.584   34.446   56.544
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   24.557   34.444   56.548
+Chronos-2 FT LoRA lr1e-5: raw                                                       26.843   29.346   37.910
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     26.642   31.949   44.983
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     28.313   33.504   51.595
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           25.254   34.871   56.496
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   25.230   34.870   56.477
+Chronos-2 FT full lr1e-5: raw                                                       21.323   19.874   21.529
+Chronos-2 FT full lr1e-5: + CQR                                                     23.871   29.539   45.850
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     25.542   31.905   51.146
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           24.261   33.645   57.288
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   24.247   33.632   57.358
+
+===== Dec-Apr, holiday =====
+--- MASE7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   1.140    0.988    1.942  1.357
+Final: MQ + IBUG k=50, CQR, contains point                                           1.140    0.988    1.942  1.357
+Chronos-3 + calendar: raw                                                            1.346    1.133    2.068  1.516
+Chronos-3 + calendar: + CQR                                                          1.140    0.988    1.942  1.357
+Chronos-3 + calendar: + CQR, contains point                                          1.140    0.988    1.942  1.357
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                1.140    0.988    1.942  1.357
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        1.191    0.977    1.829  1.332
+Chronos-2 + calendar: raw                                                            1.404    1.379    2.130  1.638
+Chronos-2 + calendar: + CQR                                                          1.140    0.988    1.942  1.357
+Chronos-2 + calendar: + CQR, contains point                                          1.140    0.988    1.942  1.357
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                1.140    0.988    1.942  1.357
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        1.211    1.074    1.838  1.374
+Chronos-2 FT full lr1e-6: raw                                                        1.349    1.345    2.118  1.604
+Chronos-2 FT full lr1e-6: + CQR                                                      1.140    0.988    1.942  1.357
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      1.140    0.988    1.942  1.357
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            1.140    0.988    1.942  1.357
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    1.181    1.050    1.842  1.358
+Chronos-2 FT LoRA lr1e-5: raw                                                        1.407    1.297    2.145  1.616
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      1.140    0.988    1.942  1.357
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      1.140    0.988    1.942  1.357
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            1.140    0.988    1.942  1.357
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    1.205    1.016    1.852  1.358
+Chronos-2 FT full lr1e-5: raw                                                        1.269    1.366    2.023  1.553
+Chronos-2 FT full lr1e-5: + CQR                                                      1.140    0.988    1.942  1.357
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      1.140    0.988    1.942  1.357
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            1.140    0.988    1.942  1.357
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    1.138    1.057    1.804  1.333
+--- sWinkler7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   5.588    4.457    9.009  6.351
+Final: MQ + IBUG k=50, CQR, contains point                                           5.221    4.406    8.818  6.148
+Chronos-3 + calendar: raw                                                            5.819    4.622    8.847  6.429
+Chronos-3 + calendar: + CQR                                                          6.057    4.864    9.535  6.819
+Chronos-3 + calendar: + CQR, contains point                                          5.706    4.655    8.924  6.428
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                5.205    4.396    8.484  6.028
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        5.206    4.396    8.486  6.029
+Chronos-2 + calendar: raw                                                            5.486    5.885    8.974  6.782
+Chronos-2 + calendar: + CQR                                                          5.798    6.411    9.350  7.186
+Chronos-2 + calendar: + CQR, contains point                                          5.488    5.760    9.045  6.764
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                5.191    4.727    8.344  6.087
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        5.193    4.754    8.343  6.097
+Chronos-2 FT full lr1e-6: raw                                                        5.469    5.684    9.110  6.754
+Chronos-2 FT full lr1e-6: + CQR                                                      5.778    6.151    9.545  7.158
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      5.519    5.302    9.042  6.621
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            5.128    4.595    8.308  6.011
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    5.131    4.625    8.307  6.021
+Chronos-2 FT LoRA lr1e-5: raw                                                        5.611    5.403    9.057  6.690
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      5.895    5.897    9.357  7.049
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      5.576    5.327    8.938  6.614
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            5.176    4.596    8.287  6.020
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    5.178    4.617    8.289  6.028
+Chronos-2 FT full lr1e-5: raw                                                        5.345    6.056    9.514  6.972
+Chronos-2 FT full lr1e-5: + CQR                                                      5.461    6.367    9.286  7.038
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      5.268    5.228    8.591  6.362
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            5.037    4.513    8.361  5.970
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    5.037    4.553    8.358  5.983
+--- coverage % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  44.706   53.462   58.333
+Final: MQ + IBUG k=50, CQR, contains point                                          61.324   70.769   70.556
+Chronos-3 + calendar: raw                                                           54.265   70.000   53.519
+Chronos-3 + calendar: + CQR                                                         52.647   67.500   53.333
+Chronos-3 + calendar: + CQR, contains point                                         54.706   70.385   58.889
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               57.647   71.154   63.889
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       57.647   71.154   63.889
+Chronos-2 + calendar: raw                                                           66.029   67.115   61.111
+Chronos-2 + calendar: + CQR                                                         56.765   63.846   65.926
+Chronos-2 + calendar: + CQR, contains point                                         59.706   67.500   70.185
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               59.559   70.769   70.556
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       59.559   70.577   70.556
+Chronos-2 FT full lr1e-6: raw                                                       54.265   59.808   58.519
+Chronos-2 FT full lr1e-6: + CQR                                                     51.912   58.269   62.778
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     55.441   64.808   66.481
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           57.206   69.038   67.963
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   57.206   68.846   67.963
+Chronos-2 FT LoRA lr1e-5: raw                                                       56.912   66.923   58.889
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     54.559   62.885   62.593
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     57.647   66.923   65.741
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           57.206   71.154   67.778
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   57.206   70.962   67.778
+Chronos-2 FT full lr1e-5: raw                                                       48.824   46.154   43.519
+Chronos-2 FT full lr1e-5: + CQR                                                     49.706   51.731   57.222
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     53.382   61.731   63.704
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           56.765   66.346   65.000
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   56.765   66.154   65.185
+--- below % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  33.088   27.115   29.259
+Final: MQ + IBUG k=50, CQR, contains point                                          24.412   21.346   20.926
+Chronos-3 + calendar: raw                                                           24.412   19.038   19.815
+Chronos-3 + calendar: + CQR                                                         25.147   24.231   23.519
+Chronos-3 + calendar: + CQR, contains point                                         24.118   21.731   23.148
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               24.853   20.769   24.259
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       24.853   20.769   24.259
+Chronos-2 + calendar: raw                                                           21.618   23.654   15.370
+Chronos-2 + calendar: + CQR                                                         29.853   30.192   17.037
+Chronos-2 + calendar: + CQR, contains point                                         27.353   26.731   16.481
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               25.735   22.308   20.185
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       25.735   22.500   20.185
+Chronos-2 FT full lr1e-6: raw                                                       28.088   28.654   20.926
+Chronos-2 FT full lr1e-6: + CQR                                                     26.471   33.654   22.037
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     24.706   27.500   21.111
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           25.882   23.654   22.593
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   25.882   23.846   22.593
+Chronos-2 FT LoRA lr1e-5: raw                                                       26.471   25.577   22.222
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     26.471   31.538   22.037
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     24.265   27.500   21.481
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           26.324   22.308   22.222
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   26.324   22.500   22.222
+Chronos-2 FT full lr1e-5: raw                                                       32.647   35.577   28.519
+Chronos-2 FT full lr1e-5: + CQR                                                     26.471   37.308   26.296
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     25.000   28.846   24.815
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           25.735   25.000   25.185
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   25.735   25.192   25.000
+--- above % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  22.206   19.423   12.407
+Final: MQ + IBUG k=50, CQR, contains point                                          14.265    7.885    8.519
+Chronos-3 + calendar: raw                                                           21.324   10.962   26.667
+Chronos-3 + calendar: + CQR                                                         22.206    8.269   23.148
+Chronos-3 + calendar: + CQR, contains point                                         21.176    7.885   17.963
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               17.500    8.077   11.852
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       17.500    8.077   11.852
+Chronos-2 + calendar: raw                                                           12.353    9.231   23.519
+Chronos-2 + calendar: + CQR                                                         13.382    5.962   17.037
+Chronos-2 + calendar: + CQR, contains point                                         12.941    5.769   13.333
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               14.706    6.923    9.259
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       14.706    6.923    9.259
+Chronos-2 FT full lr1e-6: raw                                                       17.647   11.538   20.556
+Chronos-2 FT full lr1e-6: + CQR                                                     21.618    8.077   15.185
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     19.853    7.692   12.407
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           16.912    7.308    9.444
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   16.912    7.308    9.444
+Chronos-2 FT LoRA lr1e-5: raw                                                       16.618    7.500   18.889
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     18.971    5.577   15.370
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     18.088    5.577   12.778
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           16.471    6.538   10.000
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   16.471    6.538   10.000
+Chronos-2 FT full lr1e-5: raw                                                       18.529   18.269   27.963
+Chronos-2 FT full lr1e-5: + CQR                                                     23.824   10.962   16.481
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     21.618    9.423   11.481
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           17.500    8.654    9.815
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   17.500    8.654    9.815
+--- rel. width % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  26.868   33.851   63.183
+Final: MQ + IBUG k=50, CQR, contains point                                          46.980   57.955   83.136
+Chronos-3 + calendar: raw                                                           43.562   50.979   54.365
+Chronos-3 + calendar: + CQR                                                         42.867   52.520   56.656
+Chronos-3 + calendar: + CQR, contains point                                         45.419   55.212   60.393
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               43.505   54.831   70.537
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       43.495   54.823   70.526
+Chronos-2 + calendar: raw                                                           57.500   63.858   65.194
+Chronos-2 + calendar: + CQR                                                         52.191   68.401   72.066
+Chronos-2 + calendar: + CQR, contains point                                         54.273   74.905   74.511
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               46.486   58.901   76.163
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       46.471   58.466   76.178
+Chronos-2 FT full lr1e-6: raw                                                       42.277   46.479   53.951
+Chronos-2 FT full lr1e-6: + CQR                                                     40.205   51.201   64.852
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     42.389   59.110   68.439
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           42.226   54.092   73.980
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   42.219   53.751   74.020
+Chronos-2 FT LoRA lr1e-5: raw                                                       46.383   55.646   59.672
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     44.447   59.246   66.957
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     46.734   65.005   70.398
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           43.728   56.407   74.300
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   43.722   56.164   74.307
+Chronos-2 FT full lr1e-5: raw                                                       31.821   34.843   33.089
+Chronos-2 FT full lr1e-5: + CQR                                                     32.320   44.622   56.427
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     34.590   55.237   60.688
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           39.801   51.331   71.939
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   39.796   50.872   72.027
+
+===== all days =====
+--- MASE7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   0.664    0.868    1.546  1.026
+Final: MQ + IBUG k=50, CQR, contains point                                           0.664    0.868    1.546  1.026
+Chronos-3 + calendar: raw                                                            0.667    0.813    1.236  0.906
+Chronos-3 + calendar: + CQR                                                          0.664    0.868    1.546  1.026
+Chronos-3 + calendar: + CQR, contains point                                          0.664    0.868    1.546  1.026
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                0.664    0.868    1.546  1.026
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        0.631    0.791    1.286  0.903
+Chronos-2 + calendar: raw                                                            0.717    0.964    1.216  0.966
+Chronos-2 + calendar: + CQR                                                          0.664    0.868    1.546  1.026
+Chronos-2 + calendar: + CQR, contains point                                          0.664    0.868    1.546  1.026
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                0.664    0.868    1.546  1.026
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        0.655    0.848    1.258  0.920
+Chronos-2 FT full lr1e-6: raw                                                        0.688    0.855    1.164  0.903
+Chronos-2 FT full lr1e-6: + CQR                                                      0.664    0.868    1.546  1.026
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      0.664    0.868    1.546  1.026
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            0.664    0.868    1.546  1.026
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    0.634    0.798    1.246  0.893
+Chronos-2 FT LoRA lr1e-5: raw                                                        0.703    0.864    1.180  0.916
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      0.664    0.868    1.546  1.026
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      0.664    0.868    1.546  1.026
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            0.664    0.868    1.546  1.026
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    0.642    0.807    1.267  0.905
+Chronos-2 FT full lr1e-5: raw                                                        0.672    0.871    1.223  0.922
+Chronos-2 FT full lr1e-5: + CQR                                                      0.664    0.868    1.546  1.026
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      0.664    0.868    1.546  1.026
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            0.664    0.868    1.546  1.026
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    0.627    0.805    1.289  0.907
+--- sWinkler7 ---
+season                                                                             2025-26  2024-25  2023-24   mean
+run                                                                                                                
+Empirical interval                                                                   2.956    3.799    6.775  4.510
+Final: MQ + IBUG k=50, CQR, contains point                                           2.892    3.680    6.498  4.357
+Chronos-3 + calendar: raw                                                            2.696    3.328    5.031  3.685
+Chronos-3 + calendar: + CQR                                                          2.740    3.423    5.300  3.821
+Chronos-3 + calendar: + CQR, contains point                                          2.691    3.389    5.274  3.785
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                                2.695    3.453    5.800  3.983
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point        2.695    3.452    5.796  3.981
+Chronos-2 + calendar: raw                                                            2.919    3.928    4.999  3.949
+Chronos-2 + calendar: + CQR                                                          2.950    4.052    5.145  4.049
+Chronos-2 + calendar: + CQR, contains point                                          2.849    3.876    5.146  3.957
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                                2.753    3.591    5.713  4.019
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point        2.753    3.595    5.710  4.020
+Chronos-2 FT full lr1e-6: raw                                                        2.816    3.550    4.816  3.727
+Chronos-2 FT full lr1e-6: + CQR                                                      2.865    3.662    4.991  3.839
+Chronos-2 FT full lr1e-6: + CQR, contains point                                      2.765    3.484    5.026  3.758
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                            2.701    3.461    5.683  3.948
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point    2.701    3.465    5.676  3.947
+Chronos-2 FT LoRA lr1e-5: raw                                                        2.863    3.542    4.809  3.738
+Chronos-2 FT LoRA lr1e-5: + CQR                                                      2.912    3.626    4.936  3.825
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                      2.804    3.500    4.960  3.755
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                            2.721    3.470    5.674  3.955
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point    2.721    3.472    5.670  3.954
+Chronos-2 FT full lr1e-5: raw                                                        2.797    3.788    5.667  4.084
+Chronos-2 FT full lr1e-5: + CQR                                                      2.796    3.788    5.620  4.068
+Chronos-2 FT full lr1e-5: + CQR, contains point                                      2.705    3.578    5.526  3.936
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                            2.676    3.484    5.923  4.028
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point    2.675    3.489    5.905  4.023
+--- coverage % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  67.016   64.022   66.273
+Final: MQ + IBUG k=50, CQR, contains point                                          68.287   69.760   67.509
+Chronos-3 + calendar: raw                                                           69.712   68.616   63.524
+Chronos-3 + calendar: + CQR                                                         69.778   68.911   63.967
+Chronos-3 + calendar: + CQR, contains point                                         71.204   70.203   66.513
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               68.131   69.982   65.886
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       68.131   69.982   65.886
+Chronos-2 + calendar: raw                                                           71.588   65.480   63.745
+Chronos-2 + calendar: + CQR                                                         66.699   67.251   67.030
+Chronos-2 + calendar: + CQR, contains point                                         68.988   69.742   70.664
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               67.821   69.280   67.601
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       67.806   69.280   67.583
+Chronos-2 FT full lr1e-6: raw                                                       67.304   64.299   59.871
+Chronos-2 FT full lr1e-6: + CQR                                                     68.619   68.321   65.258
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     71.182   70.590   68.376
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           68.035   69.723   66.956
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   68.013   69.705   66.956
+Chronos-2 FT LoRA lr1e-5: raw                                                       68.257   67.122   61.494
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     68.486   68.376   66.734
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     70.894   70.018   69.852
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           68.198   70.203   66.734
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   68.168   70.185   66.697
+Chronos-2 FT full lr1e-5: raw                                                       60.679   53.173   42.214
+Chronos-2 FT full lr1e-5: + CQR                                                     67.127   65.793   62.066
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     69.771   68.745   64.557
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           67.747   68.801   65.295
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   67.725   68.782   65.277
+--- below % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  15.731   20.886   24.059
+Final: MQ + IBUG k=50, CQR, contains point                                          15.591   19.207   23.893
+Chronos-3 + calendar: raw                                                           13.767   14.815   18.339
+Chronos-3 + calendar: + CQR                                                         13.885   18.339   20.664
+Chronos-3 + calendar: + CQR, contains point                                         12.962   17.749   20.572
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               15.643   18.708   23.764
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       15.643   18.708   23.764
+Chronos-2 + calendar: raw                                                           11.256   13.229   15.111
+Chronos-2 + calendar: + CQR                                                         16.603   18.376   17.509
+Chronos-2 + calendar: + CQR, contains point                                         15.229   17.399   17.269
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               16.004   19.004   22.232
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       16.012   19.004   22.232
+Chronos-2 FT full lr1e-6: raw                                                       15.731   16.734   21.439
+Chronos-2 FT full lr1e-6: + CQR                                                     13.582   20.092   21.827
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     12.282   18.893   21.347
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           15.236   19.576   23.911
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   15.251   19.594   23.911
+Chronos-2 FT LoRA lr1e-5: raw                                                       15.310   15.756   21.568
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     14.350   19.649   18.875
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     12.969   18.782   18.616
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           15.436   19.299   23.339
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   15.458   19.317   23.339
+Chronos-2 FT full lr1e-5: raw                                                       20.162   23.007   33.284
+Chronos-2 FT full lr1e-5: + CQR                                                     13.486   21.162   26.550
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     12.142   19.391   25.978
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           15.192   20.018   25.406
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   15.214   20.037   25.406
+--- above % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  17.253   15.092    9.668
+Final: MQ + IBUG k=50, CQR, contains point                                          16.123   11.033    8.598
+Chronos-3 + calendar: raw                                                           16.521   16.568   18.137
+Chronos-3 + calendar: + CQR                                                         16.337   12.749   15.369
+Chronos-3 + calendar: + CQR, contains point                                         15.835   12.048   12.915
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               16.226   11.310   10.351
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       16.226   11.310   10.351
+Chronos-2 + calendar: raw                                                           17.157   21.292   21.144
+Chronos-2 + calendar: + CQR                                                         16.699   14.373   15.461
+Chronos-2 + calendar: + CQR, contains point                                         15.783   12.860   12.066
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               16.174   11.716   10.166
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       16.182   11.716   10.185
+Chronos-2 FT full lr1e-6: raw                                                       16.965   18.967   18.690
+Chronos-2 FT full lr1e-6: + CQR                                                     17.799   11.587   12.915
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     16.536   10.517   10.277
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           16.728   10.701    9.133
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   16.736   10.701    9.133
+Chronos-2 FT LoRA lr1e-5: raw                                                       16.433   17.122   16.937
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     17.164   11.974   14.391
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     16.137   11.199   11.531
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           16.366   10.498    9.926
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   16.374   10.498    9.963
+Chronos-2 FT full lr1e-5: raw                                                       19.158   23.819   24.502
+Chronos-2 FT full lr1e-5: + CQR                                                     19.387   13.044   11.384
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     18.087   11.863    9.465
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           17.061   11.181    9.299
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   17.061   11.181    9.317
+--- rel. width % ---
+season                                                                             2025-26  2024-25  2023-24
+run                                                                                                         
+Empirical interval                                                                  28.424   35.989   68.146
+Final: MQ + IBUG k=50, CQR, contains point                                          31.972   42.049   69.185
+Chronos-3 + calendar: raw                                                           26.587   31.871   44.833
+Chronos-3 + calendar: + CQR                                                         27.203   32.741   48.090
+Chronos-3 + calendar: + CQR, contains point                                         28.104   34.121   52.722
+MQ + IBUG + Chronos-3 + calendar: CQR, contains point                               28.386   37.503   58.573
+Blended point + MQ + IBUG + Chronos-3 + calendar: CQR, contains blended point       28.378   37.502   58.563
+Chronos-2 + calendar: raw                                                           32.524   38.976   45.606
+Chronos-2 + calendar: + CQR                                                         29.504   41.700   51.595
+Chronos-2 + calendar: + CQR, contains point                                         30.603   43.611   58.170
+MQ + IBUG + Chronos-2 + calendar: CQR, contains point                               29.247   39.436   59.954
+Blended point + MQ + IBUG + Chronos-2 + calendar: CQR, contains blended point       29.239   39.382   59.934
+Chronos-2 FT full lr1e-6: raw                                                       26.235   29.079   37.283
+Chronos-2 FT full lr1e-6: + CQR                                                     27.058   33.569   47.523
+Chronos-2 FT full lr1e-6: + CQR, contains point                                     28.489   36.387   53.825
+MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains point                           28.126   37.393   58.966
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-6: CQR, contains blended point   28.111   37.351   58.974
+Chronos-2 FT LoRA lr1e-5: raw                                                       27.672   33.151   42.632
+Chronos-2 FT LoRA lr1e-5: + CQR                                                     27.931   35.800   49.760
+Chronos-2 FT LoRA lr1e-5: + CQR, contains point                                     29.215   37.782   55.479
+MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains point                           28.558   38.096   59.258
+Blended point + MQ + IBUG + Chronos-2 FT LoRA lr1e-5: CQR, contains blended point   28.547   38.066   59.244
+Chronos-2 FT full lr1e-5: raw                                                       21.821   22.043   23.687
+Chronos-2 FT full lr1e-5: + CQR                                                     25.448   31.770   47.955
+Chronos-2 FT full lr1e-5: + CQR, contains point                                     26.894   35.020   52.797
+MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains point                           27.734   36.307   59.205
+Blended point + MQ + IBUG + Chronos-2 FT full lr1e-5: CQR, contains blended point   27.720   36.243   59.272
+
+
+===== Point MASE7, all origins =====
+--- all days ---
+season                                           2025-26  2024-25  2023-24   mean
+run                                                                              
+Current pipeline                                   0.657    0.836    1.517  1.003
+Chronos-3 + calendar (median)                      0.656    0.785    1.196  0.879
+Current + Chronos-3 + calendar, average            0.622    0.764    1.256  0.881
+Current + Chronos-3 + calendar, log average        0.623    0.761    1.245  0.877
+Chronos-2 + calendar (median)                      0.704    0.932    1.181  0.939
+Current + Chronos-2 + calendar, average            0.645    0.820    1.234  0.900
+Current + Chronos-2 + calendar, log average        0.645    0.819    1.215  0.893
+Chronos-2 FT full lr1e-6 (median)                  0.681    0.829    1.142  0.884
+Current + Chronos-2 FT full lr1e-6, average        0.627    0.774    1.226  0.876
+Current + Chronos-2 FT full lr1e-6, log average    0.627    0.771    1.203  0.867
+Chronos-2 FT LoRA lr1e-5 (median)                  0.694    0.834    1.148  0.892
+Current + Chronos-2 FT LoRA lr1e-5, average        0.634    0.780    1.239  0.885
+Current + Chronos-2 FT LoRA lr1e-5, log average    0.634    0.777    1.220  0.877
+Chronos-2 FT full lr1e-5 (median)                  0.668    0.841    1.230  0.913
+Current + Chronos-2 FT full lr1e-5, average        0.621    0.779    1.280  0.893
+Current + Chronos-2 FT full lr1e-5, log average    0.621    0.776    1.263  0.887
+--- Dec-Apr ---
+season                                           2025-26  2024-25  2023-24   mean
+run                                                                              
+Current pipeline                                   0.663    0.813    1.495  0.990
+Chronos-3 + calendar (median)                      0.738    0.752    1.183  0.891
+Current + Chronos-3 + calendar, average            0.657    0.736    1.233  0.875
+Current + Chronos-3 + calendar, log average        0.656    0.732    1.223  0.871
+Chronos-2 + calendar (median)                      0.762    0.907    1.172  0.947
+Current + Chronos-2 + calendar, average            0.676    0.794    1.217  0.895
+Current + Chronos-2 + calendar, log average        0.675    0.793    1.200  0.889
+Chronos-2 FT full lr1e-6 (median)                  0.737    0.807    1.139  0.894
+Current + Chronos-2 FT full lr1e-6, average        0.649    0.749    1.212  0.870
+Current + Chronos-2 FT full lr1e-6, log average    0.648    0.745    1.191  0.861
+Chronos-2 FT LoRA lr1e-5 (median)                  0.761    0.811    1.139  0.904
+Current + Chronos-2 FT LoRA lr1e-5, average        0.661    0.753    1.221  0.878
+Current + Chronos-2 FT LoRA lr1e-5, log average    0.660    0.750    1.203  0.871
+Chronos-2 FT full lr1e-5 (median)                  0.702    0.822    1.224  0.916
+Current + Chronos-2 FT full lr1e-5, average        0.633    0.754    1.265  0.884
+Current + Chronos-2 FT full lr1e-5, log average    0.632    0.750    1.250  0.877
+--- Dec-Apr, ordinary ---
+season                                           2025-26  2024-25  2023-24   mean
+run                                                                              
+Current pipeline                                   0.618    0.792    1.469  0.960
+Chronos-3 + calendar (median)                      0.678    0.710    1.105  0.831
+Current + Chronos-3 + calendar, average            0.605    0.707    1.199  0.837
+Current + Chronos-3 + calendar, log average        0.606    0.704    1.185  0.832
+Chronos-2 + calendar (median)                      0.700    0.849    1.085  0.878
+Current + Chronos-2 + calendar, average            0.625    0.760    1.175  0.853
+Current + Chronos-2 + calendar, log average        0.627    0.761    1.155  0.848
+Chronos-2 FT full lr1e-6 (median)                  0.677    0.747    1.055  0.826
+Current + Chronos-2 FT full lr1e-6, average        0.600    0.712    1.168  0.826
+Current + Chronos-2 FT full lr1e-6, log average    0.600    0.711    1.143  0.818
+Chronos-2 FT LoRA lr1e-5 (median)                  0.700    0.759    1.055  0.838
+Current + Chronos-2 FT LoRA lr1e-5, average        0.611    0.722    1.180  0.838
+Current + Chronos-2 FT LoRA lr1e-5, log average    0.612    0.721    1.160  0.831
+Chronos-2 FT full lr1e-5 (median)                  0.649    0.763    1.156  0.856
+Current + Chronos-2 FT full lr1e-5, average        0.586    0.718    1.230  0.844
+Current + Chronos-2 FT full lr1e-5, log average    0.586    0.716    1.210  0.837
+--- Dec-Apr, holiday ---
+season                                           2025-26  2024-25  2023-24   mean
+run                                                                              
+Current pipeline                                   1.088    0.957    1.943  1.329
+Chronos-3 + calendar (median)                      1.292    1.087    2.119  1.500
+Current + Chronos-3 + calendar, average            1.141    0.946    1.863  1.317
+Current + Chronos-3 + calendar, log average        1.137    0.943    1.878  1.319
+Chronos-2 + calendar (median)                      1.361    1.338    2.164  1.621
+Current + Chronos-2 + calendar, average            1.166    1.044    1.873  1.361
+Current + Chronos-2 + calendar, log average        1.151    1.029    1.878  1.353
+Chronos-2 FT full lr1e-6 (median)                  1.326    1.290    2.150  1.589
+Current + Chronos-2 FT full lr1e-6, average        1.146    1.019    1.869  1.345
+Current + Chronos-2 FT full lr1e-6, log average    1.139    1.007    1.868  1.338
+Chronos-2 FT LoRA lr1e-5 (median)                  1.378    1.245    2.161  1.595
+Current + Chronos-2 FT LoRA lr1e-5, average        1.168    0.988    1.876  1.344
+Current + Chronos-2 FT LoRA lr1e-5, log average    1.159    0.976    1.871  1.335
+Chronos-2 FT full lr1e-5 (median)                  1.257    1.298    2.046  1.534
+Current + Chronos-2 FT full lr1e-5, average        1.109    1.020    1.826  1.318
+Current + Chronos-2 FT full lr1e-5, log average    1.104    1.010    1.832  1.315

@@ -15,10 +15,15 @@
 3. The GBDT forecast ('gbdt') is the equal-weight average of the XGBoost and LightGBM results.
 4. Chronos-3 (scripts/validate_chronos.py; pretrained, zero-shot, nothing trained here) forecasts the
    0.15 / 0.5 / 0.85 quantiles from the history up to T, with the calendar covariates (Canton Fair on
-   the Other series only). The final forecast is the equal-weight average of the GBDT forecast and
-   the Chronos-3 median (README, "Chronos 검증"). --chronos none gives the GBDT forecast only.
+   the Other series only).
+5. Chronos-2, fine-tuned here on the history up to T (full fine-tuning, --chronos2-steps 1000 steps,
+   learning rate --chronos2-lr 1e-6, one fit per seed in --chronos2-seeds, quantiles averaged over the
+   seeds), forecasts the same quantiles with the same covariates.
+6. Final forecast = 1/2 GBDT + 1/4 Chronos-3 median + 1/4 Chronos-2 median (README, "Chronos 검증").
+   --no-chronos2 gives 1/2 GBDT + 1/2 Chronos-3 (the previous final), --chronos none the GBDT forecast
+   only.
 
-70% prediction interval (README, "구간 예측 (70%)"): the average of three intervals, calibrated with CQR.
+70% prediction interval (README, "구간 예측 (70%)"): the average of four intervals, calibrated with CQR.
 a. MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_params_xgb.json) for the
    0.15 / 0.5 / 0.85 quantiles, without and with Canton features, routed as in step 2. The plain
    MQBoost model gets the same ordered future-calendar features as the point models; the Canton
@@ -26,13 +31,14 @@ a. MQBoost (XGBoost backend, tuned hyperparameters from reports/mqboost_best_par
 b. IBUG (tfc.ibug) on each of the four point models: the k = --ibug-k (50) training rows sharing the
    most leaves with the forecast row (100 sampled trees); [q15, q85] = log1p(forecast) -/+ z * sd of
    their training targets. Routed as in step 2, then the XGBoost and LightGBM intervals averaged.
-c. Chronos-3 [q15, q85] from step 4.
-d. Average the three [q15, q85] (before calibration) and calibrate with CQR (tfc.interval): per
+c. Chronos-3 [q15, q85] from step 4 and Chronos-2 [q15, q85] from step 5.
+d. Average the four [q15, q85] (before calibration) and calibrate with CQR (tfc.interval): per
    forecast day, shift each end on the log scale by the conformal 85% quantile of past misses. The
    calibration rows are the same average built from saved validation predictions (--calibration
-   for MQBoost, --ibug-calibration for IBUG, --chronos-calibration for Chronos-3; same models,
-   features and routing) with target days on or before T, from the last --cal-weeks weeks of origins.
-   --chronos none averages MQBoost and IBUG only, and --ibug-k 0 leaves IBUG out.
+   for MQBoost, --ibug-calibration for IBUG, --chronos-calibration for Chronos-3,
+   --chronos2-calibration for Chronos-2, one file per seed; same models, features and routing) with
+   target days on or before T, from the last --cal-weeks weeks of origins.
+   --no-chronos2 / --chronos none leave the Chronos intervals out, and --ibug-k 0 leaves IBUG out.
 e. The interval is widened where needed so it contains the point forecast.
 
 Forecasts cover T+1 .. T+15 for all 20 series (the competition scores days 2-15).
@@ -51,10 +57,14 @@ and the IBUG runs (four, tags ibug_xgb, ibug_xgb_canton_other, ibug_lgbm, ibug_l
     python -m scripts.validate_xgb --model xgb --cal-window 3 --cal-path --ibug 50,200,1000 \
         --last-origin 2027-01-09 --folds 60 --tag ibug_xgb
     (--model lgbm for LightGBM; --canton --canton-scope other instead of --cal-window 3 --cal-path)
-and the Chronos-3 run:
+and the Chronos runs:
     python -m scripts.validate_chronos --model chronos-3 --covariates calendar --last-origin 2027-01-09 \
         --folds 60 --tag chronos3_cov
-Chronos-3 runs on the GPU if there is one; on a CPU it takes longer (the model has 0.5B parameters).
+    python -m scripts.validate_chronos --model chronos-2 --covariates calendar --finetune-steps 1000 \
+        --finetune-mode full --finetune-lr 1e-6 --seed 42 --last-origin 2027-01-09 --folds 60 \
+        --tag chronos2_ft_full6      (and the other seeds of --chronos2-seeds, tags ..._seed<N>)
+The Chronos models run on the GPU if there is one. Each Chronos-2 fine-tuning takes about 150 s on an
+RTX 5090 (25 GB of GPU memory); on a CPU it is much slower.
 """
 import argparse
 import json
@@ -79,6 +89,12 @@ H = 15
 IBUG_TREES = 100  # as in validate_xgb --ibug
 Z = float(norm.ppf(1 - ALPHA / 2))
 KEY = ["origin", "target_date", "series"]
+CHRONOS2_SEEDS = [42]  # fine-tuning seeds of the Chronos-2 forecast (validate_chronos --seed)
+
+
+def chronos2_calibration_paths(seeds):
+    """Validation predictions of the fine-tuned Chronos-2, one file per seed (seed 42: no suffix)."""
+    return [f"reports/validation_predictions_chronos2_ft_full6{'' if s == 42 else f'_seed{s}'}.csv" for s in seeds]
 
 
 def fit_predict(panel, features, model, origin, seed, ibug_k=0):
@@ -146,17 +162,23 @@ def ibug_validation(paths, k):
     return (parts[0] + parts[1].reindex(parts[0].index)) / 2
 
 
-def calibration_shifts(mq_paths, ibug_paths, ibug_k, origin, weeks, chronos_path=None):
+def chronos_validation(paths) -> pd.DataFrame:
+    """[q15, q50, q85] of saved validate_chronos predictions, averaged over the files (seeds)."""
+    parts = [pd.read_csv(p, parse_dates=["origin", "target_date"]).set_index(KEY).sort_index()[["q15", "q50", "q85"]]
+             for p in paths]
+    return sum(x.reindex(parts[0].index) for x in parts) / len(parts)
+
+
+def calibration_shifts(mq_paths, ibug_paths, ibug_k, origin, weeks, chronos_paths=()):
     """CQR shifts per forecast day from saved validation predictions, built like the forecast:
     routed MQBoost [q15, q85], averaged with the IBUG interval when ibug_paths are given and with
-    the Chronos-3 interval when chronos_path is given."""
+    one Chronos interval per entry of chronos_paths (a list of files, averaged: seeds)."""
     cal = read_routed(*mq_paths, ["q15", "q50", "q85"])
     parts = []
     if ibug_paths:
         parts.append(ibug_validation(ibug_paths, ibug_k))
-    if chronos_path:
-        ch = pd.read_csv(chronos_path, parse_dates=["origin", "target_date"]).set_index(KEY).sort_index()
-        parts.append(ch[["q15", "q85"]])
+    for paths in chronos_paths:
+        parts.append(chronos_validation(paths)[["q15", "q85"]])
     if parts:
         parts = [x.reindex(cal.index) for x in parts]
         keep = np.logical_and.reduce([x["q15"].notna().values for x in parts])
@@ -209,6 +231,15 @@ def main():
                          "(none = GBDT and MQBoost + IBUG only)")
     ap.add_argument("--chronos-calibration", default="reports/validation_predictions_chronos3_cov.csv",
                     help="validate_chronos --covariates calendar predictions for the CQR calibration")
+    ap.add_argument("--no-chronos2", action="store_true",
+                    help="leave out the fine-tuned Chronos-2 (final = 1/2 GBDT + 1/2 Chronos-3)")
+    ap.add_argument("--chronos2-seeds", type=int, nargs="+", default=CHRONOS2_SEEDS,
+                    help="one Chronos-2 fine-tuning per seed; the quantiles are averaged")
+    ap.add_argument("--chronos2-steps", type=int, default=1000)
+    ap.add_argument("--chronos2-lr", type=float, default=1e-6)
+    ap.add_argument("--chronos2-calibration", nargs="+", default=None,
+                    help="validate_chronos fine-tuned Chronos-2 predictions for the CQR calibration, one per "
+                         "seed (default: reports/validation_predictions_chronos2_ft_full6[_seed<N>].csv)")
     ap.add_argument("--mq-params", default="reports/mqboost_best_params_xgb.json",
                     help="tuned MQBoost (XGBoost) hyperparameters from scripts/tune_mqboost.py")
     ap.add_argument("--calibration", nargs=2, metavar=("BASE_CSV", "CANTON_CSV"),
@@ -257,24 +288,43 @@ def main():
     out["gbdt"] = (out["xgb_routed"] + out["lgbm_routed"]) / 2
     out["canton_routed"] = routed.astype(int)
     use_chronos = args.chronos != "none"
+    use_chronos2 = use_chronos and not args.no_chronos2
     if use_chronos:
-        from scripts.validate_chronos import covariate_table, forecast_quantiles, load_pipeline
+        import torch
+
+        from scripts.validate_chronos import covariate_table, finetune, forecast_quantiles, load_pipeline
         cov = covariate_table(wide.index[0], origin + pd.Timedelta(days=H))
-        q = forecast_quantiles(load_pipeline(args.chronos), wide, origin, cov)   # (series, H, 3)
         days = pd.date_range(origin + pd.Timedelta(days=1), periods=H)
         idx = pd.MultiIndex.from_product([days, wide.columns], names=["target_date", "series"])
-        for j, name in enumerate(["q15", "q50", "q85"]):
-            out[f"chronos_{name}"] = pd.Series(q[..., j].T.ravel(), index=idx).reindex(out.index)
-        out["forecast"] = (out["gbdt"] + out["chronos_q50"]) / 2
+
+        def put(prefix, q):  # q: (series, H, 3)
+            for j, name in enumerate(["q15", "q50", "q85"]):
+                out[f"{prefix}_{name}"] = pd.Series(q[..., j].T.ravel(), index=idx).reindex(out.index)
+
+        put("chronos", forecast_quantiles(load_pipeline(args.chronos), wide, origin, cov))
         print(f"chronos-3: forecast  {time.time() - t0:5.0f}s", flush=True)
+        if use_chronos2:
+            base = load_pipeline("chronos-2")
+            qs = []
+            for seed in args.chronos2_seeds:
+                torch.manual_seed(0)
+                pipe = finetune(base, wide, origin, cov, args.chronos2_steps, args.chronos2_lr, seed)
+                qs.append(forecast_quantiles(pipe, wide, origin, cov))
+                print(f"chronos-2: fine-tuned (seed {seed}) and forecast  {time.time() - t0:5.0f}s", flush=True)
+            put("chronos2", sum(qs) / len(qs))
+            out["forecast"] = out["gbdt"] / 2 + (out["chronos_q50"] + out["chronos2_q50"]) / 4
+        else:
+            out["forecast"] = (out["gbdt"] + out["chronos_q50"]) / 2
     else:
         out["forecast"] = out["gbdt"]
 
     interval_cols = []
     if not args.no_interval:
+        chronos_cal = ([[args.chronos_calibration]] if use_chronos else []) + \
+                      ([args.chronos2_calibration or chronos2_calibration_paths(args.chronos2_seeds)]
+                       if use_chronos2 else [])
         shifts, n_cal, cal_last = calibration_shifts(args.calibration, args.ibug_calibration if ibug_k else None,
-                                                     ibug_k, origin, args.cal_weeks,
-                                                     args.chronos_calibration if use_chronos else None)
+                                                     ibug_k, origin, args.cal_weeks, chronos_cal)
         # same inputs as the point models (and as the calibration predictions)
         mq_plain = mq_fit_predict(plain, f_plain, origin, args.mq_params, args.threads, args.seed)
         mq_canton = mq_fit_predict(canton, f_canton, origin, args.mq_params, args.threads, args.seed)
@@ -290,9 +340,9 @@ def main():
                                       ibug[m][q].reindex(out.index)) for m in ["xgb", "lgbm"]) / 2
             los.append(out["ibug_q15"])
             his.append(out["ibug_q85"])
-        if use_chronos:
-            los.append(out["chronos_q15"])
-            his.append(out["chronos_q85"])
+        for prefix in ["chronos"] * use_chronos + ["chronos2"] * use_chronos2:
+            los.append(out[f"{prefix}_q15"])
+            his.append(out[f"{prefix}_q85"])
         lo_raw, hi_raw = sum(los) / len(los), sum(his) / len(his)
         h = (out.index.get_level_values("target_date") - origin).days
         s = shifts.reindex(h)
@@ -310,7 +360,8 @@ def main():
     out.insert(0, "origin", origin)
     out.insert(2, "h", (out["target_date"] - origin).dt.days)
     out = out.sort_values(["series", "target_date"])
-    chronos_cols = ["chronos_q50"] + (["chronos_q15", "chronos_q85"] if interval_cols else []) if use_chronos else []
+    chronos_cols = [f"{p}_{q}" for p in ["chronos"] * use_chronos + ["chronos2"] * use_chronos2
+                    for q in (["q50", "q15", "q85"] if interval_cols else ["q50"])]
     cols = ["origin", "target_date", "h", "series", "forecast", *interval_cols, "gbdt", *chronos_cols, "xgb",
             "lgbm", "xgb_canton", "lgbm_canton", "canton_routed"] + (extra if interval_cols else [])
     path = Path(args.out or f"reports/forecasts/forecast_{origin.date()}.csv")
