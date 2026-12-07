@@ -1,9 +1,12 @@
 """Score the final models on each competition round's forecast period, from the saved validation predictions.
 
-A round forecasts the target dates [start, end] (ROUNDS, month-day). Each validation season is scored on
-the same month-days of its own year, two ways:
+A round forecasts the target dates [start, end] (ROUNDS, month-day of the 2026-27 season). Each validation
+season is scored on the same month-days of its own year. Rounds near the Lunar New Year (CNY_ALIGNED) are
+also scored on the period at the same distance from that season's Lunar New Year ("<round>, CNY-aligned"),
+since the holiday moves by up to three weeks between years. Two ways each:
 - period: every validation row (any origin, days 2-15) whose target date is in the period
-- round origin: the validation origin closest to the round's origin (start - 1 day), days 2-15
+- round origin: the validation origin closest to the round's origin (start - 1 day), its days 2-15 that
+  fall in the period (validation origins are Saturdays, so a few days of the period can be missing)
 
 Runs (scripts/forecast.py, without changes):
 - Final: point 1/2 GBDT + 1/4 Chronos-3 + 1/4 fine-tuned Chronos-2; interval MQ-XGB + IBUG + Chronos-3 +
@@ -29,16 +32,19 @@ import pandas as pd
 from scripts.compare_ibug import interval
 from scripts.compare_mqboost import Q, average, conformalise, contain_point, load, route, season_runs
 from scripts.compare_tft import mean_of
+from tfc.calendar import CNY_DATES
 from tfc.metrics import add_scores, summarise
 
 # round -> (first, last target date) as month-day; None until the round's period is known
 ROUNDS = {
     "Round 1": ("12-14", "12-28"),
-    "Round 2": None,
-    "Round 3": None,
-    "Round 4": None,
-    "Round 5": None,
+    "Round 2": ("01-12", "01-26"),
+    "Round 3": ("02-17", "03-03"),
+    "Round 4": ("03-18", "04-01"),
+    "Round 5": ("04-16", "04-30"),
 }
+CNY_ALIGNED = ["Round 2", "Round 3"]
+CNY_2027 = pd.Timestamp("2027-02-06")
 SEASONS = [("2025-26", ""), ("2024-25", "s2425_"), ("2023-24", "s2324_")]  # newest first, for the tables
 CAL_WEEKS = 52
 RUNS = ["Final", "GBDT", "Chronos-3 alone", "Chronos-2 alone (fine-tuned)", "Same weekday, median of 4 weeks"]
@@ -49,6 +55,18 @@ def season_dates(season: str, md: str) -> pd.Timestamp:
     y0 = int(season[:4])
     month = int(md[:2])
     return pd.Timestamp(f"{y0 if month >= 11 else y0 + 1}-{md}")
+
+
+def periods(rname, period, season):
+    """[(label, start, end)] of a round in one validation season: same month-days, and for CNY_ALIGNED
+    rounds also shifted by the gap between that season's Lunar New Year and 2027's."""
+    out = [(rname, season_dates(season, period[0]), season_dates(season, period[1]))]
+    if rname in CNY_ALIGNED:
+        cny = CNY_DATES[CNY_DATES.year == int(season[:4]) + 1][0]
+        shift = cny - CNY_2027
+        s27, e27 = season_dates("2026-27", period[0]), season_dates("2026-27", period[1])
+        out.append((f"{rname}, CNY-aligned", s27 + shift, e27 + shift))
+    return out
 
 
 def build():
@@ -100,28 +118,26 @@ def main():
     origins_all = scored["Final"].index.get_level_values("origin")
     dates_all = scored["Final"].index.get_level_values("target_date")
     rows = []
-    for rname, period in ROUNDS.items():
-        if period is None:
-            continue
-        for sname, _ in SEASONS:
-            start, end = season_dates(sname, period[0]), season_dates(sname, period[1])
-            ins = (season == sname).values
-            avail = pd.DatetimeIndex(sorted(set(origins_all[ins])))
-            ro = avail[np.abs((avail - (start - pd.Timedelta(days=1))).days).argmin()]
-            subsets = {"period": ins & (dates_all >= start) & (dates_all <= end),
-                       "round origin": ins & (origins_all == ro)}
-            for sub, m in subsets.items():
-                m = np.asarray(m)
-                for run, s in scored.items():
-                    cal = s["calibrated"].values
-                    pt, iv = summarise(s[m]), summarise(s[m & cal]) if (m & cal).any() else None
-                    rows.append({"round": rname, "season": sname, "subset": sub,
-                                 "period": f"{start.date()} .. {end.date()}",
-                                 "origin": str(ro.date()) if sub == "round origin" else "",
-                                 "run": run, "MASE7": pt["MASE7"], "rows": int(m.sum()),
-                                 "sWinkler7": iv["sWinkler7"] if iv is not None else np.nan,
-                                 "coverage %": iv["coverage %"] if iv is not None else np.nan,
-                                 "interval rows": int((m & cal).sum())})
+    views = [(label, sname, start, end) for rname, period in ROUNDS.items() if period is not None
+             for sname, _ in SEASONS for label, start, end in periods(rname, period, sname)]
+    for label, sname, start, end in views:
+        ins = (season == sname).values
+        avail = pd.DatetimeIndex(sorted(set(origins_all[ins])))
+        ro = avail[np.abs((avail - (start - pd.Timedelta(days=1))).days).argmin()]
+        subsets = {"period": ins & (dates_all >= start) & (dates_all <= end),
+                   "round origin": ins & (origins_all == ro) & (dates_all >= start) & (dates_all <= end)}
+        for sub, m in subsets.items():
+            m = np.asarray(m)
+            for run, s in scored.items():
+                cal = s["calibrated"].values
+                pt, iv = summarise(s[m]), summarise(s[m & cal]) if (m & cal).any() else None
+                rows.append({"round": label, "season": sname, "subset": sub,
+                             "period": f"{start.date()} .. {end.date()}",
+                             "origin": str(ro.date()) if sub == "round origin" else "",
+                             "run": run, "MASE7": pt["MASE7"], "rows": int(m.sum()),
+                             "sWinkler7": iv["sWinkler7"] if iv is not None else np.nan,
+                             "coverage %": iv["coverage %"] if iv is not None else np.nan,
+                             "interval rows": int((m & cal).sum())})
     res = pd.DataFrame(rows)
     res.to_csv("reports/evaluate_rounds_summary.csv", index=False)
     pd.set_option("display.width", 250)
