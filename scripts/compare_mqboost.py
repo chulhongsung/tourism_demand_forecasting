@@ -69,9 +69,10 @@ def average(a, b, cols):
     return p
 
 
-def rolling_shift(p: pd.DataFrame, lo_score: pd.Series, hi_score: pd.Series, level: float):
+def rolling_shift(p: pd.DataFrame, lo_score: pd.Series, hi_score: pd.Series, level: float, weeks=None):
     """Per row, the empirical `level` quantile of lo_score and hi_score over earlier rows of the same
-    horizon whose target day is <= the row's origin. NaN when fewer than MIN_CAL rows."""
+    horizon whose target day is <= the row's origin (and, with `weeks`, within that many weeks before
+    it, as forecast.py --cal-weeks). NaN when fewer than MIN_CAL rows."""
     df = pd.DataFrame({"lo": lo_score.values, "hi": hi_score.values,
                        "h": p["h"].values,
                        "origin": p.index.get_level_values("origin"),
@@ -80,6 +81,8 @@ def rolling_shift(p: pd.DataFrame, lo_score: pd.Series, hi_score: pd.Series, lev
     out_hi = np.full(len(df), np.nan)
     for (h, origin), idx in df.groupby(["h", "origin"]).groups.items():
         cal = df[(df["h"] == h) & (df["target_date"] <= origin)]
+        if weeks is not None:
+            cal = cal[cal["target_date"] > origin - pd.Timedelta(weeks=weeks)]
         n = len(cal)
         if n < MIN_CAL:
             continue
@@ -89,10 +92,10 @@ def rolling_shift(p: pd.DataFrame, lo_score: pd.Series, hi_score: pd.Series, lev
     return out_lo, out_hi
 
 
-def conformalise(p: pd.DataFrame) -> pd.DataFrame:
+def conformalise(p: pd.DataFrame, weeks=None) -> pd.DataFrame:
     """CQR on the log scale, separately for each end (each tail keeps alpha / 2)."""
     ly, llo, lhi = np.log1p(p["y"]), np.log1p(p["q15"]), np.log1p(p["q85"])
-    s_lo, s_hi = rolling_shift(p, llo - ly, ly - lhi, 1 - ALPHA / 2)
+    s_lo, s_hi = rolling_shift(p, llo - ly, ly - lhi, 1 - ALPHA / 2, weeks)
     p = p.copy()
     p["q15"] = np.expm1(llo - np.nan_to_num(s_lo)).clip(lower=0)
     p["q85"] = np.expm1(lhi + np.nan_to_num(s_hi))

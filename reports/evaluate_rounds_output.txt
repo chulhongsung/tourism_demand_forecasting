@@ -1,0 +1,57 @@
+===== Round 1, period =====
+periods: 2025-26 2025-12-14 .. 2025-12-28, 2024-25 2024-12-14 .. 2024-12-28, 2023-24 2023-12-14 .. 2023-12-28
+rows (point): [600, 600, 600], rows (interval): [600, 600, 200]
+--- MASE7 ---
+season                           2025-26  2024-25  2023-24   mean
+run                                                              
+Final                              0.598    0.795    1.064  0.819
+GBDT                               0.605    0.817    1.142  0.855
+Chronos-3 alone                    0.631    0.785    1.042  0.819
+Chronos-2 alone (fine-tuned)       0.693    0.862    1.139  0.898
+Same weekday, median of 4 weeks    0.883    1.085    1.142  1.037
+--- sWinkler7 ---
+season                           2025-26  2024-25  2023-24   mean
+run                                                              
+Final                              2.468    3.821    4.833  3.707
+GBDT                               2.787    4.322    5.289  4.132
+Chronos-3 alone                    2.406    3.172    4.577  3.385
+Chronos-2 alone (fine-tuned)       2.689    3.695    4.984  3.790
+Same weekday, median of 4 weeks      NaN      NaN      NaN    NaN
+--- coverage % ---
+season                           2025-26  2024-25  2023-24
+run                                                       
+Final                             74.000   65.000   50.500
+GBDT                              76.333   62.833   53.500
+Chronos-3 alone                   70.833   66.333   67.000
+Chronos-2 alone (fine-tuned)      71.833   57.167   56.667
+Same weekday, median of 4 weeks      NaN      NaN      NaN
+
+===== Round 1, round origin =====
+periods: 2025-26 2025-12-14 .. 2025-12-28, 2024-25 2024-12-14 .. 2024-12-28, 2023-24 2023-12-14 .. 2023-12-28
+origins: 2025-12-13, 2024-12-14, 2023-12-16
+rows (point): [280, 280, 280], rows (interval): [280, 280, 120]
+--- MASE7 ---
+season                           2025-26  2024-25  2023-24   mean
+run                                                              
+Final                              0.602    0.828    1.348  0.926
+GBDT                               0.607    0.824    1.372  0.935
+Chronos-3 alone                    0.640    0.840    1.440  0.973
+Chronos-2 alone (fine-tuned)       0.699    0.908    1.450  1.019
+Same weekday, median of 4 weeks    0.924    1.083    1.507  1.171
+--- sWinkler7 ---
+season                           2025-26  2024-25  2023-24   mean
+run                                                              
+Final                              2.560    3.911    4.877  3.783
+GBDT                               2.751    4.459    5.730  4.313
+Chronos-3 alone                    2.595    3.431    6.657  4.228
+Chronos-2 alone (fine-tuned)       2.787    3.714    6.664  4.388
+Same weekday, median of 4 weeks      NaN      NaN      NaN    NaN
+--- coverage % ---
+season                           2025-26  2024-25  2023-24
+run                                                       
+Final                             72.857   63.929   50.833
+GBDT                              75.714   60.714   51.667
+Chronos-3 alone                   69.643   64.643   59.643
+Chronos-2 alone (fine-tuned)      71.429   58.214   51.786
+Same weekday, median of 4 weeks      NaN      NaN      NaN
+
